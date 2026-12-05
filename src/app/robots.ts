@@ -1,20 +1,30 @@
 import type { MetadataRoute } from 'next';
+import { SITE_URL } from '@/lib/seo';
 
 export default function robots(): MetadataRoute.Robots {
-	const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://growthoton.com';
-
 	return {
 		rules: [
 			{
 				userAgent: '*',
 				allow: '/',
-				disallow: ['/admin', '/api/'],
+				disallow: ['/admin', '/login', '/api/'],
 			},
+			// Explicitly welcome AI Answer & Generative Search engines (AEO / GEO)
 			{
-				userAgent: ['GPTBot', 'ClaudeBot', 'Bytespider', 'Amazonbot'],
-				disallow: '/',
+				userAgent: [
+					'Google-Extended',
+					'OAI-SearchBot',
+					'GPTBot',
+					'ChatGPT-User',
+					'PerplexityBot',
+					'ClaudeBot',
+					'Applebot-Extended',
+				],
+				allow: '/',
+				disallow: ['/admin', '/login', '/api/'],
 			},
 		],
-		sitemap: `${siteUrl}/sitemap.xml`,
+		sitemap: `${SITE_URL}/sitemap.xml`,
+		host: SITE_URL,
 	};
 }

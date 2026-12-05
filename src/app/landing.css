@@ -1244,6 +1244,64 @@
   transform: translate(2px, -2px);
 }
 
+/* ─── FAQ (AEO) ───────────────────────────────────────────── */
+.lp-faq {
+  background: var(--lp-paper);
+  border-top: 1px solid var(--lp-line);
+}
+
+.lp-faq-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+}
+
+.lp-faq-list {
+  border-top: 1px solid var(--lp-line);
+}
+
+.lp-faq-item {
+  border-bottom: 1px solid var(--lp-line);
+}
+
+.lp-faq-q {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 1.25rem 0;
+  font-family: var(--font-display), sans-serif;
+  font-stretch: 105%;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--lp-ink);
+  cursor: pointer;
+}
+
+.lp-faq-q::-webkit-details-marker {
+  display: none;
+}
+
+.lp-faq-plus {
+  flex-shrink: 0;
+  color: var(--lp-blue);
+  transition: transform 0.25s var(--lp-ease);
+}
+
+.lp-faq-item[open] .lp-faq-plus {
+  transform: rotate(45deg);
+}
+
+.lp-faq-a {
+  margin: 0 0 1.25rem;
+  padding-right: 2rem;
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: var(--lp-muted);
+}
+
 /* ─── CLOSING CTA ─────────────────────────────────────────── */
 .lp-cta {
   padding-bottom: clamp(4rem, 8vw, 6.5rem);
@@ -1371,7 +1429,8 @@
   .lp-hub,
   .lp-trades-grid,
   .lp-how-top,
-  .lp-sides-head {
+  .lp-sides-head,
+  .lp-faq-grid {
     grid-template-columns: 1fr;
   }
 

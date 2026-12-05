@@ -7,20 +7,25 @@ import { Categories } from '@/components/home/categories';
 import { HowItWorks } from '@/components/home/how-it-works';
 import { TwoSides } from '@/components/home/two-sides';
 import { DigitalMarketingSection } from '@/components/home/digital-marketing';
+import { HomeFaq } from '@/components/home/faq';
 import { CtaBanner } from '@/components/home/cta-banner';
 import { LandingReveal } from '@/components/home/landing-reveal';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-	title: 'Growthoton | Find local contractors and grow your trade business',
+export const metadata: Metadata = buildPageMetadata({
+	title: 'Growthoton | Find Verified Local Contractors & Grow Your Trade Business',
 	description:
-		'Compare local contractors, interior studios and trade specialists, then contact them directly. Trade businesses can list their work and grow with ads, social and local SEO.',
-	openGraph: {
-		title: 'Growthoton | Find local contractors and grow your trade business',
-		description:
-			'Compare local contractors, interior studios and trade specialists, then contact them directly.',
-		images: ['/images/hero-homeowner.jpg'],
-	},
-};
+		'Compare verified civil contractors, interior designers, renovators, electricians, and plumbers across India. Contact pros directly with zero booking fees, or grow your trade business with Meta Ads, Google Ads, and Local SEO.',
+	path: '/',
+	image: '/images/hero-homeowner.jpg',
+	keywords: [
+		'find local contractors',
+		'home renovation India',
+		'interior designers Delhi Mumbai Bengaluru',
+		'civil contractors near me',
+		'contractor marketing agency India',
+	],
+});
 
 export default function Home() {
 	return (
@@ -33,6 +38,7 @@ export default function Home() {
 			<HowItWorks />
 			<TwoSides />
 			<DigitalMarketingSection />
+			<HomeFaq />
 			<CtaBanner />
 			<LandingReveal />
 		</main>

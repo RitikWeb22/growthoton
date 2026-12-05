@@ -1,14 +1,40 @@
 import type { MetadataRoute } from 'next';
+import { SITE_URL } from '@/lib/seo';
+import { ensureDatabaseSeeded } from '@/lib/seed';
+import { query } from '@/lib/db';
 
-export default function sitemap(): MetadataRoute.Sitemap {
-	const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://growthoton.com';
+export const dynamic = 'force-dynamic';
 
-	const staticRoutes = ['', '/contractors', '/quote', '/register', '/marketing', '/privacy', '/terms'].map((route) => ({
-		url: `${siteUrl}${route}`,
-		lastModified: new Date(),
-		changeFrequency: 'weekly' as const,
-		priority: route === '' ? 1.0 : 0.8,
-	}));
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+	const now = new Date();
 
-	return staticRoutes;
+	const staticRoutes: MetadataRoute.Sitemap = [
+		{ url: `${SITE_URL}/`, lastModified: now, changeFrequency: 'daily', priority: 1.0 },
+		{ url: `${SITE_URL}/contractors`, lastModified: now, changeFrequency: 'daily', priority: 0.95 },
+		{ url: `${SITE_URL}/services`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
+		{ url: `${SITE_URL}/marketing`, lastModified: now, changeFrequency: 'weekly', priority: 0.85 },
+		{ url: `${SITE_URL}/quote`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
+		{ url: `${SITE_URL}/register`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
+		{ url: `${SITE_URL}/about`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
+		{ url: `${SITE_URL}/privacy`, lastModified: now, changeFrequency: 'yearly', priority: 0.3 },
+		{ url: `${SITE_URL}/terms`, lastModified: now, changeFrequency: 'yearly', priority: 0.3 },
+	];
+
+	try {
+		await ensureDatabaseSeeded();
+		const res = await query<{ id: string; slug: string; updated_at: Date }>(
+			'SELECT id, slug, updated_at FROM contractors WHERE published = TRUE ORDER BY updated_at DESC LIMIT 500',
+		);
+
+		const contractorRoutes: MetadataRoute.Sitemap = res.rows.map((c) => ({
+			url: `${SITE_URL}/contractors/${c.slug || c.id}`,
+			lastModified: c.updated_at ? new Date(c.updated_at) : now,
+			changeFrequency: 'weekly',
+			priority: 0.85,
+		}));
+
+		return [...staticRoutes, ...contractorRoutes];
+	} catch {
+		return staticRoutes;
+	}
 }
