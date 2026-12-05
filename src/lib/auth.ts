@@ -8,12 +8,31 @@ const secret =
 	process.env.JWT_SECRET ||
 	'growthoton-dev-secret-change-in-production-2026';
 
-const baseURL = process.env.BETTER_AUTH_URL || process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
+const explicitBaseURL = process.env.BETTER_AUTH_URL || process.env.NEXT_PUBLIC_SITE_URL || undefined;
+
+const STATIC_TRUSTED_ORIGINS = [
+	'https://www.growthoton.com',
+	'https://growthoton.com',
+	'http://localhost:3000',
+	'http://127.0.0.1:3000',
+	...(explicitBaseURL ? [explicitBaseURL.replace(/\/+$/, '')] : []),
+	...(process.env.VERCEL_URL ? [`https://${process.env.VERCEL_URL}`] : []),
+];
 
 export const auth = betterAuth({
 	database: getPool(),
 	secret,
-	baseURL,
+	...(explicitBaseURL ? { baseURL: explicitBaseURL } : {}),
+	trustedOrigins: (request) => {
+		const origins = new Set(STATIC_TRUSTED_ORIGINS);
+		const host = request?.headers.get('x-forwarded-host') || request?.headers.get('host');
+		const proto = request?.headers.get('x-forwarded-proto') || 'https';
+		if (host) {
+			origins.add(`${proto}://${host}`);
+			origins.add(`https://${host}`);
+		}
+		return Array.from(origins);
+	},
 	emailAndPassword: {
 		enabled: true,
 		disableSignUp: true,
