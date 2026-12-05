@@ -4,6 +4,7 @@ import './globals.css';
 import { SiteHeader } from '@/components/site-header';
 import { SiteFooter } from '@/components/site-footer';
 import { LenisProvider } from '@/components/lenis-provider';
+import { MotionShell } from '@/components/motion-shell';
 import { Toaster } from '@/components/ui/sonner';
 import { SITE_NAME, SITE_URL, organizationJsonLd, websiteJsonLd } from '@/lib/seo';
 
@@ -100,7 +101,7 @@ export default function RootLayout({
 				<LenisProvider>
 					<div id="root">
 						<SiteHeader />
-						{children}
+						<MotionShell>{children}</MotionShell>
 						<SiteFooter />
 					</div>
 					<Toaster />

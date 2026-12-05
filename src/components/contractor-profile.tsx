@@ -1,20 +1,134 @@
 'use client';
 
+import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import {
 	ArrowLeft,
 	CheckCircle2,
+	ChevronLeft,
+	ChevronRight,
+	Expand,
 	Globe,
+	Images,
 	Mail,
 	MapPin,
 	MessageCircle,
 	Phone,
 	ShieldCheck,
+	X,
 } from 'lucide-react';
 import { usePocketbaseRecords } from '@/hooks/use-pocketbase-records';
 import { InquiryForm } from '@/components/inquiry-form';
 import { getMediaUrl, getTelUrl, getWhatsAppUrl } from '@/lib/marketplace-meta';
+
+function PortfolioLightbox({
+	images,
+	index,
+	businessName,
+	onClose,
+	onSelect,
+}: {
+	images: string[];
+	index: number;
+	businessName: string;
+	onClose: () => void;
+	onSelect: (nextIndex: number) => void;
+}) {
+	const [mounted, setMounted] = useState(false);
+
+	useEffect(() => {
+		setMounted(true);
+		const prevOverflow = document.body.style.overflow;
+		document.body.style.overflow = 'hidden';
+
+		const onKeyDown = (e: KeyboardEvent) => {
+			if (e.key === 'Escape') onClose();
+			if (e.key === 'ArrowRight') onSelect((index + 1) % images.length);
+			if (e.key === 'ArrowLeft') onSelect((index - 1 + images.length) % images.length);
+		};
+		window.addEventListener('keydown', onKeyDown);
+
+		return () => {
+			document.body.style.overflow = prevOverflow;
+			window.removeEventListener('keydown', onKeyDown);
+		};
+	}, [images.length, index, onClose, onSelect]);
+
+	if (!mounted || !images[index]) return null;
+
+	return createPortal(
+		<div
+			className="lb-backdrop"
+			role="dialog"
+			aria-modal="true"
+			aria-label={`${businessName} project photo ${index + 1} of ${images.length}`}
+			onClick={(e) => {
+				if (e.target === e.currentTarget) onClose();
+			}}
+		>
+			<div className="lb-topbar">
+				<div className="lb-meta">
+					<strong>{businessName}</strong>
+					<span>
+						Photo {index + 1} of {images.length}
+					</span>
+				</div>
+				<button type="button" className="lb-close" onClick={onClose} aria-label="Close gallery">
+					<X size={20} aria-hidden="true" />
+				</button>
+			</div>
+
+			<div className="lb-stage">
+				{images.length > 1 && (
+					<button
+						type="button"
+						className="lb-nav lb-prev"
+						onClick={() => onSelect((index - 1 + images.length) % images.length)}
+						aria-label="Previous photo"
+					>
+						<ChevronLeft size={24} aria-hidden="true" />
+					</button>
+				)}
+
+				<figure className="lb-figure">
+					<img key={images[index]} src={images[index]} alt={`${businessName} project ${index + 1}`} />
+				</figure>
+
+				{images.length > 1 && (
+					<button
+						type="button"
+						className="lb-nav lb-next"
+						onClick={() => onSelect((index + 1) % images.length)}
+						aria-label="Next photo"
+					>
+						<ChevronRight size={24} aria-hidden="true" />
+					</button>
+				)}
+			</div>
+
+			{images.length > 1 && (
+				<div className="lb-thumbs" role="tablist" aria-label="Choose project photo">
+					{images.map((url, idx) => (
+						<button
+							key={`${url}-${idx}`}
+							type="button"
+							role="tab"
+							aria-selected={idx === index}
+							aria-label={`View photo ${idx + 1}`}
+							className={`lb-thumb${idx === index ? ' is-active' : ''}`}
+							onClick={() => onSelect(idx)}
+						>
+							<img src={url} alt="" />
+						</button>
+					))}
+				</div>
+			)}
+		</div>,
+		document.body,
+	);
+}
 
 export function ContractorProfile() {
 	const params = useParams();
@@ -24,12 +138,21 @@ export function ContractorProfile() {
 		recordKey: key,
 	});
 	const c = result.records[0];
+	const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
 	if (result.isLoading) {
 		return (
 			<section className="page-shell">
 				<div className="container">
-					<p>Loading business profile...</p>
+					<div className="page-loader-card" style={{ marginInline: 'auto', paddingBlock: '4rem' }}>
+						<span className="page-loader-mark" aria-hidden="true">
+							G
+						</span>
+						<div className="page-loader-track" aria-hidden="true">
+							<span className="page-loader-bar" />
+						</div>
+						<p className="page-loader-text">Loading business profile...</p>
+					</div>
 				</div>
 			</section>
 		);
@@ -41,7 +164,11 @@ export function ContractorProfile() {
 				<div className="container">
 					<div className="status-banner error" role="alert">
 						Unable to load profile.{' '}
-						<button type="button" onClick={() => void result.reload()} style={{ textDecoration: 'underline', background: 'none', border: 0 }}>
+						<button
+							type="button"
+							onClick={() => void result.reload()}
+							style={{ textDecoration: 'underline', background: 'none', border: 0 }}
+						>
 							Retry
 						</button>
 					</div>
@@ -75,13 +202,25 @@ export function ContractorProfile() {
 		`Hello ${c.name}, I found your business on Growthoton and would like a project quote.`,
 	);
 
-	const servicesList = typeof c.services_offered === 'string' && c.services_offered.trim()
-		? c.services_offered.split(/[\n,]+/).map((s: string) => s.trim()).filter(Boolean)
-		: [];
+	const servicesList =
+		typeof c.services_offered === 'string' && c.services_offered.trim()
+			? c.services_offered
+					.split(/[\n,]+/)
+					.map((s: string) => s.trim())
+					.filter(Boolean)
+			: [];
 
-	const locationsList = typeof c.service_locations === 'string' && c.service_locations.trim()
-		? c.service_locations.split(/[\n,]+/).map((s: string) => s.trim()).filter(Boolean)
-		: [c.location].filter(Boolean);
+	const locationsList =
+		typeof c.service_locations === 'string' && c.service_locations.trim()
+			? c.service_locations
+					.split(/[\n,]+/)
+					.map((s: string) => s.trim())
+					.filter(Boolean)
+			: [c.location].filter(Boolean);
+
+	const portfolioUrls: string[] = Array.isArray(c.portfolio)
+		? c.portfolio.map((file: string) => getMediaUrl(file)).filter((u: string | null): u is string => Boolean(u))
+		: [];
 
 	return (
 		<section className="page-shell">
@@ -106,7 +245,13 @@ export function ContractorProfile() {
 								<img
 									src={logoUrl}
 									alt={`${c.name} logo`}
-									style={{ width: 64, height: 64, borderRadius: '0.65rem', objectFit: 'cover', border: '1px solid var(--line)' }}
+									style={{
+										width: 64,
+										height: 64,
+										borderRadius: '0.65rem',
+										objectFit: 'cover',
+										border: '1px solid var(--line)',
+									}}
 								/>
 							) : (
 								<div className="contractor-logo-fallback" style={{ width: 64, height: 64, fontSize: '1.5rem' }}>
@@ -201,13 +346,21 @@ export function ContractorProfile() {
 									}}
 								>
 									{c.email && (
-										<a href={`mailto:${c.email}`} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', color: 'var(--slate)' }}>
+										<a
+											href={`mailto:${c.email}`}
+											style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', color: 'var(--slate)' }}
+										>
 											<Mail size={15} />
 											{c.email}
 										</a>
 									)}
 									{c.website && (
-										<a href={c.website} target="_blank" rel="noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', color: 'var(--slate)' }}>
+										<a
+											href={c.website}
+											target="_blank"
+											rel="noreferrer"
+											style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', color: 'var(--slate)' }}
+										>
 											<Globe size={15} />
 											Visit Business Website
 										</a>
@@ -216,21 +369,45 @@ export function ContractorProfile() {
 							)}
 						</div>
 
-						<div>
-							<h2 style={{ fontSize: '1.35rem', marginBottom: '0.5rem' }}>Project Portfolio</h2>
-							{c.portfolio?.length ? (
-								<div className="portfolio-grid">
-									{c.portfolio.map((file: string) => {
-										const url = getMediaUrl(file) || '';
-										return (
-											<a key={file} href={url} target="_blank" rel="noreferrer">
-												<img src={url} alt={`${c.name} portfolio`} loading="lazy" />
-											</a>
-										);
-									})}
+						{/* Upgraded Project Portfolio with Lightbox Popup */}
+						<div className="pf-card">
+							<div className="pf-head">
+								<div>
+									<span className="eyebrow">
+										<Images size={13} aria-hidden="true" />
+										<span>Completed Work</span>
+									</span>
+									<h2 className="pf-title">Project Portfolio</h2>
+								</div>
+								{portfolioUrls.length > 0 && (
+									<span className="pf-count">
+										{portfolioUrls.length} {portfolioUrls.length === 1 ? 'photo' : 'photos'} · Click to expand
+									</span>
+								)}
+							</div>
+
+							{portfolioUrls.length > 0 ? (
+								<div className={`pf-grid${portfolioUrls.length >= 3 ? ' pf-grid-featured' : ''}`}>
+									{portfolioUrls.map((url, idx) => (
+										<button
+											key={`${url}-${idx}`}
+											type="button"
+											className={`pf-tile${idx === 0 && portfolioUrls.length >= 3 ? ' pf-tile-lead' : ''}`}
+											onClick={() => setLightboxIndex(idx)}
+											aria-label={`Open ${c.name} project photo ${idx + 1} in popup`}
+										>
+											<img src={url} alt={`${c.name} completed project ${idx + 1}`} loading="lazy" />
+											<span className="pf-overlay" aria-hidden="true">
+												<span className="pf-zoom-pill">
+													<Expand size={14} />
+													<span>View</span>
+												</span>
+											</span>
+										</button>
+									))}
 								</div>
 							) : (
-								<p style={{ color: 'var(--ink-muted)' }}>No portfolio photos uploaded yet.</p>
+								<p style={{ color: 'var(--ink-muted)', margin: 0 }}>No portfolio photos uploaded yet.</p>
 							)}
 						</div>
 					</div>
@@ -245,6 +422,16 @@ export function ContractorProfile() {
 					</aside>
 				</div>
 			</div>
+
+			{lightboxIndex !== null && (
+				<PortfolioLightbox
+					images={portfolioUrls}
+					index={lightboxIndex}
+					businessName={c.name}
+					onClose={() => setLightboxIndex(null)}
+					onSelect={(next) => setLightboxIndex(next)}
+				/>
+			)}
 		</section>
 	);
 }

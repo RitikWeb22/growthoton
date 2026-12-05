@@ -46,9 +46,17 @@ export function SiteHeader() {
 
 				<nav className="header-nav" aria-label="Main navigation">
 					{navLinks.map((item) => {
-						const active = item.href === '/' ? pathname === '/' : pathname === item.href;
+						const active =
+							item.href === '/'
+								? pathname === '/'
+								: pathname === item.href || Boolean(pathname?.startsWith(`${item.href}/`));
 						return (
-							<Link key={item.href} href={item.href} className={`header-link${active ? ' active' : ''}`}>
+							<Link
+								key={item.href}
+								href={item.href}
+								aria-current={active ? 'page' : undefined}
+								className={`header-link${active ? ' active' : ''}`}
+							>
 								<span>{item.label}</span>
 							</Link>
 						);
@@ -77,11 +85,22 @@ export function SiteHeader() {
 			{mobileOpen && (
 				<div className="mobile-drawer">
 					<div className="container mobile-drawer-inner">
-						{navLinks.map((item) => (
-							<Link key={item.href} href={item.href} className="mobile-nav-link">
-								<span>{item.label}</span>
-							</Link>
-						))}
+						{navLinks.map((item) => {
+							const active =
+								item.href === '/'
+									? pathname === '/'
+									: pathname === item.href || Boolean(pathname?.startsWith(`${item.href}/`));
+							return (
+								<Link
+									key={item.href}
+									href={item.href}
+									aria-current={active ? 'page' : undefined}
+									className={`mobile-nav-link${active ? ' active' : ''}`}
+								>
+									<span>{item.label}</span>
+								</Link>
+							);
+						})}
 						<Link href="/register" className="mobile-nav-link">
 							<span>List Your Business</span>
 						</Link>
