@@ -1,0 +1,7 @@
+import { useLocation } from 'react-router';
+import type { Route } from './+types/inquiry';
+import { seo } from '@/lib/seo';
+import { InquiryForm } from '@/components/inquiry-form';
+const titles:Record<string,string>={'/quote':'Let’s talk about your project.','/register':'Good at what you do? Get discovered.','/marketing':'Your next customer should find you.'};
+export function meta({matches,location}:Route.MetaArgs){return seo({matches,location},{title:titles[location.pathname]+' — Growthoton',description:'Tell Growthoton about your project or business. Submit a private inquiry and share the details needed to discuss services and next steps.'});}
+export default function Inquiry(){const {pathname}=useLocation();return <main className="section form-page"><div><span className="eyebrow">{pathname==='/marketing'?'DIGITAL MARKETING':pathname==='/register'?'JOIN THE FIELDWORK DIRECTORY':'START A CONVERSATION'}</span><h1>{titles[pathname]}</h1><p>{pathname==='/marketing'?'Talk to us about local SEO, search advertising, website design and lead-generation campaigns. Tell us your goals and we’ll discuss the right approach.':pathname==='/register'?'Introduce your business and services. Registrations are reviewed before a profile is published.':'Share your requirements, your location and what you’re planning. Your inquiry stays private.'}</p></div><InquiryForm kind={pathname==='/marketing'?'marketing_leads':pathname==='/register'?'registrations':'leads'}/></main>;}

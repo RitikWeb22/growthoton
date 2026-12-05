@@ -1,0 +1,17 @@
+migrate((app) => {
+ const admin = "@request.auth.role = 'admin'";
+ const users = app.findCollectionByNameOrId('users');
+ users.fields.add(new SelectField({name:'role',values:['admin'],maxSelect:1}));
+ users.createRule = null; users.updateRule = "id = @request.auth.id && @request.body.role:changed = false"; app.save(users);
+ const dates = [{name:'created',type:'autodate',onCreate:true},{name:'updated',type:'autodate',onCreate:true,onUpdate:true}];
+ const make = (name,fields,publicRead=false,publicWrite=false) => { const c=new Collection({name,type:'base',fields:[...fields,...dates],listRule:publicRead?'':admin,viewRule:publicRead?'':admin,createRule:publicWrite?'':admin,updateRule:admin,deleteRule:admin}); app.save(c); return c; };
+ const categories=make('categories',[{name:'name',type:'text',required:true,max:100}],true);
+ ['Construction','Interior design','Renovation','Electrical','Plumbing','Painting','Architecture','HVAC','Waterproofing','Home maintenance'].forEach(name=>{const r=new Record(categories);r.set('id',$security.sha256('categories:'+name).substring(0,15));r.set('name',name);app.save(r);});
+ const contractors=make('contractors',[{name:'name',type:'text',required:true,max:200},{name:'category',type:'relation',collectionId:categories.id,maxSelect:1},{name:'location',type:'text',required:true,max:200},{name:'description',type:'text',max:10000},{name:'phone',type:'text',max:100},{name:'website',type:'url'},{name:'portfolio',type:'file',maxSelect:12,maxSize:5000000,mimeTypes:['image/jpeg','image/png','image/webp']},{name:'published',type:'bool'}]);
+ contractors.listRule="published = true || @request.auth.role = 'admin'";contractors.viewRule=contractors.listRule;app.save(contractors);
+ make('leads',[{name:'name',type:'text',required:true,max:200},{name:'email',type:'email',required:true},{name:'phone',type:'text',max:100},{name:'location',type:'text',max:200},{name:'category',type:'text',max:100},{name:'message',type:'text',required:true,max:10000},{name:'contractor',type:'text',max:200},{name:'status',type:'select',values:['New','Contacted','Closed'],maxSelect:1}],false,true);
+ make('marketing_leads',[{name:'name',type:'text',required:true,max:200},{name:'email',type:'email',required:true},{name:'phone',type:'text',max:100},{name:'business',type:'text',max:200},{name:'message',type:'text',required:true,max:10000},{name:'status',type:'select',values:['New','Contacted','Closed'],maxSelect:1}],false,true);
+ make('registrations',[{name:'name',type:'text',required:true,max:200},{name:'email',type:'email',required:true},{name:'phone',type:'text',max:100},{name:'location',type:'text',required:true,max:200},{name:'category',type:'text',max:100},{name:'message',type:'text',required:true,max:10000},{name:'status',type:'select',values:['New','Reviewed','Approved'],maxSelect:1}],false,true);
+ const content=make('content',[{name:'title',type:'text',required:true,max:200},{name:'body',type:'text',max:10000}],true);
+ const r=new Record(content);r.set('id',$security.sha256('content:home').substring(0,15));r.set('title','Good work starts with the right people.');r.set('body','Find local specialists for your next project. Explore their work, start a conversation, and build with confidence.');app.save(r);
+}, (app)=>{['content','registrations','marketing_leads','leads','contractors','categories'].forEach(n=>app.delete(app.findCollectionByNameOrId(n)));});

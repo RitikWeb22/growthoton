@@ -1,0 +1,717 @@
+/* ─── GROWTHOTON DIGITAL MARKETING PAGE ─────────────────────
+   Scoped under .mk to match the revamped Home, Services, and
+   Contractors pages (Archivo display + plaster/navy/tape).
+   ─────────────────────────────────────────────────────────── */
+
+.mk {
+  --mk-ground: #f6f4ef;
+  --mk-paper: #ffffff;
+  --mk-ink: #101826;
+  --mk-muted: #5a6372;
+  --mk-line: #e3ded3;
+  --mk-navy: #0b2140;
+  --mk-blue: #0a58ca;
+  --mk-blue-dark: #0846a3;
+  --mk-tape: #f5b82e;
+  --mk-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  background: var(--mk-ground);
+  color: var(--mk-ink);
+  font-size: 1rem;
+  overflow-x: clip;
+}
+
+.mk-display {
+  font-family: var(--font-display), var(--font-roboto-slab), system-ui, sans-serif;
+  font-stretch: 108%;
+  font-weight: 700;
+  color: var(--mk-ink);
+  text-wrap: balance;
+}
+
+.mk-h1 {
+  font-size: clamp(2.15rem, 4vw, 3.45rem);
+  line-height: 1.03;
+  letter-spacing: -0.036em;
+  margin: 0;
+  max-width: 16ch;
+}
+
+.mk-h2 {
+  font-size: clamp(1.85rem, 3.2vw, 2.75rem);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  margin: 0;
+  max-width: 18ch;
+}
+
+.mk-h3 {
+  font-size: clamp(1.35rem, 2.2vw, 1.8rem);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+
+.mk-on-dark {
+  color: #fff;
+}
+
+.mk-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0 0 0.9rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mk-muted);
+}
+
+.mk-kicker-dot {
+  width: 9px;
+  height: 9px;
+  background: var(--mk-tape);
+  box-shadow: 0 0 0 3px rgba(245, 184, 46, 0.25);
+}
+
+.mk-kicker-light {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.mk-lead {
+  margin: 1rem 0 0;
+  max-width: 34rem;
+  font-size: 1.04rem;
+  line-height: 1.6;
+  color: var(--mk-muted);
+}
+
+.mk a:focus-visible,
+.mk button:focus-visible,
+.mk input:focus-visible,
+.mk select:focus-visible,
+.mk textarea:focus-visible {
+  outline: 2px solid var(--mk-blue);
+  outline-offset: 3px;
+}
+
+/* ─── BUTTONS ─────────────────────────────────────────────── */
+.mk-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.4rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-weight: 600;
+  font-size: 0.94rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition:
+    transform 0.3s var(--mk-ease),
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.3s var(--mk-ease);
+}
+
+.mk-btn svg {
+  transition: transform 0.3s var(--mk-ease);
+}
+
+.mk-btn:hover {
+  transform: translateY(-2px);
+}
+
+.mk-btn:hover svg {
+  transform: translateX(3px);
+}
+
+.mk-btn-primary {
+  background: var(--mk-blue);
+  color: #fff;
+}
+
+.mk-btn-primary:hover {
+  background: var(--mk-blue-dark);
+  box-shadow: 0 10px 24px -10px rgba(10, 88, 202, 0.7);
+}
+
+.mk-btn-ghost {
+  background: transparent;
+  border-color: rgba(16, 24, 38, 0.22);
+  color: var(--mk-ink);
+}
+
+.mk-btn-ghost:hover {
+  background: var(--mk-ink);
+  border-color: var(--mk-ink);
+  color: #fff;
+}
+
+/* ─── HERO ────────────────────────────────────────────────── */
+.mk-hero {
+  background: var(--mk-paper);
+  border-bottom: 1px solid var(--mk-line);
+  padding-block: clamp(2.25rem, 4.5vw, 4rem);
+}
+
+.mk-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.mk-hero-actions {
+  margin-top: 1.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.mk-hero-chips {
+  list-style: none;
+  margin: 1.75rem 0 0;
+  padding: 1.25rem 0 0;
+  border-top: 1px solid #eef0f5;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1.25rem;
+}
+
+.mk-hero-chips li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+.mk-hero-chips svg {
+  color: var(--mk-blue);
+}
+
+.mk-hero-visual {
+  position: relative;
+  padding-bottom: 1.5rem;
+}
+
+.mk-hero-photo {
+  margin: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  aspect-ratio: 16 / 11;
+  background: #e9e5dc;
+}
+
+.mk-hero-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.mk-hero-card {
+  position: absolute;
+  left: -18px;
+  bottom: 0;
+  max-width: 310px;
+  padding: 1.1rem 1.25rem;
+  border-radius: 14px;
+  background: var(--mk-navy);
+  color: #fff;
+  border-left: 4px solid var(--mk-tape);
+  box-shadow: 0 24px 44px -22px rgba(11, 33, 64, 0.65);
+}
+
+.mk-hero-card-label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mk-tape);
+  margin-bottom: 0.6rem;
+}
+
+.mk-hero-card ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.mk-hero-card li {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.84rem;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.mk-hero-card svg {
+  color: var(--mk-tape);
+}
+
+/* ─── 8 SERVICES GRID ─────────────────────────────────────── */
+.mk-services {
+  padding-block: clamp(3.5rem, 6.5vw, 5.5rem);
+}
+
+.mk-section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.5rem 3rem;
+  flex-wrap: wrap;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.mk-section-sub {
+  margin: 0;
+  max-width: 26rem;
+  font-size: 0.98rem;
+  line-height: 1.55;
+  color: var(--mk-muted);
+}
+
+.mk-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+
+.mk-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.45rem;
+  border-radius: 16px;
+  background: var(--mk-paper);
+  border: 1px solid var(--mk-line);
+  transition: transform 0.35s var(--mk-ease), border-color 0.25s ease, box-shadow 0.35s var(--mk-ease);
+}
+
+.mk-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(10, 88, 202, 0.35);
+  box-shadow: 0 20px 36px -26px rgba(16, 24, 38, 0.45);
+}
+
+.mk-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-bottom: 1.1rem;
+}
+
+.mk-card-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  background: #f5f7fb;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: background-color 0.25s ease, transform 0.3s var(--mk-ease);
+}
+
+.mk-card:hover .mk-card-icon {
+  background: #edf3ff;
+  transform: scale(1.06);
+}
+
+.mk-card-outcome {
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: var(--mk-ground);
+  color: var(--mk-muted);
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-align: right;
+  line-height: 1.3;
+}
+
+.mk-card-title {
+  margin: 0;
+  font-size: 1.1rem;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+}
+
+.mk-card-desc {
+  margin: 0.55rem 0 1.25rem;
+  font-size: 0.885rem;
+  line-height: 1.55;
+  color: var(--mk-muted);
+}
+
+.mk-card-link {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--mk-blue);
+}
+
+.mk-card-link svg {
+  transition: transform 0.3s var(--mk-ease);
+}
+
+.mk-card-link:hover svg {
+  transform: translate(2px, -2px);
+}
+
+/* ─── PROCESS (BLUEPRINT NAVY) ────────────────────────────── */
+.mk-process {
+  position: relative;
+  background: var(--mk-navy);
+  color: #fff;
+  padding-block: clamp(4rem, 7vw, 6.25rem);
+  overflow: hidden;
+}
+
+.mk-blueprint-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 160px 160px, 160px 160px, 32px 32px, 32px 32px;
+  mask-image: radial-gradient(ellipse at 30% 40%, #000 35%, transparent 90%);
+  pointer-events: none;
+}
+
+.mk-process-inner {
+  position: relative;
+}
+
+.mk-process-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: end;
+}
+
+.mk-process-photo {
+  margin: 0;
+}
+
+.mk-process-photo img {
+  width: 100%;
+  aspect-ratio: 16 / 9.5;
+  object-fit: cover;
+  border-radius: 16px;
+  display: block;
+}
+
+.mk-steps {
+  list-style: none;
+  margin: clamp(2.5rem, 5vw, 4rem) 0 0;
+  padding: 2rem 0 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.75rem;
+}
+
+.mk-step-num {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1.5px solid var(--mk-tape);
+  color: var(--mk-tape);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+}
+
+.mk-step h3 {
+  margin: 0;
+  color: #fff;
+  font-size: 1.15rem;
+  line-height: 1.2;
+}
+
+.mk-step p {
+  margin: 0.5rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* ─── WHY & VERTICALS ─────────────────────────────────────── */
+.mk-why {
+  background: var(--mk-paper);
+  padding-block: clamp(3.5rem, 6.5vw, 5.5rem);
+  border-bottom: 1px solid var(--mk-line);
+}
+
+.mk-why-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+.mk-why-head {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.mk-shield {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  background: var(--mk-blue);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.mk-why-lead {
+  margin: 0.9rem 0 1.75rem;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: var(--mk-muted);
+  max-width: 38rem;
+}
+
+.mk-diff-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem 2rem;
+}
+
+.mk-diff-item {
+  padding-top: 0.95rem;
+  border-top: 1px solid var(--mk-line);
+}
+
+.mk-diff-item h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--mk-ink);
+}
+
+.mk-diff-item p {
+  margin: 0.4rem 0 0;
+  font-size: 0.885rem;
+  line-height: 1.55;
+  color: var(--mk-muted);
+}
+
+.mk-verticals-card {
+  padding: clamp(1.5rem, 3vw, 2rem);
+  border-radius: 18px;
+  background: var(--mk-ground);
+  border: 1px solid var(--mk-line);
+}
+
+.mk-verticals-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mk-blue);
+}
+
+.mk-verticals-title {
+  margin: 0.6rem 0 1.25rem;
+  font-size: 1.35rem;
+  line-height: 1.18;
+}
+
+.mk-verticals-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.mk-verticals-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 0.85rem;
+  border-radius: 10px;
+  background: var(--mk-paper);
+  border: 1px solid var(--mk-line);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--mk-ink);
+}
+
+.mk-verticals-list svg {
+  color: var(--mk-blue);
+}
+
+.mk-verticals-foot {
+  margin-top: 1.35rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--mk-line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.mk-verticals-foot p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--mk-muted);
+}
+
+/* ─── CONSULTATION PANEL ──────────────────────────────────── */
+.mk-consult {
+  padding-block: clamp(3.25rem, 6vw, 5.25rem);
+  scroll-margin-top: 84px;
+}
+
+.mk-consult-panel {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  background: var(--mk-navy);
+  padding: clamp(2.25rem, 4.5vw, 3.5rem) clamp(1.5rem, 4vw, 3.25rem) clamp(2rem, 4vw, 3rem);
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(2rem, 4.5vw, 3.5rem);
+  align-items: start;
+}
+
+.mk-consult-ticks {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 10px;
+  background: var(--mk-tape);
+}
+
+.mk-consult-copy {
+  color: #fff;
+  padding-top: 0.5rem;
+}
+
+.mk-consult-tag {
+  display: inline-block;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(245, 184, 46, 0.18);
+  border: 1px solid rgba(245, 184, 46, 0.45);
+  color: var(--mk-tape);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.mk-consult-title {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(1.85rem, 3vw, 2.55rem);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+}
+
+.mk-consult-lead {
+  margin: 0.9rem 0 1.75rem;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.76);
+}
+
+.mk-consult-list {
+  list-style: none;
+  margin: 0;
+  padding: 1.35rem 0 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  display: grid;
+  gap: 0.85rem;
+}
+
+.mk-consult-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.mk-consult-list svg {
+  margin-top: 2px;
+  color: var(--mk-tape);
+}
+
+.mk-consult-form {
+  background: var(--mk-paper);
+  border-radius: 16px;
+  padding: clamp(1.35rem, 2.8vw, 2rem);
+  box-shadow: 0 24px 48px -28px rgba(0, 0, 0, 0.55);
+}
+
+/* ─── RESPONSIVE ──────────────────────────────────────────── */
+@media (max-width: 1120px) {
+  .mk-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mk-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 960px) {
+  .mk-hero-grid,
+  .mk-process-top,
+  .mk-why-grid,
+  .mk-consult-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .mk-hero-visual {
+    padding-bottom: 0;
+  }
+
+  .mk-hero-card {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    max-width: none;
+    margin-top: -2rem;
+    margin-inline: 0.75rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .mk-grid,
+  .mk-steps,
+  .mk-diff-list {
+    grid-template-columns: 1fr;
+  }
+
+  .mk-btn {
+    white-space: normal;
+  }
+}

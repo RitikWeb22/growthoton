@@ -1,0 +1,2 @@
+import { Link } from 'react-router';
+export function SiteFooter(){return <footer><Link className="brand" to="/">Growthoton®</Link><p>Local skills. Better spaces.</p><div><Link to="/quote">Contact & project inquiries</Link><Link to="/marketing">Digital marketing</Link><Link to="/login">Admin sign in</Link></div><small>© 2026 Growthoton. Contact details submitted here are kept private and used to respond to your inquiry.</small></footer>;}

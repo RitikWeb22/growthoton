@@ -1,0 +1,27 @@
+# Next.js
+.next/
+out/
+
+# Dependencies
+node_modules/
+
+# Environment files
+.env
+.env*.local
+
+# Build output & caches
+dist/
+.cache/
+*.log
+
+# PocketBase data
+apps/pocketbase/pb_data/
+apps/pocketbase/pocketbase
+pocketbase/pb_data/
+
+# Archives & reports
+*.tar.gz
+*.zip
+coverage/
+playwright-report/
+test-results/
