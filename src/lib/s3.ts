@@ -63,7 +63,7 @@ export async function uploadFileToStorage(file: File): Promise<string> {
 				ContentType: file.type || 'image/jpeg',
 			}),
 		);
-		return buildPublicS3Url(key);
+		return `/api/media/${key}`;
 	}
 
 	const uploadDir = path.join(process.cwd(), 'public', 'uploads');

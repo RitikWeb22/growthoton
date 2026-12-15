@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import '../contractors.css';
 import { ContractorProfile } from '@/components/contractor-profile';
 import { ensureDatabaseSeeded } from '@/lib/seed';
 import { query } from '@/lib/db';
@@ -48,9 +49,10 @@ export async function generateMetadata({
 
 	if (!c) {
 		return buildPageMetadata({
-			title: 'Contractor Profile & Portfolio',
-			description: 'Explore local contractor profiles, services, and project portfolios on Growthoton.',
+			title: 'Contractor Profile Not Found',
+			description: 'Explore verified local contractor profiles, services, and project portfolios on Growthoton.',
 			path: `/contractors/${id}`,
+			noindex: true,
 		});
 	}
 
@@ -88,6 +90,7 @@ export default async function ContractorDetailPage({
 				telephone: c.phone || undefined,
 				email: c.email || undefined,
 				sameAs: c.website ? [c.website] : undefined,
+				knowsAbout: c.category_name ? [c.category_name] : undefined,
 				address: {
 					'@type': 'PostalAddress',
 					addressLocality: c.location,

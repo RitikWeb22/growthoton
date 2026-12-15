@@ -12,12 +12,21 @@ import {
 	TrendingUp,
 	Zap,
 } from 'lucide-react';
+import { breadcrumbJsonLd, buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
 	title: 'About Growthoton — Local Services & Business Growth',
 	description:
-		'Learn how Growthoton connects customers with local contractors and helps service businesses grow online.',
-};
+		'Learn how Growthoton connects homeowners with verified local contractors across India and helps trade businesses grow online with Meta Ads, Google Ads, and Local SEO.',
+	path: '/about',
+	image: '/images/how-it-works.jpg',
+	keywords: [
+		'about Growthoton',
+		'local contractor marketplace India',
+		'contractor directory India',
+		'trade business marketing partner',
+	],
+});
 
 const MISSION_CARDS = [
 	{
@@ -71,8 +80,14 @@ const PARTNER_PILLARS = [
 ];
 
 export default function AboutPage() {
+	const crumbs = breadcrumbJsonLd([
+		{ name: 'Home', path: '/' },
+		{ name: 'About', path: '/about' },
+	]);
+
 	return (
 		<main>
+			<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbs) }} />
 			{/* Hero */}
 			<section className="about-hero">
 				<div className="container about-hero-grid">

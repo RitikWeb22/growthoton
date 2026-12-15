@@ -1,32 +1,42 @@
-import type { Metadata } from 'next';
-import { Archivo, Inter, Plus_Jakarta_Sans } from 'next/font/google';
+import type { Metadata, Viewport } from 'next';
+import { Instrument_Sans, Space_Grotesk, Space_Mono } from 'next/font/google';
 import './globals.css';
 import { SiteHeader } from '@/components/site-header';
 import { SiteFooter } from '@/components/site-footer';
+import { QuickRequestWidget } from '@/components/quick-request-widget';
 import { LenisProvider } from '@/components/lenis-provider';
 import { MotionShell } from '@/components/motion-shell';
 import { Toaster } from '@/components/ui/sonner';
 import { SITE_NAME, SITE_URL, organizationJsonLd, websiteJsonLd } from '@/lib/seo';
 
-const inter = Inter({
+export const viewport: Viewport = {
+	width: 'device-width',
+	initialScale: 1,
+	themeColor: '#18181B',
+};
+
+const instrumentSans = Instrument_Sans({
+	subsets: ['latin'],
 	weight: ['400', '500', '600', '700'],
-	subsets: ['latin'],
+	style: 'normal',
 	display: 'swap',
-	variable: '--font-roboto',
+	variable: '--font-sans',
 });
 
-const plusJakarta = Plus_Jakarta_Sans({
-	weight: ['500', '600', '700', '800'],
+const spaceGrotesk = Space_Grotesk({
 	subsets: ['latin'],
+	weight: ['500', '600', '700'],
+	style: 'normal',
 	display: 'swap',
-	variable: '--font-roboto-slab',
-});
-
-const archivo = Archivo({
-	subsets: ['latin'],
-	display: 'swap',
-	axes: ['wdth'],
 	variable: '--font-display',
+});
+
+const spaceMono = Space_Mono({
+	subsets: ['latin'],
+	weight: ['400', '700'],
+	style: 'normal',
+	display: 'swap',
+	variable: '--font-mono',
 });
 
 export const metadata: Metadata = {
@@ -47,8 +57,15 @@ export const metadata: Metadata = {
 		'digital marketing for contractors',
 		'Growthoton',
 	],
+	category: 'Home & Construction Marketplace',
+	creator: SITE_NAME,
+	publisher: SITE_NAME,
 	alternates: {
 		canonical: SITE_URL,
+		languages: {
+			'en-IN': SITE_URL,
+			'x-default': SITE_URL,
+		},
 	},
 	robots: {
 		index: true,
@@ -79,9 +96,14 @@ export const metadata: Metadata = {
 		images: ['/images/hero-homeowner.jpg'],
 	},
 	icons: {
-		icon: '/favicon.png?v=2',
-		shortcut: '/favicon.png?v=2',
-		apple: '/favicon.png?v=2',
+		icon: [
+			{ url: '/favicon.ico', sizes: '48x48' },
+			{ url: '/favicon-48x48.png', type: 'image/png', sizes: '48x48' },
+			{ url: '/favicon-96x96.png', type: 'image/png', sizes: '96x96' },
+			{ url: '/favicon-192x192.png', type: 'image/png', sizes: '192x192' },
+		],
+		shortcut: '/favicon.ico',
+		apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
 	},
 };
 
@@ -94,7 +116,7 @@ export default function RootLayout({
 	const siteSchema = websiteJsonLd();
 
 	return (
-		<html lang="en" className={`${inter.variable} ${plusJakarta.variable} ${archivo.variable}`} suppressHydrationWarning>
+		<html lang="en" className={`${instrumentSans.variable} ${spaceGrotesk.variable} ${spaceMono.variable}`} suppressHydrationWarning>
 			<body suppressHydrationWarning>
 				<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }} />
 				<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteSchema) }} />
@@ -103,6 +125,7 @@ export default function RootLayout({
 						<SiteHeader />
 						<MotionShell>{children}</MotionShell>
 						<SiteFooter />
+						<QuickRequestWidget />
 					</div>
 					<Toaster />
 				</LenisProvider>

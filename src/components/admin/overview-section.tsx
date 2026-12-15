@@ -20,12 +20,12 @@ export interface OverviewStats {
 }
 
 const FUNNEL_COLORS: Record<string, string> = {
-	New: 'bg-[#0a58ca]',
-	Contacted: 'bg-amber-500',
-	Assigned: 'bg-indigo-500',
-	'In Progress': 'bg-orange-500',
-	Converted: 'bg-emerald-500',
-	Lost: 'bg-slate-300',
+	New: 'bg-[#18181B]',
+	Contacted: 'bg-[#52525B]',
+	Assigned: 'bg-[#71717A]',
+	'In Progress': 'bg-[#A1A1AA]',
+	Converted: 'bg-[#456818]',
+	Lost: 'bg-[#E4E4E7]',
 };
 
 export function OverviewSection({
@@ -85,28 +85,28 @@ export function OverviewSection({
 		count: number;
 		icon: typeof ClipboardList;
 	}[] = [
-		{ tab: 'leads', label: 'New customer leads', count: stats.newLeads, icon: ClipboardList },
-		{ tab: 'registrations', label: 'Pending business applications', count: stats.newRegistrations, icon: UserPlus },
-		{ tab: 'marketing_leads', label: 'New marketing inquiries', count: stats.newMarketing, icon: TrendingUp },
+		{ tab: 'leads', label: 'New quote requests', count: stats.newLeads, icon: ClipboardList },
+		{ tab: 'registrations', label: 'Pending practice applications', count: stats.newRegistrations, icon: UserPlus },
+		{ tab: 'marketing_leads', label: 'New marketing requests', count: stats.newMarketing, icon: TrendingUp },
 	];
 
 	return (
-		<div className="space-y-6">
-			{/* Asymmetric Hero: Lead Dispatch Funnel (7 cols) + Action Queue (5 cols) */}
+		<div className="space-y-5">
+			{/* Top Split: Request Pipeline (7 cols) + Action Queue (5 cols) */}
 			<div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
 				<section
-					aria-label="Customer lead pipeline"
-					className="lg:col-span-7 bg-white border border-slate-200/80 rounded-xl p-5 flex flex-col justify-between"
+					aria-label="Customer request pipeline"
+					className="lg:col-span-7 bg-white border border-[#E4E4E7] rounded-lg p-5 flex flex-col justify-between"
 				>
 					<div>
 						<div className="flex items-start justify-between gap-4">
 							<div>
-								<div className="text-xs font-medium text-slate-500">Customer lead pipeline</div>
-								<div className="flex items-baseline gap-3 mt-1">
-									<span className="text-3xl font-bold text-slate-900 tabular-nums tracking-tight">
+								<div className="text-[12px] font-medium text-[#52525B]">Customer request pipeline</div>
+								<div className="flex items-baseline gap-3 mt-1.5">
+									<span className="font-display text-[32px] leading-none font-semibold text-[#18181B] tabular-nums tracking-[-0.03em]">
 										{stats.totalLeads}
 									</span>
-									<span className="text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-2 py-0.5 rounded-full tabular-nums">
+									<span className="font-mono text-[11px] font-medium text-[#263D09] bg-[#E7F2D8] px-2.5 py-0.5 rounded-full tabular-nums">
 										{conversionRate}% converted
 									</span>
 								</div>
@@ -114,22 +114,22 @@ export function OverviewSection({
 							<button
 								type="button"
 								onClick={() => onNavigate('leads')}
-								className="text-xs font-semibold text-[#0a58ca] hover:underline shrink-0"
+								className="text-[12px] font-medium text-[#18181B] hover:underline underline-offset-4 active:scale-[0.97] transition-transform duration-100 shrink-0"
 							>
-								Manage leads
+								Manage requests
 							</button>
 						</div>
 
 						{/* Segmented Pipeline Bar */}
-						<div className="mt-5 h-2.5 w-full rounded-full bg-slate-100 overflow-hidden flex gap-0.5">
+						<div className="mt-5 h-2 w-full rounded-full bg-[#F7F5F3] overflow-hidden flex gap-0.5">
 							{stats.totalLeads === 0 ? (
-								<div className="h-full w-full bg-slate-100" />
+								<div className="h-full w-full bg-[#F7F5F3]" />
 							) : (
 								funnelStages.map((stage) =>
 									stage.count > 0 ? (
 										<div
 											key={stage.status}
-											className={`h-full ${FUNNEL_COLORS[stage.status] || 'bg-slate-400'}`}
+											className={`h-full ${FUNNEL_COLORS[stage.status] || 'bg-[#71717A]'}`}
 											style={{ width: `${Math.max(stage.pct, 4)}%` }}
 											title={`${stage.status}: ${stage.count}`}
 										/>
@@ -140,17 +140,19 @@ export function OverviewSection({
 					</div>
 
 					{/* Stage Breakdown */}
-					<div className="grid grid-cols-3 sm:grid-cols-6 gap-2.5 mt-5 pt-4 border-t border-slate-100">
+					<div className="grid grid-cols-3 sm:grid-cols-6 gap-3 mt-5 pt-4 border-t border-[#E4E4E7]">
 						{funnelStages.map((stage) => (
 							<div key={stage.status}>
-								<div className="flex items-center gap-1.5 text-[11px] font-medium text-slate-500">
+								<div className="flex items-center gap-1.5 text-[11px] font-medium text-[#52525B]">
 									<span
-										className={`w-2 h-2 rounded-full shrink-0 ${FUNNEL_COLORS[stage.status] || 'bg-slate-400'}`}
+										className={`w-2 h-2 rounded-full shrink-0 ${FUNNEL_COLORS[stage.status] || 'bg-[#71717A]'}`}
 										aria-hidden="true"
 									/>
 									<span className="truncate">{stage.status}</span>
 								</div>
-								<div className="text-base font-bold text-slate-900 mt-0.5 tabular-nums">{stage.count}</div>
+								<div className="font-mono text-[15px] font-normal text-[#18181B] mt-1 tabular-nums">
+									{stage.count}
+								</div>
 							</div>
 						))}
 					</div>
@@ -158,11 +160,11 @@ export function OverviewSection({
 
 				<section
 					aria-label="Action required"
-					className="lg:col-span-5 bg-white border border-slate-200/80 rounded-xl p-5 flex flex-col justify-between"
+					className="lg:col-span-5 bg-white border border-[#E4E4E7] rounded-lg p-5 flex flex-col justify-between"
 				>
-					<h2 className="text-sm font-bold text-slate-900 mb-3">Action required</h2>
+					<h2 className="font-display text-[14px] font-semibold text-[#18181B] mb-3">Action required</h2>
 
-					<div className="divide-y divide-slate-100 flex-1 flex flex-col justify-center">
+					<div className="divide-y divide-[#E4E4E7] flex-1 flex flex-col justify-center">
 						{triageRows.map((row) => {
 							const Icon = row.icon;
 							const pending = row.count > 0;
@@ -171,22 +173,22 @@ export function OverviewSection({
 									key={row.tab}
 									type="button"
 									onClick={() => onNavigate(row.tab)}
-									className="py-3.5 first:pt-1 last:pb-1 flex items-center justify-between gap-3 text-left group"
+									className="py-3 first:pt-1 last:pb-1 px-2 -mx-2 rounded-md flex items-center justify-between gap-3 text-left hover:bg-[#F7F5F3] active:scale-[0.99] transition-all duration-150"
 								>
-									<div className="flex items-center gap-3 min-w-0">
+									<div className="flex items-center gap-2.5 min-w-0">
 										<Icon
-											size={16}
-											className={`shrink-0 ${pending ? 'text-[#0a58ca]' : 'text-slate-400'}`}
+											size={15}
+											className={`shrink-0 ${pending ? 'text-[#456818]' : 'text-[#71717A]'}`}
 											aria-hidden="true"
 										/>
-										<span className="text-sm font-semibold text-slate-900 group-hover:text-[#0a58ca] transition-colors truncate">
+										<span className="text-[13.5px] font-medium text-[#18181B] truncate">
 											{row.label}
 										</span>
 									</div>
 
 									<span
-										className={`text-xs font-bold px-2.5 py-0.5 rounded-full tabular-nums shrink-0 ${
-											pending ? 'bg-[#0a58ca] text-white' : 'bg-slate-100 text-slate-500'
+										className={`font-mono text-[12px] px-2.5 py-0.5 rounded-full tabular-nums shrink-0 ${
+											pending ? 'bg-[#18181B] text-white' : 'bg-[#F7F5F3] text-[#71717A]'
 										}`}
 									>
 										{row.count}
@@ -198,94 +200,99 @@ export function OverviewSection({
 				</section>
 			</div>
 
-			{/* Unified Directory & Pipeline Strip */}
+			{/* Unified Directory & Pipeline Ledger Strip */}
 			<section
 				aria-label="Marketplace summary"
-				className="bg-white border border-slate-200/80 rounded-xl grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-slate-100"
+				className="bg-white border border-[#E4E4E7] rounded-lg grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-[#E4E4E7]"
 			>
 				<div className="p-4">
-					<div className="text-xs font-medium text-slate-500">Published contractors</div>
-					<div className="text-xl font-bold text-slate-900 mt-0.5 tabular-nums">
+					<div className="text-[12px] font-medium text-[#52525B]">Published specialists</div>
+					<div className="font-mono text-[20px] text-[#18181B] mt-1 tabular-nums">
 						{stats.activeContractors}
-						<span className="text-xs font-medium text-slate-400 ml-1">/ {stats.totalContractors}</span>
+						<span className="text-[12px] text-[#71717A] ml-1">/ {stats.totalContractors}</span>
 					</div>
 				</div>
 
 				<div className="p-4">
-					<div className="text-xs font-medium text-slate-500">Verified profiles</div>
-					<div className="text-xl font-bold text-slate-900 mt-0.5 tabular-nums">{verifiedCount}</div>
+					<div className="text-[12px] font-medium text-[#52525B]">Verified profiles</div>
+					<div className="font-mono text-[20px] text-[#18181B] mt-1 tabular-nums">{verifiedCount}</div>
 				</div>
 
 				<div className="p-4">
-					<div className="text-xs font-medium text-slate-500">Assigned leads</div>
-					<div className="text-xl font-bold text-slate-900 mt-0.5 tabular-nums">{stats.assignedLeads}</div>
+					<div className="text-[12px] font-medium text-[#52525B]">Assigned requests</div>
+					<div className="font-mono text-[20px] text-[#18181B] mt-1 tabular-nums">{stats.assignedLeads}</div>
 				</div>
 
 				<div className="p-4">
-					<div className="text-xs font-medium text-slate-500">Marketing inquiries</div>
-					<div className="text-xl font-bold text-slate-900 mt-0.5 tabular-nums">{stats.marketingCount}</div>
+					<div className="text-[12px] font-medium text-[#52525B]">Marketing requests</div>
+					<div className="font-mono text-[20px] text-[#18181B] mt-1 tabular-nums">{stats.marketingCount}</div>
 				</div>
 			</section>
 
-			{/* Demand Chart + Recent Inquiries */}
+			{/* Demand Chart + Recent Requests */}
 			<div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-				<div className="lg:col-span-7 bg-white border border-slate-200/80 rounded-xl p-5">
-					<h2 className="text-sm font-bold text-slate-900 mb-4">Demand by service category</h2>
+				<div className="lg:col-span-7 bg-white border border-[#E4E4E7] rounded-lg p-5">
+					<h2 className="font-display text-[14px] font-semibold text-[#18181B] mb-4">
+						Demand by service category
+					</h2>
 					{leadsByCategory.length === 0 ? (
 						<div className="py-14 text-center">
-							<p className="text-sm text-slate-500 m-0">No customer leads recorded yet.</p>
+							<p className="text-[13.5px] text-[#52525B] m-0">No customer requests recorded yet.</p>
 						</div>
 					) : (
 						<div className="h-64">
 							<ResponsiveContainer width="100%" height="100%">
 								<BarChart data={leadsByCategory}>
-									<CartesianGrid vertical={false} stroke="#eef2f7" />
+									<CartesianGrid vertical={false} stroke="#E4E4E7" />
 									<XAxis
 										dataKey="name"
-										tick={{ fontSize: 11, fill: '#64748b' }}
+										tick={{ fontSize: 11, fill: '#52525B' }}
 										axisLine={false}
 										tickLine={false}
 									/>
 									<YAxis
 										allowDecimals={false}
-										tick={{ fontSize: 11, fill: '#64748b' }}
+										tick={{ fontSize: 11, fill: '#52525B' }}
 										axisLine={false}
 										tickLine={false}
 									/>
 									<Tooltip
 										contentStyle={{
-											borderRadius: '0.65rem',
-											border: '1px solid #e2e8f0',
+											borderRadius: '6px',
+											border: '1px solid #E4E4E7',
 											fontSize: '12px',
+											boxShadow: 'none',
 										}}
 									/>
-									<Bar dataKey="count" fill="#0a58ca" radius={[5, 5, 0, 0]} />
+									<Bar dataKey="count" fill="#18181B" radius={[4, 4, 0, 0]} />
 								</BarChart>
 							</ResponsiveContainer>
 						</div>
 					)}
 				</div>
 
-				<div className="lg:col-span-5 bg-white border border-slate-200/80 rounded-xl p-5 flex flex-col">
+				<div className="lg:col-span-5 bg-white border border-[#E4E4E7] rounded-lg p-5 flex flex-col">
 					<div className="flex items-center justify-between mb-3">
-						<h2 className="text-sm font-bold text-slate-900">Recent customer inquiries</h2>
+						<h2 className="font-display text-[14px] font-semibold text-[#18181B]">
+							Recent quote requests
+						</h2>
 						<button
 							type="button"
 							onClick={() => onNavigate('leads')}
-							className="text-xs font-semibold text-[#0a58ca] hover:underline"
+							className="text-[12px] font-medium text-[#18181B] hover:underline underline-offset-4"
 						>
 							View all
 						</button>
 					</div>
 					{leads.length === 0 ? (
-						<p className="text-sm text-slate-500 py-12 text-center my-auto">No inquiries yet.</p>
+						<p className="text-[13.5px] text-[#52525B] py-12 text-center my-auto">No requests yet.</p>
 					) : (
-						<div className="divide-y divide-slate-100">
+						<div className="divide-y divide-[#E4E4E7]">
 							{leads.slice(0, 5).map((l) => (
 								<div key={l.id} className="py-2.5 flex items-center justify-between gap-3">
 									<div className="min-w-0">
-										<div className="text-sm font-semibold text-slate-900 truncate">{l.name}</div>
-										<div className="text-xs text-slate-500 truncate">
+										<div className="text-[13.5px] font-medium text-[#18181B] truncate">{l.name}</div>
+										<div className="text-[12px] text-[#52525B] truncate">
 											{l.category || 'General'} · {l.location || 'No location'}
 										</div>
 									</div>
@@ -299,26 +306,32 @@ export function OverviewSection({
 
 			{/* Bottom Queues */}
 			<div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-				<div className="bg-white border border-slate-200/80 rounded-xl p-5">
+				<div className="bg-white border border-[#E4E4E7] rounded-lg p-5">
 					<div className="flex items-center justify-between mb-3">
-						<h2 className="text-sm font-bold text-slate-900">Recent marketing inquiries</h2>
+						<h2 className="font-display text-[14px] font-semibold text-[#18181B]">
+							Recent marketing requests
+						</h2>
 						<button
 							type="button"
 							onClick={() => onNavigate('marketing_leads')}
-							className="text-xs font-semibold text-[#0a58ca] hover:underline"
+							className="text-[12px] font-medium text-[#18181B] hover:underline underline-offset-4"
 						>
 							View all
 						</button>
 					</div>
 					{marketing.length === 0 ? (
-						<p className="text-sm text-slate-500 py-8 text-center">No marketing inquiries yet.</p>
+						<p className="text-[13.5px] text-[#52525B] py-8 text-center">No marketing requests yet.</p>
 					) : (
-						<div className="divide-y divide-slate-100">
+						<div className="divide-y divide-[#E4E4E7]">
 							{marketing.slice(0, 4).map((m) => (
 								<div key={m.id} className="py-2.5 flex items-center justify-between gap-3">
 									<div className="min-w-0">
-										<div className="text-sm font-semibold text-slate-900 truncate">{m.business || m.name}</div>
-										<div className="text-xs text-slate-500 truncate">{m.service || 'Marketing consultation'}</div>
+										<div className="text-[13.5px] font-medium text-[#18181B] truncate">
+											{m.business || m.name}
+										</div>
+										<div className="text-[12px] text-[#52525B] truncate">
+											{m.service || 'Marketing consultation'}
+										</div>
 									</div>
 									<StatusPill status={m.status} />
 								</div>
@@ -327,26 +340,28 @@ export function OverviewSection({
 					)}
 				</div>
 
-				<div className="bg-white border border-slate-200/80 rounded-xl p-5">
+				<div className="bg-white border border-[#E4E4E7] rounded-lg p-5">
 					<div className="flex items-center justify-between mb-3">
-						<h2 className="text-sm font-bold text-slate-900">Recent business applications</h2>
+						<h2 className="font-display text-[14px] font-semibold text-[#18181B]">
+							Recent practice applications
+						</h2>
 						<button
 							type="button"
 							onClick={() => onNavigate('registrations')}
-							className="text-xs font-semibold text-[#0a58ca] hover:underline"
+							className="text-[12px] font-medium text-[#18181B] hover:underline underline-offset-4"
 						>
 							View all
 						</button>
 					</div>
 					{registrations.length === 0 ? (
-						<p className="text-sm text-slate-500 py-8 text-center">No applications yet.</p>
+						<p className="text-[13.5px] text-[#52525B] py-8 text-center">No applications yet.</p>
 					) : (
-						<div className="divide-y divide-slate-100">
+						<div className="divide-y divide-[#E4E4E7]">
 							{registrations.slice(0, 4).map((r) => (
 								<div key={r.id} className="py-2.5 flex items-center justify-between gap-3">
 									<div className="min-w-0">
-										<div className="text-sm font-semibold text-slate-900 truncate">{r.name}</div>
-										<div className="text-xs text-slate-500 truncate">
+										<div className="text-[13.5px] font-medium text-[#18181B] truncate">{r.name}</div>
+										<div className="text-[12px] text-[#52525B] truncate">
 											{r.category || 'General'} · {r.location || 'No location'}
 										</div>
 									</div>

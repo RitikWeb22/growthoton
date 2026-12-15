@@ -18,12 +18,15 @@ export const metadata: Metadata = buildPageMetadata({
 		'Compare verified civil contractors, interior designers, renovators, electricians, and plumbers across India. Contact pros directly with zero booking fees, or grow your trade business with Meta Ads, Google Ads, and Local SEO.',
 	path: '/',
 	image: '/images/hero-homeowner.jpg',
+	absoluteTitle: true,
 	keywords: [
 		'find local contractors',
 		'home renovation India',
 		'interior designers Delhi Mumbai Bengaluru',
 		'civil contractors near me',
 		'contractor marketing agency India',
+		'verified local contractors India',
+		'home construction contractors near me',
 	],
 });
 

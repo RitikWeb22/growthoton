@@ -11,7 +11,6 @@ import {
 	ChevronRight,
 	Expand,
 	Globe,
-	Images,
 	Mail,
 	MapPin,
 	MessageCircle,
@@ -72,7 +71,7 @@ function PortfolioLightbox({
 				<div className="lb-meta">
 					<strong>{businessName}</strong>
 					<span>
-						Photo {index + 1} of {images.length}
+						{index + 1} / {images.length}
 					</span>
 				</div>
 				<button type="button" className="lb-close" onClick={onClose} aria-label="Close gallery">
@@ -142,7 +141,7 @@ export function ContractorProfile() {
 
 	if (result.isLoading) {
 		return (
-			<section className="page-shell">
+			<section className="cdp-shell">
 				<div className="container">
 					<div className="page-loader-card" style={{ marginInline: 'auto', paddingBlock: '4rem' }}>
 						<span className="page-loader-mark" aria-hidden="true">
@@ -151,7 +150,7 @@ export function ContractorProfile() {
 						<div className="page-loader-track" aria-hidden="true">
 							<span className="page-loader-bar" />
 						</div>
-						<p className="page-loader-text">Loading business profile...</p>
+						<p className="page-loader-text">Loading profile...</p>
 					</div>
 				</div>
 			</section>
@@ -160,15 +159,11 @@ export function ContractorProfile() {
 
 	if (result.error) {
 		return (
-			<section className="page-shell">
+			<section className="cdp-shell">
 				<div className="container">
-					<div className="status-banner error" role="alert">
-						Unable to load profile.{' '}
-						<button
-							type="button"
-							onClick={() => void result.reload()}
-							style={{ textDecoration: 'underline', background: 'none', border: 0 }}
-						>
+					<div className="cd-error" role="alert">
+						<span>Unable to load profile right now.</span>
+						<button type="button" onClick={() => void result.reload()}>
 							Retry
 						</button>
 					</div>
@@ -179,15 +174,12 @@ export function ContractorProfile() {
 
 	if (!c) {
 		return (
-			<section className="page-shell">
-				<div className="container form-card" style={{ textAlign: 'center', maxWidth: 560, marginInline: 'auto' }}>
-					<h1>Business Profile Not Found</h1>
-					<p style={{ color: 'var(--ink-muted)', margin: '0.75rem 0 1.5rem' }}>
-						This contractor listing may have been unpublished or moved.
-					</p>
-					<Link href="/contractors" className="btn-primary">
-						<ArrowLeft size={16} />
-						<span>Back to Contractor Directory</span>
+			<section className="cdp-shell">
+				<div className="container cdp-not-found">
+					<h1 className="cd-display">Profile not found</h1>
+					<p>This specialist listing may have been unpublished or moved.</p>
+					<Link href="/contractors" className="cd-btn cd-btn-primary">
+						Back to specialists
 					</Link>
 				</div>
 			</section>
@@ -199,7 +191,7 @@ export function ContractorProfile() {
 	const telHref = getTelUrl(c.phone);
 	const waHref = getWhatsAppUrl(
 		c.whatsapp || c.phone,
-		`Hello ${c.name}, I found your business on Growthoton and would like a project quote.`,
+		`Hello ${c.name}, I found your profile on Growthoton and would like a project quote.`,
 	);
 
 	const servicesList =
@@ -223,165 +215,142 @@ export function ContractorProfile() {
 		: [];
 
 	return (
-		<section className="page-shell">
+		<main className="cd cdp-shell">
 			<div className="container">
-				<div style={{ marginBottom: '1.25rem' }}>
-					<Link href="/contractors" className="header-link">
-						<ArrowLeft size={15} />
-						<span>Back to Directory</span>
+				<div className="cdp-back-row">
+					<Link href="/contractors" className="cdp-back-link">
+						<ArrowLeft size={15} aria-hidden="true" />
+						<span>All specialists</span>
 					</Link>
 				</div>
 
-				{coverUrl && (
-					<div className="profile-cover">
-						<img src={coverUrl} alt={`${c.name} cover`} />
-					</div>
-				)}
+				{/* Profile Header Card */}
+				<header className="cdp-header-card">
+					{coverUrl ? (
+						<div className="cdp-cover">
+							<img src={coverUrl} alt={`${c.name} cover`} />
+						</div>
+					) : null}
 
-				<div className="profile-layout">
-					<div>
-						<div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1rem' }}>
+					<div className="cdp-header-body">
+						<div className="cdp-identity">
 							{logoUrl ? (
-								<img
-									src={logoUrl}
-									alt={`${c.name} logo`}
-									style={{
-										width: 64,
-										height: 64,
-										borderRadius: '0.65rem',
-										objectFit: 'cover',
-										border: '1px solid var(--line)',
-									}}
-								/>
+								<img src={logoUrl} alt={`${c.name} logo`} className="cdp-logo" />
 							) : (
-								<div className="contractor-logo-fallback" style={{ width: 64, height: 64, fontSize: '1.5rem' }}>
-									{c.name?.charAt(0)?.toUpperCase() || 'C'}
+								<div className="cdp-logo-fallback" aria-hidden="true">
+									{c.name?.charAt(0)?.toUpperCase() || 'S'}
 								</div>
 							)}
-							<div>
-								<div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap' }}>
-									<span className="eyebrow">{c.expand?.category?.name || 'Local Contractor'}</span>
-									{c.verified === true && (
-										<span
-											style={{
-												display: 'inline-flex',
-												alignItems: 'center',
-												gap: '0.25rem',
-												fontSize: '0.75rem',
-												fontWeight: 700,
-												color: '#15803d',
-												background: '#ecfdf5',
-												padding: '0.2rem 0.55rem',
-												borderRadius: '999px',
-											}}
-										>
-											<ShieldCheck size={13} /> Verified Business
+
+							<div className="cdp-identity-text">
+								<div className="cdp-badges">
+									<span className="cdp-cat-pill">{c.expand?.category?.name || 'Local specialist'}</span>
+									{c.verified === true ? (
+										<span className="cdp-verified-pill">
+											<ShieldCheck size={13} aria-hidden="true" />
+											<span>Verified specialist</span>
 										</span>
-									)}
+									) : null}
 								</div>
-								<h1 style={{ fontSize: 'clamp(1.75rem, 3vw, 2.5rem)', marginTop: '0.25rem' }}>{c.name}</h1>
+
+								<h1 className="cd-display cdp-title">{c.name}</h1>
+
+								{c.location || c.pincode ? (
+									<p className="cdp-location">
+										<MapPin size={14} aria-hidden="true" />
+										<span>
+											{c.location}
+											{c.pincode ? ` · ${c.pincode}` : ''}
+										</span>
+									</p>
+								) : null}
 							</div>
 						</div>
 
-						<div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', marginBottom: '1.75rem' }}>
-							{telHref && (
-								<a href={telHref} className="btn-outline">
-									<Phone size={16} />
-									<span>Call {c.phone}</span>
+						<div className="cdp-actions">
+							{telHref ? (
+								<a href={telHref} className="cd-btn cd-btn-ghost">
+									<Phone size={15} aria-hidden="true" />
+									<span>{c.phone}</span>
 								</a>
-							)}
-							{waHref && (
-								<a href={waHref} target="_blank" rel="noopener noreferrer" className="btn-whatsapp">
-									<MessageCircle size={16} />
-									<span>Chat on WhatsApp</span>
+							) : null}
+							{waHref ? (
+								<a href={waHref} target="_blank" rel="noopener noreferrer" className="cd-btn cd-btn-ghost cdp-wa-btn">
+									<MessageCircle size={15} aria-hidden="true" />
+									<span>WhatsApp</span>
 								</a>
-							)}
-							<a href="#inquiry" className="btn-primary">
-								<span>Get a Quote</span>
+							) : null}
+							<a href="#inquiry" className="cd-btn cd-btn-primary">
+								Request quote
 							</a>
 						</div>
+					</div>
+				</header>
 
-						<div className="form-card" style={{ marginBottom: '1.75rem' }}>
-							<h2 style={{ fontSize: '1.25rem', marginBottom: '0.75rem' }}>About the Business</h2>
-							<p style={{ color: 'var(--ink-muted)', margin: 0, whiteSpace: 'pre-line' }}>
-								{c.description || 'Contact this professional directly to discuss your project scope and timeline.'}
+				{/* 2-Column Content Split */}
+				<div className="cdp-layout">
+					<div className="cdp-main">
+						<section className="cdp-card" aria-labelledby="cdp-about-title">
+							<h2 id="cdp-about-title" className="cd-display cdp-card-heading">
+								About this practice
+							</h2>
+							<p className="cdp-desc">
+								{c.description ||
+									'Contact this specialist directly to discuss your project scope and timeline.'}
 							</p>
 
 							{servicesList.length > 0 && (
-								<div style={{ marginTop: '1.5rem', paddingTop: '1.25rem', borderTop: '1px solid var(--line)' }}>
-									<h3 style={{ fontSize: '1.05rem', marginBottom: '0.65rem' }}>Services Offered</h3>
-									<div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+								<div className="cdp-subblock">
+									<h3>Services offered</h3>
+									<div className="cdp-pill-list">
 										{servicesList.map((srv: string) => (
-											<span key={srv} className="hero-pill">
-												<CheckCircle2 size={13} style={{ color: 'var(--red)' }} />
-												{srv}
+											<span key={srv} className="cdp-pill">
+												<CheckCircle2 size={13} aria-hidden="true" />
+												<span>{srv}</span>
 											</span>
 										))}
 									</div>
 								</div>
 							)}
 
-							<div style={{ marginTop: '1.5rem', paddingTop: '1.25rem', borderTop: '1px solid var(--line)' }}>
-								<h3 style={{ fontSize: '1.05rem', marginBottom: '0.65rem' }}>Service Locations</h3>
-								<div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+							<div className="cdp-subblock">
+								<h3>Service locations</h3>
+								<div className="cdp-pill-list">
 									{locationsList.map((loc: string) => (
-										<span key={loc} className="hero-pill">
-											<MapPin size={13} style={{ color: 'var(--slate)' }} />
-											{loc}
+										<span key={loc} className="cdp-pill cdp-pill-loc">
+											<MapPin size={13} aria-hidden="true" />
+											<span>{loc}</span>
 										</span>
 									))}
 								</div>
 							</div>
 
 							{(c.email || c.website) && (
-								<div
-									style={{
-										marginTop: '1.5rem',
-										paddingTop: '1.25rem',
-										borderTop: '1px solid var(--line)',
-										display: 'flex',
-										flexWrap: 'wrap',
-										gap: '1.25rem',
-										fontSize: '0.9rem',
-									}}
-								>
+								<div className="cdp-contact-links">
 									{c.email && (
-										<a
-											href={`mailto:${c.email}`}
-											style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', color: 'var(--slate)' }}
-										>
-											<Mail size={15} />
-											{c.email}
+										<a href={`mailto:${c.email}`}>
+											<Mail size={15} aria-hidden="true" />
+											<span>{c.email}</span>
 										</a>
 									)}
 									{c.website && (
-										<a
-											href={c.website}
-											target="_blank"
-											rel="noreferrer"
-											style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', color: 'var(--slate)' }}
-										>
-											<Globe size={15} />
-											Visit Business Website
+										<a href={c.website} target="_blank" rel="noreferrer">
+											<Globe size={15} aria-hidden="true" />
+											<span>Visit website</span>
 										</a>
 									)}
 								</div>
 							)}
-						</div>
+						</section>
 
-						{/* Upgraded Project Portfolio with Lightbox Popup */}
-						<div className="pf-card">
-							<div className="pf-head">
-								<div>
-									<span className="eyebrow">
-										<Images size={13} aria-hidden="true" />
-										<span>Completed Work</span>
-									</span>
-									<h2 className="pf-title">Project Portfolio</h2>
-								</div>
+						<section className="cdp-card" aria-labelledby="cdp-portfolio-title">
+							<div className="cdp-portfolio-head">
+								<h2 id="cdp-portfolio-title" className="cd-display cdp-card-heading">
+									Project portfolio
+								</h2>
 								{portfolioUrls.length > 0 && (
-									<span className="pf-count">
-										{portfolioUrls.length} {portfolioUrls.length === 1 ? 'photo' : 'photos'} · Click to expand
+									<span className="cdp-photo-count">
+										{portfolioUrls.length} {portfolioUrls.length === 1 ? 'photo' : 'photos'}
 									</span>
 								)}
 							</div>
@@ -394,7 +363,7 @@ export function ContractorProfile() {
 											type="button"
 											className={`pf-tile${idx === 0 && portfolioUrls.length >= 3 ? ' pf-tile-lead' : ''}`}
 											onClick={() => setLightboxIndex(idx)}
-											aria-label={`Open ${c.name} project photo ${idx + 1} in popup`}
+											aria-label={`Open ${c.name} project photo ${idx + 1} in gallery`}
 										>
 											<img src={url} alt={`${c.name} completed project ${idx + 1}`} loading="lazy" />
 											<span className="pf-overlay" aria-hidden="true">
@@ -407,15 +376,14 @@ export function ContractorProfile() {
 									))}
 								</div>
 							) : (
-								<p style={{ color: 'var(--ink-muted)', margin: 0 }}>No portfolio photos uploaded yet.</p>
+								<p className="cdp-empty-note">No portfolio photos uploaded yet.</p>
 							)}
-						</div>
+						</section>
 					</div>
 
-					<aside id="inquiry" className="form-card" style={{ position: 'sticky', top: '96px' }}>
-						<span className="eyebrow">Request Quotation</span>
-						<h2 style={{ fontSize: '1.4rem', margin: '0.35rem 0 0.5rem' }}>Send Inquiry to {c.name}</h2>
-						<p style={{ fontSize: '0.875rem', color: 'var(--ink-muted)', marginBottom: '1.25rem' }}>
+					<aside id="inquiry" className="cdp-card cdp-inquiry">
+						<h2 className="cd-display cdp-inquiry-title">Request a quote from {c.name}</h2>
+						<p className="cdp-inquiry-sub">
 							Share your requirements and timeline to receive a direct response.
 						</p>
 						<InquiryForm kind="leads" contractor={c.id} />
@@ -432,6 +400,6 @@ export function ContractorProfile() {
 					onSelect={(next) => setLightboxIndex(next)}
 				/>
 			)}
-		</section>
+		</main>
 	);
 }

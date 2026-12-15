@@ -1,13 +1,33 @@
-# Growthoton — Next.js Application
+# Growthoton
 
-A marketplace and directory connecting homeowners and project owners with verified local contractors and specialists.
+A curated local home and construction services marketplace connecting homeowners and businesses with vetted specialists, paired with a full-featured digital marketing and admin operations platform.
+
+---
+
+## Overview
+
+Growthoton replaces cluttered service directories with an architectural, high-contrast interface built around the **Kora** design system (`#18181B` charcoal, `#FFFFFF` / `#F7F5F3` tonal surfaces, `#456818` olive-sage trust accents, and `Space Grotesk` / `Instrument Sans` / `Space Mono` typography).
+
+### Key Capabilities
+
+- **Service & Trade Discovery (`/services`)** — Scoped service categories grouped by discipline (Build & Structure, Interiors & Finishes, Systems & Utilities, Care & Protection) with live trade filtering.
+- **Specialist Directory (`/contractors`, `/contractors/[id]`)** — Searchable and filterable directory of verified local specialists with city, trade, and pincode filters, detailed profiles, and direct contact/quote actions.
+- **Project Quotes & Quick Requests (`/quote`, Quick Request Widget)** — Dedicated quote intake and a persistent quick-request popup for project quotes and digital marketing inquiries.
+- **Digital Marketing for Trades (`/marketing`)** — Dedicated growth and lead-generation service landing page featuring interactive StageShow product previews.
+- **Specialist Onboarding (`/register`)** — Application workflow for trades and professionals to join the network.
+- **Admin Operations Workspace (`/login`, `/admin`)** — Protected dashboard with Overview metrics, Customer Leads, Marketing Requests, Specialist Applications, Directory Management (Specialists & Categories with S3 media proxy), Website Content Editor, and Admin Settings.
+
+---
 
 ## Tech Stack
 
-- **Framework**: [Next.js 15](https://nextjs.org/) (App Router)
-- **UI & Styling**: React 19, Tailwind CSS, Radix UI Primitives, Lucide Icons
-- **Backend / Database**: PocketBase (schema migrations included in `apps/pocketbase`)
-- **Fonts**: Google Fonts Roboto & Roboto Slab via `next/font/google`
+- **Framework:** [Next.js 15](https://nextjs.org/) (App Router) + Custom Server (`server.mjs`)
+- **UI & Styling:** React 19, TypeScript, Tailwind CSS, Radix UI Primitives, Lucide Icons
+- **Motion:** Framer Motion, GSAP, Lenis
+- **Data & Auth:** PostgreSQL (`pg`), MongoDB (`mongoose`), PocketBase, Better Auth, `jose`
+- **Media Storage:** AWS S3 (`@aws-sdk/client-s3`) with `/api/media/[...key]` proxy
+- **Validation & Forms:** React Hook Form, Zod
+- **Typography:** Space Grotesk, Instrument Sans, Space Mono
 
 ---
 
@@ -21,17 +41,7 @@ npm install
 
 ### 2. Configure Environment
 
-Copy `.env.example` to `.env.local`:
-
-```bash
-cp .env.example .env.local
-```
-
-Default settings:
-```env
-POCKETBASE_URL=http://127.0.0.1:8090
-NEXT_PUBLIC_POCKETBASE_URL=http://127.0.0.1:8090
-```
+Create a `.env` or `.env.local` file in the project root with your database, authentication, and S3 storage credentials.
 
 ### 3. Run Development Server
 
@@ -39,29 +49,46 @@ NEXT_PUBLIC_POCKETBASE_URL=http://127.0.0.1:8090
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ---
 
-## Project Routes
+## Available Scripts
 
-- `/` — Homepage (Hero, How It Works, Category Services, For Professionals)
-- `/contractors` — Searchable and filterable contractor directory
-- `/contractors/[id]` — Contractor profile, project portfolio, direct contact
-- `/quote` — Private project inquiry form (`leads`)
-- `/register` — Business registration form for trades & professionals (`registrations`)
-- `/marketing` — Digital marketing inquiry form (`marketing_leads`)
-- `/login` — Administrator sign-in
-- `/admin` — Protected admin workspace with lead management, directory management, and metrics
-- `/api/health` — Health check endpoint
-- `/sitemap.xml` & `/robots.txt` — Automated SEO feeds
-- `/llms.txt` — LLM-friendly documentation endpoint
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the development server (`node server.mjs`) |
+| `npm run build` | Build the production Next.js bundle (`next build`) |
+| `npm run start` | Start the production server (`node server.mjs --prod`) |
+| `npm run lint` | Run Next.js ESLint checks |
+| `npm run typecheck` | Run TypeScript type checking (`tsc --noEmit`) |
 
 ---
 
-## Build for Production
+## Application Routes
+
+| Route | Purpose |
+| --- | --- |
+| `/` | Landing page (Hero, Category Marquee, How It Works, Two Sides, Digital Marketing, FAQ, CTA) |
+| `/services` | Scoped home & construction service categories |
+| `/contractors` | Searchable specialist directory with city, trade, and pincode filters |
+| `/contractors/[id]` | Specialist profile, portfolio, and direct inquiry |
+| `/marketing` | Digital marketing services for trades |
+| `/quote` | Project quote request form |
+| `/contact` | Contact page |
+| `/register` | Specialist practice registration |
+| `/login` | Admin sign-in |
+| `/admin` | Protected admin workspace (Leads, Marketing, Directory, Platform settings) |
+| `/api/media/[...key]` | Authenticated/proxied S3 media delivery |
+| `/api/health` | Health check endpoint |
+| `/sitemap.xml` & `/robots.txt` | Automated SEO feeds |
+
+---
+
+## Production Build
 
 ```bash
+npm run typecheck
 npm run build
 npm run start
 ```

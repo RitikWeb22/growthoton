@@ -9,12 +9,21 @@ import {
 	TrendingUp,
 } from 'lucide-react';
 import { InquiryForm } from '@/components/inquiry-form';
+import { breadcrumbJsonLd, buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-	title: 'List Your Business — Growthoton',
+export const metadata: Metadata = buildPageMetadata({
+	title: 'List Your Contracting or Trade Business Free',
 	description:
-		'Register your contracting or local service business on Growthoton to showcase your portfolio and receive customer inquiries.',
-};
+		'Register your construction firm, interior design studio, or local trade business on Growthoton to showcase your portfolio and receive direct phone, WhatsApp, and quote inquiries.',
+	path: '/register',
+	image: '/images/hero-contractors.jpg',
+	keywords: [
+		'list contractor business India',
+		'register construction company directory',
+		'get interior design leads India',
+		'free contractor listing India',
+	],
+});
 
 const REGISTER_BENEFITS = [
 	{
@@ -42,8 +51,14 @@ const BOTTOM_ITEMS = [
 ];
 
 export default function RegisterPage() {
+	const crumbs = breadcrumbJsonLd([
+		{ name: 'Home', path: '/' },
+		{ name: 'List Your Business', path: '/register' },
+	]);
+
 	return (
 		<main className="quote-shell">
+			<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbs) }} />
 			<div className="container">
 				<div className="quote-split">
 					<div className="quote-left">

@@ -232,6 +232,10 @@ export function slugify(text: string): string {
 
 export function getMediaUrl(pathOrFile?: string | null): string | null {
 	if (!pathOrFile) return null;
+	const s3Match = pathOrFile.match(/^https?:\/\/[^/]*s3[^/]*\/(?:[^/]+\/)?(uploads\/.+)$/i);
+	if (s3Match) {
+		return `/api/media/${s3Match[1]}`;
+	}
 	if (pathOrFile.startsWith('/') || pathOrFile.startsWith('http://') || pathOrFile.startsWith('https://')) {
 		return pathOrFile;
 	}

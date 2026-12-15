@@ -41,42 +41,64 @@ export function SiteFooter() {
 	return (
 		<footer className="site-footer">
 			<div className="container">
-				<div className="footer-top-5">
+				<div className="footer-top-kora">
 					<div className="footer-brand-col">
 						<Link href="/" className="footer-brand-name">
 							<span className="brand-mark" aria-hidden="true">
-								G
+								<img src="/logo.png" alt="" className="brand-logo-img" width={40} height={40} />
 							</span>
 							<span>Growthoton</span>
 						</Link>
 						<p className="footer-tagline">
-							Local contractor directory and digital marketing for service businesses.
+							Local specialist directory and digital marketing for trade practices.
 						</p>
+						<div className="footer-social">
+							{instagram && (
+								<a href={instagram} target="_blank" rel="noopener noreferrer" className="social-btn" aria-label="Instagram">
+									<Instagram size={15} />
+								</a>
+							)}
+							{linkedin && (
+								<a href={linkedin} target="_blank" rel="noopener noreferrer" className="social-btn" aria-label="LinkedIn">
+									<Linkedin size={15} />
+								</a>
+							)}
+							{twitter && (
+								<a href={twitter} target="_blank" rel="noopener noreferrer" className="social-btn" aria-label="X">
+									<Share2 size={15} />
+								</a>
+							)}
+							{waHref && (
+								<a href={waHref} target="_blank" rel="noopener noreferrer" className="social-btn" aria-label="WhatsApp">
+									<MessageCircle size={15} />
+								</a>
+							)}
+						</div>
 					</div>
 
 					<div className="footer-col">
-						<h4 className="footer-col-title">Quick Links</h4>
+						<h4 className="footer-col-title">Marketplace</h4>
 						<ul className="footer-links">
-							<li>
-								<Link href="/">Home</Link>
-							</li>
 							<li>
 								<Link href="/services">Services</Link>
 							</li>
 							<li>
-								<Link href="/contractors">Contractors</Link>
+								<Link href="/contractors">Specialists</Link>
 							</li>
 							<li>
-								<Link href="/about">About Us</Link>
+								<Link href="/marketing">Digital marketing</Link>
 							</li>
 							<li>
-								<Link href="/quote">Contact</Link>
+								<Link href="/register">List your practice</Link>
+							</li>
+							<li>
+								<Link href="/about">About</Link>
 							</li>
 						</ul>
 					</div>
 
 					<div className="footer-col">
-						<h4 className="footer-col-title">Services</h4>
+						<h4 className="footer-col-title">Categories</h4>
 						<ul className="footer-links">
 							{visibleCats.map((cat) => (
 								<li key={cat.id}>
@@ -86,67 +108,37 @@ export function SiteFooter() {
 								</li>
 							))}
 							<li>
-								<Link href="/marketing">Digital Marketing</Link>
-							</li>
-							<li>
-								<Link href="/contractors">All Categories</Link>
+								<Link href="/contractors">All categories</Link>
 							</li>
 						</ul>
 					</div>
 
 					<div className="footer-col">
-						<h4 className="footer-col-title">Get in Touch</h4>
+						<h4 className="footer-col-title">Contact</h4>
 						<ul className="footer-links footer-contact">
 							{telHref && (
 								<li className="footer-contact-line">
-									<Phone size={15} aria-hidden="true" />
+									<Phone size={14} aria-hidden="true" />
 									<a href={telHref}>{phone}</a>
 								</li>
 							)}
 							<li className="footer-contact-line">
-								<Mail size={15} aria-hidden="true" />
+								<Mail size={14} aria-hidden="true" />
 								<a href={`mailto:${email}`}>{email}</a>
 							</li>
 							<li className="footer-contact-line">
-								<MapPin size={15} aria-hidden="true" />
+								<MapPin size={14} aria-hidden="true" />
 								<span>{address}</span>
 							</li>
 						</ul>
 					</div>
-
-					<div className="footer-col">
-						<h4 className="footer-col-title">Follow Us</h4>
-						<div className="footer-social">
-							{instagram && (
-								<a href={instagram} target="_blank" rel="noopener noreferrer" className="social-btn" aria-label="Instagram">
-									<Instagram size={16} />
-								</a>
-							)}
-							{linkedin && (
-								<a href={linkedin} target="_blank" rel="noopener noreferrer" className="social-btn" aria-label="LinkedIn">
-									<Linkedin size={16} />
-								</a>
-							)}
-							{twitter && (
-								<a href={twitter} target="_blank" rel="noopener noreferrer" className="social-btn" aria-label="X">
-									<Share2 size={16} />
-								</a>
-							)}
-							{waHref && (
-								<a href={waHref} target="_blank" rel="noopener noreferrer" className="social-btn" aria-label="WhatsApp">
-									<MessageCircle size={16} />
-								</a>
-							)}
-						</div>
-					</div>
 				</div>
 
 				<div className="footer-bottom">
-					<p className="footer-copy">&copy; {year} Growthoton. All rights reserved.</p>
+					<p className="footer-copy">&copy; {year} Growthoton</p>
 					<div className="footer-legal">
-						<Link href="/privacy">Privacy Policy</Link>
-						<span aria-hidden="true">|</span>
-						<Link href="/terms">Terms &amp; Conditions</Link>
+						<Link href="/privacy">Privacy</Link>
+						<Link href="/terms">Terms</Link>
 					</div>
 				</div>
 			</div>

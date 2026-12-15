@@ -38,15 +38,15 @@ export const NAV_GROUPS: { group: string; items: NavItem[] }[] = [
 		group: 'Operations',
 		items: [
 			{ id: 'overview', label: 'Overview', icon: LayoutDashboard },
-			{ id: 'leads', label: 'Customer leads', icon: ClipboardList, badgeKey: 'newLeads' },
-			{ id: 'marketing_leads', label: 'Marketing leads', icon: TrendingUp, badgeKey: 'newMarketing' },
-			{ id: 'registrations', label: 'Registrations', icon: UserPlus, badgeKey: 'newRegistrations' },
+			{ id: 'leads', label: 'Quote requests', icon: ClipboardList, badgeKey: 'newLeads' },
+			{ id: 'marketing_leads', label: 'Marketing requests', icon: TrendingUp, badgeKey: 'newMarketing' },
+			{ id: 'registrations', label: 'Applications', icon: UserPlus, badgeKey: 'newRegistrations' },
 		],
 	},
 	{
 		group: 'Directory',
 		items: [
-			{ id: 'contractors', label: 'Contractors', icon: Building2 },
+			{ id: 'contractors', label: 'Specialists', icon: Building2 },
 			{ id: 'categories', label: 'Categories', icon: Layers },
 		],
 	},
@@ -62,29 +62,29 @@ export const NAV_GROUPS: { group: string; items: NavItem[] }[] = [
 export const ALL_NAV_ITEMS = NAV_GROUPS.flatMap((g) => g.items);
 
 export const STATUS_BADGE_MAP: Record<string, string> = {
-	New: 'bg-blue-50 text-[#0a58ca] border-blue-200/80',
-	Contacted: 'bg-amber-50 text-amber-800 border-amber-200/80',
-	Assigned: 'bg-indigo-50 text-indigo-700 border-indigo-200/80',
-	'In Progress': 'bg-orange-50 text-orange-800 border-orange-200/80',
-	Reviewed: 'bg-amber-50 text-amber-800 border-amber-200/80',
-	Converted: 'bg-emerald-50 text-emerald-700 border-emerald-200/80',
-	Approved: 'bg-emerald-50 text-emerald-700 border-emerald-200/80',
-	Closed: 'bg-slate-100 text-slate-600 border-slate-200',
-	Lost: 'bg-rose-50 text-rose-700 border-rose-200/80',
+	New: 'bg-[#18181B] text-white border-[#18181B]',
+	Contacted: 'bg-[#F7F5F3] text-[#18181B] border-[#E4E4E7]',
+	Assigned: 'bg-[#F1EEE9] text-[#18181B] border-[#E4E4E7]',
+	'In Progress': 'bg-[#F7F5F3] text-[#52525B] border-[#E4E4E7]',
+	Reviewed: 'bg-[#F7F5F3] text-[#52525B] border-[#E4E4E7]',
+	Converted: 'bg-[#E7F2D8] text-[#263D09] border-[#E7F2D8]',
+	Approved: 'bg-[#E7F2D8] text-[#263D09] border-[#E7F2D8]',
+	Closed: 'bg-[#F7F5F3] text-[#71717A] border-[#E4E4E7]',
+	Lost: 'bg-[#FFDAD6] text-[#93000A] border-[#FFDAD6]',
 };
 
 export function StatusPill({ status }: { status?: string }) {
 	const value = status || 'New';
-	const cls = STATUS_BADGE_MAP[value] || 'bg-slate-100 text-slate-700 border-slate-200';
+	const cls = STATUS_BADGE_MAP[value] || 'bg-[#F7F5F3] text-[#52525B] border-[#E4E4E7]';
 	return (
-		<span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border ${cls}`}>
+		<span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium border ${cls}`}>
 			{value}
 		</span>
 	);
 }
 
 const CONTROL_BASE =
-	'w-full rounded-lg bg-slate-100/80 border border-slate-200/90 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-[#0a58ca] focus:ring-2 focus:ring-[#0a58ca]/15 outline-none transition-colors disabled:opacity-60 disabled:cursor-not-allowed';
+	'w-full rounded-md bg-[#F7F5F3] border border-[#E4E4E7] text-sm text-[#18181B] placeholder:text-[#71717A] focus:bg-white focus:border-[#18181B] outline-none transition-colors duration-150 disabled:opacity-60 disabled:cursor-not-allowed';
 
 export function AdminInput({
 	className = '',
@@ -164,8 +164,8 @@ export function FormSection({
 	children: ReactNode;
 }) {
 	return (
-		<section className="rounded-xl bg-slate-50/70 border border-slate-200/75 p-4 space-y-3.5">
-			<h4 className="text-xs font-semibold text-slate-500 tracking-tight m-0">{title}</h4>
+		<section className="rounded-lg bg-[#F7F5F3] border border-[#E4E4E7] p-4 space-y-3.5">
+			<h4 className="font-display text-[12px] font-semibold text-[#52525B] m-0">{title}</h4>
 			{children}
 		</section>
 	);
@@ -176,9 +176,9 @@ export function FormErrorBanner({ message }: { message: string }) {
 	return (
 		<div
 			role="alert"
-			className="flex items-start gap-2.5 rounded-lg bg-rose-50 border border-rose-200/80 px-3.5 py-2.5 text-[13px] text-rose-800"
+			className="flex items-start gap-2.5 rounded-md bg-[#FFDAD6] px-3.5 py-2.5 text-[13px] text-[#93000A]"
 		>
-			<AlertCircle size={16} className="shrink-0 mt-0.5 text-rose-600" aria-hidden="true" />
+			<AlertCircle size={16} className="shrink-0 mt-0.5 text-[#BA1A1A]" aria-hidden="true" />
 			<span>{message}</span>
 		</div>
 	);
@@ -198,14 +198,14 @@ export function AdminButton({
 	loading?: boolean;
 }) {
 	const variants = {
-		primary: 'bg-[#0a58ca] hover:bg-[#084298] text-white border border-transparent',
-		secondary: 'bg-white hover:bg-slate-50 text-slate-700 hover:text-slate-900 border border-slate-200',
-		danger: 'bg-rose-600 hover:bg-rose-700 text-white border border-transparent',
-		ghost: 'bg-transparent hover:bg-slate-100 text-slate-600 hover:text-slate-900 border border-transparent',
+		primary: 'bg-[#18181B] hover:bg-[#27272A] text-white border border-transparent',
+		secondary: 'bg-white hover:bg-[#F7F5F3] text-[#18181B] border border-[#E4E4E7] hover:border-[#71717A]',
+		danger: 'bg-[#BA1A1A] hover:bg-[#93000A] text-white border border-transparent',
+		ghost: 'bg-transparent hover:bg-[#F7F5F3] text-[#52525B] hover:text-[#18181B] border border-transparent',
 	};
 	const sizes = {
-		sm: 'h-8 px-3 text-xs rounded-lg',
-		md: 'h-10 px-4 text-sm rounded-lg',
+		sm: 'h-8 px-3 text-xs rounded-md',
+		md: 'h-10 px-4 text-sm rounded-md',
 	};
 
 	return (
@@ -251,23 +251,25 @@ export function Modal({
 
 	return createPortal(
 		<div
-			className="fixed inset-0 z-[100] bg-slate-950/50 backdrop-blur-[2px] flex items-center justify-center p-4 sm:p-6"
+			className="fixed inset-0 z-[100] bg-[#18181B]/40 backdrop-blur-[2px] flex items-center justify-center p-4 sm:p-6"
 			onClick={(e) => {
 				if (e.target === e.currentTarget) onClose();
 			}}
 		>
 			<div
-				className={`bg-white rounded-2xl w-full ${maxWidth} max-h-[min(88vh,calc(100dvh-2rem))] flex flex-col shadow-[0_0_0_1px_rgba(15,23,42,0.08),0_24px_48px_-16px_rgba(15,23,42,0.28)] overflow-hidden`}
+				className={`bg-white rounded-lg w-full ${maxWidth} max-h-[min(88vh,calc(100dvh-2rem))] flex flex-col border border-[#E4E4E7] shadow-[0_24px_48px_-16px_rgba(24,24,27,0.25)] overflow-hidden`}
 				role="dialog"
 				aria-modal="true"
 				aria-label={title}
 			>
-				<div className="flex items-center justify-between px-6 py-4 border-b border-slate-200/80 shrink-0">
-					<h3 className="text-base font-bold text-slate-900 tracking-tight truncate pr-4">{title}</h3>
+				<div className="flex items-center justify-between px-6 py-4 border-b border-[#E4E4E7] shrink-0">
+					<h3 className="font-display text-base font-semibold text-[#18181B] tracking-tight truncate pr-4">
+						{title}
+					</h3>
 					<button
 						type="button"
 						onClick={onClose}
-						className="p-1.5 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-colors shrink-0"
+						className="p-1.5 rounded-md text-[#71717A] hover:text-[#18181B] hover:bg-[#F7F5F3] active:scale-95 transition-all duration-100 shrink-0"
 						aria-label="Close modal"
 					>
 						<X size={18} />

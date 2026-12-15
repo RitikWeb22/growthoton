@@ -42,69 +42,7 @@ export function MotionShell({ children }: { children: ReactNode }) {
 		return () => window.clearTimeout(t);
 	}, [pathname, isAdmin]);
 
-	// 3. Apple-style text & scroll reveals across all public pages
-	useEffect(() => {
-		if (isAdmin) return;
-		if (typeof window === 'undefined') return;
-		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-		const main = document.querySelector<HTMLElement>('main');
-		if (!main) return;
-
-		const vh = window.innerHeight;
-		const headings = Array.from(main.querySelectorAll<HTMLElement>('h1, h2'));
-		const cards = Array.from(
-			main.querySelectorAll<HTMLElement>('.sp-card, .cd-card, .mk-card, .sp-bundle-card, .mk-step, .lp-faq-item'),
-		);
-
-		const targets: HTMLElement[] = [];
-
-		headings.forEach((el) => {
-			if (el.closest('[data-reveal]')) return;
-			const rect = el.getBoundingClientRect();
-			if (rect.top > vh * 0.92) {
-				el.classList.add('apple-reveal-pending');
-				targets.push(el);
-			} else {
-				el.classList.add('apple-reveal-now');
-			}
-		});
-
-		cards.forEach((el, idx) => {
-			const rect = el.getBoundingClientRect();
-			if (rect.top > vh * 0.95) {
-				el.style.setProperty('--stagger', String(idx % 4));
-				el.classList.add('scroll-card-pending');
-				targets.push(el);
-			}
-		});
-
-		if (targets.length === 0) return;
-
-		const io = new IntersectionObserver(
-			(entries) => {
-				for (const entry of entries) {
-					if (entry.isIntersecting) {
-						const el = entry.target as HTMLElement;
-						if (el.classList.contains('apple-reveal-pending')) {
-							el.classList.remove('apple-reveal-pending');
-							el.classList.add('apple-reveal-in');
-						}
-						if (el.classList.contains('scroll-card-pending')) {
-							el.classList.remove('scroll-card-pending');
-							el.classList.add('scroll-card-in');
-						}
-						io.unobserve(el);
-					}
-				}
-			},
-			{ rootMargin: '0px 0px -6% 0px', threshold: 0.08 },
-		);
-
-		targets.forEach((el) => io.observe(el));
-
-		return () => io.disconnect();
-	}, [pathname, isAdmin]);
+	// 3. Scroll-reveal is handled declaratively by component-level CSS/motion without mutating React-owned DOM nodes before hydration.
 
 	if (isAdmin) {
 		return <>{children}</>;
@@ -143,7 +81,9 @@ export function MotionShell({ children }: { children: ReactNode }) {
 							animate={{ opacity: 1, scale: 1, y: 0 }}
 							transition={{ duration: 0.35, ease: APPLE_EASE }}
 						>
-							<span className="site-splash-mark">G</span>
+							<span className="site-splash-mark">
+								<img src="/logo.png" alt="" className="brand-logo-img" width={64} height={64} />
+							</span>
 							<span className="site-splash-word">Growthoton</span>
 							<span className="site-splash-bar">
 								<motion.span

@@ -115,23 +115,29 @@ export function Workspace() {
 	const displayName = auth.user?.name || auth.user?.email || 'Administrator';
 
 	return (
-		<div className="min-h-screen bg-[#f7f9fc] flex flex-col lg:flex-row">
+		<div className="min-h-screen bg-[#F7F5F3] flex flex-col lg:flex-row">
 			{/* Canvas-Unified Sticky Sidebar */}
 			<aside
 				className={`w-full ${
 					collapsed ? 'lg:w-[72px]' : 'lg:w-60'
-				} bg-[#f7f9fc] border-b lg:border-b-0 lg:border-r border-slate-200/80 lg:sticky lg:top-0 lg:h-screen flex flex-col shrink-0 transition-[width] duration-200`}
+				} bg-[#F7F5F3] border-b lg:border-b-0 lg:border-r border-[#E4E4E7] lg:sticky lg:top-0 lg:h-screen flex flex-col shrink-0 transition-[width] duration-200`}
 			>
 				{/* Brand + Collapse */}
-				<div className="px-4 py-3.5 border-b border-slate-200/70 flex items-center justify-between gap-2">
+				<div
+					className={`py-3.5 border-b border-[#E4E4E7] flex items-center gap-2 ${
+						collapsed ? 'px-4 lg:px-2 justify-between lg:flex-col lg:justify-center' : 'px-4 justify-between'
+					}`}
+				>
 					<Link href="/admin" className="flex items-center gap-2.5 min-w-0">
 						<span className="brand-mark shrink-0" aria-hidden="true">
-							G
+							<img src="/logo.png" alt="" className="brand-logo-img" width={38} height={38} />
 						</span>
 						{!collapsed && (
 							<div className="min-w-0">
-								<div className="font-bold text-sm text-slate-900 tracking-tight truncate">Growthoton</div>
-								<div className="text-[11px] font-medium text-slate-500 truncate">Admin</div>
+								<div className="font-display font-semibold text-sm text-[#18181B] tracking-tight truncate">
+									Growthoton
+								</div>
+								<div className="text-[11px] font-medium text-[#71717A] truncate">Admin</div>
 							</div>
 						)}
 					</Link>
@@ -140,7 +146,7 @@ export function Workspace() {
 							<Link
 								href="/"
 								target="_blank"
-								className="text-slate-400 hover:text-slate-900 p-1.5 rounded-lg hover:bg-white transition-colors"
+								className="text-[#71717A] hover:text-[#18181B] p-1.5 rounded-md hover:bg-white transition-colors duration-150"
 								title="Open public website"
 								aria-label="Open public website"
 							>
@@ -150,7 +156,7 @@ export function Workspace() {
 						<button
 							type="button"
 							onClick={() => setCollapsed((prev) => !prev)}
-							className="hidden lg:inline-flex text-slate-400 hover:text-slate-900 p-1.5 rounded-lg hover:bg-white transition-colors"
+							className="hidden lg:inline-flex text-[#71717A] hover:text-[#18181B] p-1.5 rounded-md hover:bg-white transition-colors duration-150"
 							title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
 							aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
 						>
@@ -167,7 +173,7 @@ export function Workspace() {
 					{NAV_GROUPS.map((group) => (
 						<div key={group.group} className="flex lg:flex-col gap-0.5 shrink-0">
 							{!collapsed && (
-								<div className="hidden lg:block px-2.5 pt-1.5 pb-1 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+								<div className="hidden lg:block px-2.5 pt-1.5 pb-1 text-[11px] font-medium text-[#71717A]">
 									{group.group}
 								</div>
 							)}
@@ -183,20 +189,20 @@ export function Workspace() {
 										title={collapsed ? item.label : undefined}
 										className={`relative flex items-center ${
 											collapsed ? 'justify-center px-2.5' : 'justify-between px-2.5'
-										} gap-2.5 py-2 rounded-lg text-[13px] whitespace-nowrap transition-colors ${
+										} gap-2.5 py-2 rounded-md text-[13px] whitespace-nowrap active:scale-[0.98] transition-all duration-150 ${
 											active
-												? 'bg-white text-[#0a58ca] font-semibold shadow-sm ring-1 ring-slate-200/80'
-												: 'text-slate-600 font-medium hover:text-slate-900 hover:bg-white/60'
+												? 'bg-white text-[#18181B] font-semibold border border-[#E4E4E7]'
+												: 'text-[#52525B] font-medium border border-transparent hover:text-[#18181B] hover:bg-white/70'
 										}`}
 									>
 										<span className="flex items-center gap-2.5 min-w-0">
-											<Icon size={16} className="shrink-0" aria-hidden="true" />
+											<Icon size={15} className="shrink-0" aria-hidden="true" />
 											{!collapsed && <span className="truncate">{item.label}</span>}
 										</span>
 										{!collapsed && badgeCount > 0 && (
 											<span
-												className={`text-[11px] font-bold px-1.5 py-0.5 rounded-full tabular-nums leading-none shrink-0 ${
-													active ? 'bg-[#0a58ca] text-white' : 'bg-slate-200/80 text-slate-700'
+												className={`font-mono text-[11px] px-1.5 py-0.5 rounded-full tabular-nums leading-none shrink-0 ${
+													active ? 'bg-[#18181B] text-white' : 'bg-[#EAE6E0] text-[#52525B]'
 												}`}
 											>
 												{badgeCount}
@@ -204,7 +210,7 @@ export function Workspace() {
 										)}
 										{collapsed && badgeCount > 0 && (
 											<span
-												className="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-[#0a58ca]"
+												className="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-[#456818]"
 												aria-hidden="true"
 											/>
 										)}
@@ -216,24 +222,24 @@ export function Workspace() {
 				</nav>
 
 				{/* Live Connection Status + Account Footer */}
-				<div className="mt-auto p-3 border-t border-slate-200/70 hidden lg:flex flex-col gap-2.5">
+				<div className="mt-auto p-3 border-t border-[#E4E4E7] hidden lg:flex flex-col gap-2.5">
 					{!collapsed && (
-						<div className="flex items-center justify-between gap-2 px-2 py-1 text-[11px] font-medium text-slate-500">
+						<div className="flex items-center justify-between gap-2 px-2 py-1 text-[11px] font-medium text-[#52525B]">
 							<span className="flex items-center gap-1.5 min-w-0">
 								<span
-									className={`w-2 h-2 rounded-full shrink-0 ${hasDbError ? 'bg-rose-500' : 'bg-emerald-500'}`}
+									className={`w-2 h-2 rounded-full shrink-0 ${hasDbError ? 'bg-[#BA1A1A]' : 'bg-[#456818]'}`}
 									aria-hidden="true"
 								/>
 								<span className="truncate">{hasDbError ? 'Database offline' : 'Database'}</span>
 							</span>
-							<span className="flex items-center gap-1 text-[10px] font-semibold text-slate-400 shrink-0">
+							<span className="flex items-center gap-1 text-[11px] font-medium text-[#71717A] shrink-0">
 								<span
 									className={`w-1.5 h-1.5 rounded-full ${
 										leads.wsStatus === 'open'
-											? 'bg-[#0a58ca]'
+											? 'bg-[#456818]'
 											: leads.wsStatus === 'connecting'
-												? 'bg-amber-400'
-												: 'bg-slate-300'
+												? 'bg-[#71717A]'
+												: 'bg-[#D4D4D8]'
 									}`}
 									aria-hidden="true"
 								/>
@@ -247,7 +253,7 @@ export function Workspace() {
 					<div
 						className={`flex items-center ${
 							collapsed ? 'justify-center' : 'justify-between gap-2'
-						} bg-white border border-slate-200/80 rounded-lg p-2`}
+						} bg-white border border-[#E4E4E7] rounded-md p-2`}
 					>
 						{!collapsed && (
 							<button
@@ -256,14 +262,14 @@ export function Workspace() {
 								className="flex items-center gap-2 min-w-0 text-left hover:opacity-80 transition-opacity"
 							>
 								<span
-									className="w-7 h-7 rounded-md bg-[#ebf3ff] text-[#0a58ca] font-bold text-xs flex items-center justify-center shrink-0"
+									className="w-7 h-7 rounded-md bg-[#E7F2D8] text-[#263D09] font-semibold text-xs flex items-center justify-center shrink-0"
 									aria-hidden="true"
 								>
 									{displayName.charAt(0).toUpperCase()}
 								</span>
 								<div className="min-w-0">
-									<div className="text-xs font-semibold text-slate-900 truncate">{displayName}</div>
-									<div className="text-[10px] text-slate-400 truncate">{auth.user?.email}</div>
+									<div className="text-xs font-semibold text-[#18181B] truncate">{displayName}</div>
+									<div className="text-[10px] text-[#71717A] truncate">{auth.user?.email}</div>
 								</div>
 							</button>
 						)}
@@ -272,7 +278,7 @@ export function Workspace() {
 							onClick={() => void handleSignOut()}
 							title="Sign out"
 							aria-label="Sign out"
-							className="p-1.5 rounded-md text-slate-500 hover:text-rose-600 hover:bg-rose-50 transition-colors shrink-0"
+							className="p-1.5 rounded-md text-[#71717A] hover:text-[#BA1A1A] hover:bg-[#FFDAD6] transition-colors duration-150 shrink-0"
 						>
 							<LogOut size={15} aria-hidden="true" />
 						</button>
@@ -282,27 +288,29 @@ export function Workspace() {
 
 			{/* Main Content */}
 			<div className="flex-1 flex flex-col min-w-0">
-				<header className="bg-white border-b border-slate-200/80 px-6 py-4 flex items-center justify-between gap-4">
-					<h1 className="text-lg font-bold text-slate-900 tracking-tight">{activeMeta?.label}</h1>
+				<header className="bg-white border-b border-[#E4E4E7] px-6 py-4 flex items-center justify-between gap-4">
+					<h1 className="font-display text-lg font-semibold text-[#18181B] tracking-[-0.02em]">
+						{activeMeta?.label}
+					</h1>
 					<div className="flex items-center gap-2">
 						<button
 							type="button"
 							onClick={() => void refreshAll()}
-							className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900 border border-slate-200 px-3 py-1.5 rounded-lg hover:bg-slate-50 transition-colors"
+							className="inline-flex items-center gap-1.5 text-xs font-medium text-[#18181B] bg-white border border-[#E4E4E7] px-3 py-1.5 rounded-md hover:bg-[#F7F5F3] hover:border-[#71717A] active:scale-[0.97] transition-all duration-150"
 						>
 							<RefreshCw size={13} className={refreshing ? 'animate-spin' : ''} aria-hidden="true" />
 							<span>Refresh</span>
 						</button>
 						<Link
 							href="/"
-							className="hidden sm:inline-flex items-center text-xs font-semibold text-slate-600 hover:text-slate-900 border border-slate-200 px-3 py-1.5 rounded-lg hover:bg-slate-50 transition-colors"
+							className="hidden sm:inline-flex items-center text-xs font-medium text-[#18181B] bg-white border border-[#E4E4E7] px-3 py-1.5 rounded-md hover:bg-[#F7F5F3] hover:border-[#71717A] active:scale-[0.97] transition-all duration-150"
 						>
 							Public website
 						</Link>
 						<button
 							type="button"
 							onClick={() => void handleSignOut()}
-							className="lg:hidden text-xs font-semibold text-rose-600 border border-rose-200 px-3 py-1.5 rounded-lg"
+							className="lg:hidden text-xs font-medium text-[#93000A] border border-[#FFDAD6] bg-[#FFDAD6]/40 px-3 py-1.5 rounded-md"
 						>
 							Sign out
 						</button>

@@ -225,31 +225,31 @@ function EditLeadModal({
 	}
 
 	return (
-		<Modal title={`Lead: ${lead.name}`} onClose={onClose}>
+		<Modal title={`Request: ${lead.name}`} onClose={onClose}>
 			<div className="space-y-4">
-				<div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 bg-slate-50 border border-slate-200/75 rounded-xl text-sm">
+				<div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 bg-[#F7F5F3] border border-[#E4E4E7] rounded-lg text-sm">
 					<div>
-						<div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Email</div>
-						<div className="font-medium text-slate-900 mt-0.5">{lead.email || '—'}</div>
+						<div className="text-[11px] font-medium text-[#71717A]">Email</div>
+						<div className="font-medium text-[#18181B] mt-0.5">{lead.email || '—'}</div>
 					</div>
 					<div>
-						<div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Phone</div>
-						<div className="font-medium text-slate-900 mt-0.5 tabular-nums">{lead.phone || '—'}</div>
+						<div className="text-[11px] font-medium text-[#71717A]">Phone</div>
+						<div className="font-mono text-[13px] text-[#18181B] mt-0.5 tabular-nums">{lead.phone || '—'}</div>
 					</div>
 					<div>
-						<div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Location</div>
-						<div className="font-medium text-slate-900 mt-0.5">{lead.location || '—'}</div>
+						<div className="text-[11px] font-medium text-[#71717A]">Location</div>
+						<div className="font-medium text-[#18181B] mt-0.5">{lead.location || '—'}</div>
 					</div>
 					<div>
-						<div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Service category</div>
-						<div className="font-medium text-slate-900 mt-0.5">{lead.category || '—'}</div>
+						<div className="text-[11px] font-medium text-[#71717A]">Service category</div>
+						<div className="font-medium text-[#18181B] mt-0.5">{lead.category || '—'}</div>
 					</div>
 				</div>
 
 				{lead.message && (
 					<div>
-						<div className="text-xs font-semibold text-slate-500 mb-1.5">Project details</div>
-						<div className="p-3.5 bg-white border border-slate-200 rounded-xl text-sm text-slate-700 leading-relaxed whitespace-pre-wrap">
+						<div className="text-xs font-medium text-[#52525B] mb-1.5">Project details</div>
+						<div className="p-3.5 bg-white border border-[#E4E4E7] rounded-lg text-sm text-[#18181B] leading-relaxed whitespace-pre-wrap">
 							{lead.message}
 						</div>
 					</div>
@@ -259,7 +259,7 @@ function EditLeadModal({
 					<FormErrorBanner message={error} />
 
 					<div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-						<Field label="Lead status" htmlFor="edit-lead-status">
+						<Field label="Request status" htmlFor="edit-lead-status">
 							<AdminSelect id="edit-lead-status" value={status} onChange={(e) => setStatus(e.target.value)}>
 								{LEAD_STATUSES.map((s) => (
 									<option key={s} value={s}>
@@ -268,7 +268,7 @@ function EditLeadModal({
 								))}
 							</AdminSelect>
 						</Field>
-						<Field label="Assign contractor" htmlFor="edit-lead-contractor">
+						<Field label="Assign specialist" htmlFor="edit-lead-contractor">
 							<AdminSelect
 								id="edit-lead-contractor"
 								value={contractor}
@@ -294,14 +294,14 @@ function EditLeadModal({
 						/>
 					</Field>
 
-					<div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-100">
+					<div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#E4E4E7]">
 						<button
 							type="button"
 							onClick={() => onRequestDelete(lead)}
-							className="inline-flex items-center gap-1.5 text-xs font-semibold text-rose-600 hover:text-rose-700 px-3 py-2 border border-rose-200 rounded-lg hover:bg-rose-50 transition-colors"
+							className="inline-flex items-center gap-1.5 text-xs font-medium text-[#93000A] px-3 py-2 border border-[#FFDAD6] bg-[#FFDAD6]/40 rounded-md hover:bg-[#FFDAD6] active:scale-[0.97] transition-all duration-150"
 						>
 							<Trash2 size={14} aria-hidden="true" />
-							<span>Delete lead</span>
+							<span>Delete request</span>
 						</button>
 						<div className="flex items-center gap-2">
 							<AdminButton type="button" variant="secondary" onClick={onClose} disabled={busy}>
@@ -396,34 +396,34 @@ export function LeadsManager({
 		<div className="space-y-4">
 			<div className="flex flex-wrap items-center justify-between gap-3">
 				<div className="relative flex-1 min-w-[240px] max-w-md">
-					<Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" aria-hidden="true" />
+					<Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#71717A]" aria-hidden="true" />
 					<input
 						type="search"
 						value={search}
 						onChange={(e) => setSearch(e.target.value)}
 						placeholder="Search customer, email, service, or city..."
-						aria-label="Search customer leads"
-						className="w-full h-9 pl-9 pr-3 bg-white border border-slate-200 rounded-lg text-sm focus:border-[#0a58ca] focus:ring-2 focus:ring-[#0a58ca]/15 outline-none transition-colors"
+						aria-label="Search customer requests"
+						className="w-full h-9 pl-9 pr-3 bg-white border border-[#E4E4E7] rounded-md text-sm text-[#18181B] placeholder:text-[#71717A] focus:border-[#18181B] outline-none transition-colors duration-150"
 					/>
 				</div>
 
 				<div className="flex flex-wrap items-center gap-2.5">
 					<div
-						className="inline-flex flex-wrap items-center gap-1 bg-white border border-slate-200/80 rounded-lg p-1"
+						className="inline-flex flex-wrap items-center gap-1 bg-white border border-[#E4E4E7] rounded-lg p-1"
 						role="group"
-						aria-label="Filter by lead status"
+						aria-label="Filter by request status"
 					>
 						<button
 							type="button"
 							onClick={() => setStatusFilter('')}
-							className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold transition-colors ${
+							className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium active:scale-[0.97] transition-all duration-150 ${
 								statusFilter === ''
-									? 'bg-[#ebf3ff] text-[#0a58ca]'
-									: 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+									? 'bg-[#18181B] text-white'
+									: 'text-[#52525B] hover:text-[#18181B] hover:bg-[#F7F5F3]'
 							}`}
 						>
 							<span>All</span>
-							<span className="tabular-nums text-[11px] opacity-80">{counts.all}</span>
+							<span className="font-mono tabular-nums text-[11px] opacity-80">{counts.all}</span>
 						</button>
 						{LEAD_STATUSES.map((s) => {
 							const active = statusFilter === s;
@@ -432,14 +432,14 @@ export function LeadsManager({
 									key={s}
 									type="button"
 									onClick={() => setStatusFilter(s)}
-									className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold transition-colors ${
+									className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium active:scale-[0.97] transition-all duration-150 ${
 										active
-											? 'bg-[#ebf3ff] text-[#0a58ca]'
-											: 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+											? 'bg-[#18181B] text-white'
+											: 'text-[#52525B] hover:text-[#18181B] hover:bg-[#F7F5F3]'
 									}`}
 								>
 									<span>{s}</span>
-									<span className="tabular-nums text-[11px] opacity-80">{counts[s] ?? 0}</span>
+									<span className="font-mono tabular-nums text-[11px] opacity-80">{counts[s] ?? 0}</span>
 								</button>
 							);
 						})}
@@ -447,54 +447,54 @@ export function LeadsManager({
 
 					<AdminButton type="button" size="sm" onClick={() => setCreateOpen(true)}>
 						<Plus size={14} aria-hidden="true" />
-						<span>Add lead</span>
+						<span>Add request</span>
 					</AdminButton>
 				</div>
 			</div>
 
-			<div className="bg-white border border-slate-200/80 rounded-xl overflow-x-auto">
+			<div className="bg-white border border-[#E4E4E7] rounded-lg overflow-x-auto">
 				<table className="w-full text-left text-sm">
-					<thead className="bg-slate-50/80 border-b border-slate-200/80 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+					<thead className="bg-[#F7F5F3] border-b border-[#E4E4E7] text-[12px] font-medium text-[#52525B]">
 						<tr>
-							<th className="p-3.5">Customer</th>
-							<th className="p-3.5">Service &amp; location</th>
-							<th className="p-3.5">Assigned contractor</th>
-							<th className="p-3.5">Status</th>
-							<th className="p-3.5">Contact</th>
-							<th className="p-3.5 text-right">Manage</th>
+							<th className="p-3.5 font-medium">Customer</th>
+							<th className="p-3.5 font-medium">Service &amp; location</th>
+							<th className="p-3.5 font-medium">Assigned specialist</th>
+							<th className="p-3.5 font-medium">Status</th>
+							<th className="p-3.5 font-medium">Contact</th>
+							<th className="p-3.5 font-medium text-right">Manage</th>
 						</tr>
 					</thead>
-					<tbody className="divide-y divide-slate-100">
+					<tbody className="divide-y divide-[#E4E4E7]">
 						{filtered.length === 0 ? (
 							<tr>
-								<td colSpan={6} className="p-10 text-center text-slate-500">
-									No customer leads match your current filter.
+								<td colSpan={6} className="p-10 text-center text-[#52525B]">
+									No quote requests match your current filter.
 								</td>
 							</tr>
 						) : (
 							filtered.map((l) => {
 								const assigned = contractors.find((c) => c.id === l.contractor);
 								const tel = getTelUrl(l.phone);
-								const wa = getWhatsAppUrl(l.phone, `Hello ${l.name}, following up on your Growthoton inquiry.`);
+								const wa = getWhatsAppUrl(l.phone, `Hello ${l.name}, following up on your Growthoton request.`);
 								const createdDate = l.createdAt || l.created;
 								return (
-									<tr key={l.id} className="hover:bg-slate-50/70 transition-colors">
+									<tr key={l.id} className="hover:bg-[#F7F5F3]/70 transition-colors duration-150">
 										<td className="p-3.5">
-											<div className="font-semibold text-slate-900">{l.name}</div>
-											<div className="text-xs text-slate-500 tabular-nums">
+											<div className="font-medium text-[#18181B]">{l.name}</div>
+											<div className="font-mono text-[11.5px] text-[#71717A] tabular-nums mt-0.5">
 												{l.email}
 												{createdDate ? ` · ${new Date(createdDate).toLocaleDateString()}` : ''}
 											</div>
 										</td>
-										<td className="p-3.5 text-slate-600">
-											<div>{l.category || 'General'}</div>
-											<div className="text-xs text-slate-400">{l.location || '—'}</div>
+										<td className="p-3.5 text-[#52525B]">
+											<div className="text-[#18181B]">{l.category || 'General'}</div>
+											<div className="text-xs text-[#71717A]">{l.location || '—'}</div>
 										</td>
 										<td className="p-3.5">
 											{assigned?.name || l.contractor ? (
-												<span className="text-slate-800 font-medium">{assigned?.name || l.contractor}</span>
+												<span className="text-[#18181B] font-medium">{assigned?.name || l.contractor}</span>
 											) : (
-												<span className="text-xs font-medium text-slate-400">Unassigned</span>
+												<span className="text-xs text-[#71717A]">Unassigned</span>
 											)}
 										</td>
 										<td className="p-3.5">
@@ -502,7 +502,7 @@ export function LeadsManager({
 												value={l.status || 'New'}
 												aria-label={`Status for ${l.name}`}
 												onChange={(e) => void quickStatus(l, e.target.value)}
-												className="text-xs font-semibold border border-slate-200 rounded-md px-2 py-1 bg-white text-slate-700 focus:border-[#0a58ca] outline-none"
+												className="text-xs font-medium border border-[#E4E4E7] rounded-md px-2 py-1 bg-white text-[#18181B] focus:border-[#18181B] outline-none"
 											>
 												{LEAD_STATUSES.map((s) => (
 													<option key={s} value={s}>
@@ -516,7 +516,7 @@ export function LeadsManager({
 												{tel && (
 													<a
 														href={tel}
-														className="p-1.5 border border-slate-200 rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-50"
+														className="p-1.5 border border-[#E4E4E7] rounded-md text-[#52525B] hover:text-[#18181B] hover:bg-[#F7F5F3] transition-colors duration-150"
 														aria-label={`Call ${l.name}`}
 														title="Call"
 													>
@@ -528,7 +528,7 @@ export function LeadsManager({
 														href={wa}
 														target="_blank"
 														rel="noreferrer"
-														className="p-1.5 border border-emerald-200 rounded-md text-emerald-700 hover:bg-emerald-50"
+														className="p-1.5 border border-[#E7F2D8] bg-[#E7F2D8]/60 rounded-md text-[#456818] hover:bg-[#E7F2D8] transition-colors duration-150"
 														aria-label={`WhatsApp ${l.name}`}
 														title="WhatsApp"
 													>
@@ -541,7 +541,7 @@ export function LeadsManager({
 											<button
 												type="button"
 												onClick={() => setSelectedId(l.id)}
-												className="text-xs font-semibold px-3 py-1.5 border border-slate-200 rounded-md hover:bg-slate-50 transition-colors"
+												className="text-xs font-medium px-3 py-1.5 border border-[#E4E4E7] bg-white text-[#18181B] rounded-md hover:bg-[#F7F5F3] hover:border-[#71717A] active:scale-[0.97] transition-all duration-150"
 											>
 												View / Assign
 											</button>
@@ -708,12 +708,12 @@ function CreateMarketingLeadModal({
 					</Field>
 				</FormSection>
 
-				<div className="flex justify-end gap-2 pt-3 border-t border-slate-100">
+				<div className="flex justify-end gap-2 pt-3 border-t border-[#E4E4E7]">
 					<AdminButton type="button" variant="secondary" onClick={onClose} disabled={busy}>
 						Cancel
 					</AdminButton>
 					<AdminButton type="submit" variant="primary" loading={busy}>
-						Create inquiry
+						Create request
 					</AdminButton>
 				</div>
 			</form>
@@ -757,33 +757,33 @@ function EditMarketingLeadModal({
 	}
 
 	return (
-		<Modal title={`Marketing lead: ${item.business || item.name}`} onClose={onClose}>
+		<Modal title={`Marketing request: ${item.business || item.name}`} onClose={onClose}>
 			<div className="space-y-4">
-				<div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 bg-slate-50 border border-slate-200/75 rounded-xl text-sm">
+				<div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 bg-[#F7F5F3] border border-[#E4E4E7] rounded-lg text-sm">
 					<div>
-						<div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Contact</div>
-						<div className="font-medium text-slate-900 mt-0.5">
+						<div className="text-[11px] font-medium text-[#71717A]">Contact</div>
+						<div className="font-medium text-[#18181B] mt-0.5">
 							{item.name} · {item.phone || item.email || '—'}
 						</div>
 					</div>
 					<div>
-						<div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Location</div>
-						<div className="font-medium text-slate-900 mt-0.5">{item.location || '—'}</div>
+						<div className="text-[11px] font-medium text-[#71717A]">Location</div>
+						<div className="font-medium text-[#18181B] mt-0.5">{item.location || '—'}</div>
 					</div>
 					<div>
-						<div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Requested service</div>
-						<div className="font-medium text-slate-900 mt-0.5">{item.service || '—'}</div>
+						<div className="text-[11px] font-medium text-[#71717A]">Requested service</div>
+						<div className="font-medium text-[#18181B] mt-0.5">{item.service || '—'}</div>
 					</div>
 					<div>
-						<div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Budget</div>
-						<div className="font-medium text-slate-900 mt-0.5 tabular-nums">{item.budget || '—'}</div>
+						<div className="text-[11px] font-medium text-[#71717A]">Budget</div>
+						<div className="font-mono text-[13px] text-[#18181B] mt-0.5 tabular-nums">{item.budget || '—'}</div>
 					</div>
 				</div>
 
 				{item.message && (
 					<div>
-						<div className="text-xs font-semibold text-slate-500 mb-1.5">Goals &amp; requirements</div>
-						<div className="p-3.5 bg-white border border-slate-200 rounded-xl text-sm text-slate-700 leading-relaxed whitespace-pre-wrap">
+						<div className="text-xs font-medium text-[#52525B] mb-1.5">Goals &amp; requirements</div>
+						<div className="p-3.5 bg-white border border-[#E4E4E7] rounded-lg text-sm text-[#18181B] leading-relaxed whitespace-pre-wrap">
 							{item.message}
 						</div>
 					</div>
@@ -817,14 +817,14 @@ function EditMarketingLeadModal({
 						/>
 					</Field>
 
-					<div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-100">
+					<div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#E4E4E7]">
 						<button
 							type="button"
 							onClick={() => onRequestDelete(item)}
-							className="inline-flex items-center gap-1.5 text-xs font-semibold text-rose-600 hover:text-rose-700 px-3 py-2 border border-rose-200 rounded-lg hover:bg-rose-50 transition-colors"
+							className="inline-flex items-center gap-1.5 text-xs font-medium text-[#93000A] px-3 py-2 border border-[#FFDAD6] bg-[#FFDAD6]/40 rounded-md hover:bg-[#FFDAD6] active:scale-[0.97] transition-all duration-150"
 						>
 							<Trash2 size={14} aria-hidden="true" />
-							<span>Delete inquiry</span>
+							<span>Delete request</span>
 						</button>
 						<div className="flex items-center gap-2">
 							<AdminButton type="button" variant="secondary" onClick={onClose} disabled={busy}>
@@ -915,34 +915,34 @@ export function MarketingLeadsManager({
 		<div className="space-y-4">
 			<div className="flex flex-wrap items-center justify-between gap-3">
 				<div className="relative flex-1 min-w-[240px] max-w-md">
-					<Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" aria-hidden="true" />
+					<Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#71717A]" aria-hidden="true" />
 					<input
 						type="search"
 						value={search}
 						onChange={(e) => setSearch(e.target.value)}
-						placeholder="Search business, contact, service, or city..."
-						aria-label="Search marketing leads"
-						className="w-full h-9 pl-9 pr-3 bg-white border border-slate-200 rounded-lg text-sm focus:border-[#0a58ca] focus:ring-2 focus:ring-[#0a58ca]/15 outline-none transition-colors"
+						placeholder="Search practice, contact, service, or city..."
+						aria-label="Search marketing requests"
+						className="w-full h-9 pl-9 pr-3 bg-white border border-[#E4E4E7] rounded-md text-sm text-[#18181B] placeholder:text-[#71717A] focus:border-[#18181B] outline-none transition-colors duration-150"
 					/>
 				</div>
 
 				<div className="flex flex-wrap items-center gap-2.5">
 					<div
-						className="inline-flex flex-wrap items-center gap-1 bg-white border border-slate-200/80 rounded-lg p-1"
+						className="inline-flex flex-wrap items-center gap-1 bg-white border border-[#E4E4E7] rounded-lg p-1"
 						role="group"
 						aria-label="Filter by status"
 					>
 						<button
 							type="button"
 							onClick={() => setStatusFilter('')}
-							className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold transition-colors ${
+							className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium active:scale-[0.97] transition-all duration-150 ${
 								statusFilter === ''
-									? 'bg-[#ebf3ff] text-[#0a58ca]'
-									: 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+									? 'bg-[#18181B] text-white'
+									: 'text-[#52525B] hover:text-[#18181B] hover:bg-[#F7F5F3]'
 							}`}
 						>
 							<span>All</span>
-							<span className="tabular-nums text-[11px] opacity-80">{counts.all}</span>
+							<span className="font-mono tabular-nums text-[11px] opacity-80">{counts.all}</span>
 						</button>
 						{MARKETING_STATUSES.map((s) => {
 							const active = statusFilter === s;
@@ -951,14 +951,14 @@ export function MarketingLeadsManager({
 									key={s}
 									type="button"
 									onClick={() => setStatusFilter(s)}
-									className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold transition-colors ${
+									className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium active:scale-[0.97] transition-all duration-150 ${
 										active
-											? 'bg-[#ebf3ff] text-[#0a58ca]'
-											: 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+											? 'bg-[#18181B] text-white'
+											: 'text-[#52525B] hover:text-[#18181B] hover:bg-[#F7F5F3]'
 									}`}
 								>
 									<span>{s}</span>
-									<span className="tabular-nums text-[11px] opacity-80">{counts[s] ?? 0}</span>
+									<span className="font-mono tabular-nums text-[11px] opacity-80">{counts[s] ?? 0}</span>
 								</button>
 							);
 						})}
@@ -966,28 +966,28 @@ export function MarketingLeadsManager({
 
 					<AdminButton type="button" size="sm" onClick={() => setCreateOpen(true)}>
 						<Plus size={14} aria-hidden="true" />
-						<span>Add inquiry</span>
+						<span>Add request</span>
 					</AdminButton>
 				</div>
 			</div>
 
-			<div className="bg-white border border-slate-200/80 rounded-xl overflow-x-auto">
+			<div className="bg-white border border-[#E4E4E7] rounded-lg overflow-x-auto">
 				<table className="w-full text-left text-sm">
-					<thead className="bg-slate-50/80 border-b border-slate-200/80 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+					<thead className="bg-[#F7F5F3] border-b border-[#E4E4E7] text-[12px] font-medium text-[#52525B]">
 						<tr>
-							<th className="p-3.5">Business / contact</th>
-							<th className="p-3.5">Service &amp; location</th>
-							<th className="p-3.5">Budget</th>
-							<th className="p-3.5">Follow-up</th>
-							<th className="p-3.5">Status</th>
-							<th className="p-3.5 text-right">Manage</th>
+							<th className="p-3.5 font-medium">Practice / contact</th>
+							<th className="p-3.5 font-medium">Service &amp; location</th>
+							<th className="p-3.5 font-medium">Budget</th>
+							<th className="p-3.5 font-medium">Follow-up</th>
+							<th className="p-3.5 font-medium">Status</th>
+							<th className="p-3.5 font-medium text-right">Manage</th>
 						</tr>
 					</thead>
-					<tbody className="divide-y divide-slate-100">
+					<tbody className="divide-y divide-[#E4E4E7]">
 						{filtered.length === 0 ? (
 							<tr>
-								<td colSpan={6} className="p-10 text-center text-slate-500">
-									No marketing inquiries match your current filter.
+								<td colSpan={6} className="p-10 text-center text-[#52525B]">
+									No marketing requests match your current filter.
 								</td>
 							</tr>
 						) : (
@@ -995,18 +995,18 @@ export function MarketingLeadsManager({
 								const tel = getTelUrl(m.phone);
 								const wa = getWhatsAppUrl(
 									m.phone,
-									`Hello ${m.name}, following up on your Growthoton marketing inquiry.`,
+									`Hello ${m.name}, following up on your Growthoton marketing request.`,
 								);
 								return (
-									<tr key={m.id} className="hover:bg-slate-50/70 transition-colors">
+									<tr key={m.id} className="hover:bg-[#F7F5F3]/70 transition-colors duration-150">
 										<td className="p-3.5">
-											<div className="font-semibold text-slate-900">{m.business || m.name}</div>
+											<div className="font-medium text-[#18181B]">{m.business || m.name}</div>
 											<div className="flex items-center gap-1.5 mt-0.5">
-												<span className="text-xs text-slate-500">{m.name}</span>
+												<span className="text-xs text-[#71717A]">{m.name}</span>
 												{tel && (
 													<a
 														href={tel}
-														className="p-1 border border-slate-200 rounded text-slate-500 hover:text-slate-900"
+														className="p-1 border border-[#E4E4E7] rounded text-[#52525B] hover:text-[#18181B] hover:bg-[#F7F5F3] transition-colors duration-150"
 														aria-label={`Call ${m.name}`}
 														title="Call"
 													>
@@ -1018,7 +1018,7 @@ export function MarketingLeadsManager({
 														href={wa}
 														target="_blank"
 														rel="noreferrer"
-														className="p-1 border border-emerald-200 rounded text-emerald-700 hover:bg-emerald-50"
+														className="p-1 border border-[#E7F2D8] bg-[#E7F2D8]/60 rounded text-[#456818] hover:bg-[#E7F2D8] transition-colors duration-150"
 														aria-label={`WhatsApp ${m.name}`}
 														title="WhatsApp"
 													>
@@ -1027,18 +1027,22 @@ export function MarketingLeadsManager({
 												)}
 											</div>
 										</td>
-										<td className="p-3.5 text-slate-600">
-											<div>{m.service || 'Consultation'}</div>
-											<div className="text-xs text-slate-400">{m.location || '—'}</div>
+										<td className="p-3.5 text-[#52525B]">
+											<div className="text-[#18181B]">{m.service || 'Consultation'}</div>
+											<div className="text-xs text-[#71717A]">{m.location || '—'}</div>
 										</td>
-										<td className="p-3.5 text-slate-600 tabular-nums">{m.budget || '—'}</td>
-										<td className="p-3.5 text-slate-600 tabular-nums">{m.follow_up_date || '—'}</td>
+										<td className="p-3.5 font-mono text-[13px] text-[#52525B] tabular-nums">
+											{m.budget || '—'}
+										</td>
+										<td className="p-3.5 font-mono text-[13px] text-[#52525B] tabular-nums">
+											{m.follow_up_date || '—'}
+										</td>
 										<td className="p-3.5">
 											<select
 												value={m.status || 'New'}
 												aria-label={`Status for ${m.business || m.name}`}
 												onChange={(e) => void quickStatus(m, e.target.value)}
-												className="text-xs font-semibold border border-slate-200 rounded-md px-2 py-1 bg-white text-slate-700 focus:border-[#0a58ca] outline-none"
+												className="text-xs font-medium border border-[#E4E4E7] rounded-md px-2 py-1 bg-white text-[#18181B] focus:border-[#18181B] outline-none"
 											>
 												{MARKETING_STATUSES.map((s) => (
 													<option key={s} value={s}>
@@ -1051,7 +1055,7 @@ export function MarketingLeadsManager({
 											<button
 												type="button"
 												onClick={() => setSelectedId(m.id)}
-												className="text-xs font-semibold px-3 py-1.5 border border-slate-200 rounded-md hover:bg-slate-50 transition-colors"
+												className="text-xs font-medium px-3 py-1.5 border border-[#E4E4E7] bg-white text-[#18181B] rounded-md hover:bg-[#F7F5F3] hover:border-[#71717A] active:scale-[0.97] transition-all duration-150"
 											>
 												Manage
 											</button>
@@ -1080,9 +1084,9 @@ export function MarketingLeadsManager({
 
 			<ConfirmDialog
 				open={Boolean(deleteTarget)}
-				title="Delete marketing inquiry"
-				description={`Permanently delete the inquiry from "${deleteTarget?.business || deleteTarget?.name || ''}"? This cannot be undone.`}
-				confirmLabel="Delete inquiry"
+				title="Delete marketing request"
+				description={`Permanently delete the request from "${deleteTarget?.business || deleteTarget?.name || ''}"? This cannot be undone.`}
+				confirmLabel="Delete request"
 				busy={deleting}
 				onCancel={() => setDeleteTarget(null)}
 				onConfirm={() => void confirmDelete()}
@@ -1167,19 +1171,19 @@ export function RegistrationsManager({
 		<div className="space-y-4">
 			<div className="flex flex-wrap items-center justify-between gap-3">
 				<div className="relative flex-1 min-w-[240px] max-w-md">
-					<Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" aria-hidden="true" />
+					<Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#71717A]" aria-hidden="true" />
 					<input
 						type="search"
 						value={search}
 						onChange={(e) => setSearch(e.target.value)}
-						placeholder="Search business, trade, city, or email..."
-						aria-label="Search registrations"
-						className="w-full h-9 pl-9 pr-3 bg-white border border-slate-200 rounded-lg text-sm focus:border-[#0a58ca] focus:ring-2 focus:ring-[#0a58ca]/15 outline-none transition-colors"
+						placeholder="Search practice, trade, city, or email..."
+						aria-label="Search applications"
+						className="w-full h-9 pl-9 pr-3 bg-white border border-[#E4E4E7] rounded-md text-sm text-[#18181B] placeholder:text-[#71717A] focus:border-[#18181B] outline-none transition-colors duration-150"
 					/>
 				</div>
 
 				<div
-					className="inline-flex items-center gap-1 bg-white border border-slate-200/80 rounded-lg p-1"
+					className="inline-flex items-center gap-1 bg-white border border-[#E4E4E7] rounded-lg p-1"
 					role="group"
 					aria-label="Filter by status"
 				>
@@ -1195,64 +1199,64 @@ export function RegistrationsManager({
 								key={tab.label}
 								type="button"
 								onClick={() => setStatusFilter(tab.key)}
-								className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold transition-colors ${
-									active ? 'bg-[#ebf3ff] text-[#0a58ca]' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+								className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium active:scale-[0.97] transition-all duration-150 ${
+									active ? 'bg-[#18181B] text-white' : 'text-[#52525B] hover:text-[#18181B] hover:bg-[#F7F5F3]'
 								}`}
 							>
 								<span>{tab.label}</span>
-								<span className="tabular-nums text-[11px] opacity-80">{tab.count}</span>
+								<span className="font-mono tabular-nums text-[11px] opacity-80">{tab.count}</span>
 							</button>
 						);
 					})}
 				</div>
 			</div>
 
-			<div className="bg-white border border-slate-200/80 rounded-xl overflow-x-auto">
+			<div className="bg-white border border-[#E4E4E7] rounded-lg overflow-x-auto">
 				<table className="w-full text-left text-sm">
-					<thead className="bg-slate-50/80 border-b border-slate-200/80 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+					<thead className="bg-[#F7F5F3] border-b border-[#E4E4E7] text-[12px] font-medium text-[#52525B]">
 						<tr>
-							<th className="p-3.5">Business</th>
-							<th className="p-3.5">Category &amp; location</th>
-							<th className="p-3.5">Contact</th>
-							<th className="p-3.5">Status</th>
-							<th className="p-3.5 text-right">Actions</th>
+							<th className="p-3.5 font-medium">Practice</th>
+							<th className="p-3.5 font-medium">Category &amp; location</th>
+							<th className="p-3.5 font-medium">Contact</th>
+							<th className="p-3.5 font-medium">Status</th>
+							<th className="p-3.5 font-medium text-right">Actions</th>
 						</tr>
 					</thead>
-					<tbody className="divide-y divide-slate-100">
+					<tbody className="divide-y divide-[#E4E4E7]">
 						{filtered.length === 0 ? (
 							<tr>
-								<td colSpan={5} className="p-10 text-center text-slate-500">
-									No business applications match your current filter.
+								<td colSpan={5} className="p-10 text-center text-[#52525B]">
+									No practice applications match your current filter.
 								</td>
 							</tr>
 						) : (
 							filtered.map((r) => {
 								const tel = getTelUrl(r.phone);
-								const wa = getWhatsAppUrl(r.phone, `Hello ${r.name}, regarding your Growthoton business application.`);
+								const wa = getWhatsAppUrl(r.phone, `Hello ${r.name}, regarding your Growthoton practice application.`);
 								const isApproved = r.status === 'Approved';
 								const createdDate = r.createdAt || r.created;
 								return (
-									<tr key={r.id} className="hover:bg-slate-50/70 transition-colors">
+									<tr key={r.id} className="hover:bg-[#F7F5F3]/70 transition-colors duration-150">
 										<td className="p-3.5">
-											<div className="font-semibold text-slate-900">{r.name}</div>
+											<div className="font-medium text-[#18181B]">{r.name}</div>
 											{createdDate && (
-												<div className="text-[11px] text-slate-400 tabular-nums">
+												<div className="font-mono text-[11px] text-[#71717A] tabular-nums mt-0.5">
 													{new Date(createdDate).toLocaleDateString()}
 												</div>
 											)}
 										</td>
-										<td className="p-3.5 text-slate-600">
-											<div>{r.category || 'General'}</div>
-											<div className="text-xs text-slate-400">{r.location || '—'}</div>
+										<td className="p-3.5 text-[#52525B]">
+											<div className="text-[#18181B]">{r.category || 'General'}</div>
+											<div className="text-xs text-[#71717A]">{r.location || '—'}</div>
 										</td>
 										<td className="p-3.5">
-											<div className="text-xs text-slate-700">{r.email}</div>
+											<div className="text-xs text-[#18181B]">{r.email}</div>
 											<div className="flex items-center gap-1.5 mt-1">
-												{r.phone && <span className="text-xs text-slate-500 tabular-nums">{r.phone}</span>}
+												{r.phone && <span className="font-mono text-xs text-[#52525B] tabular-nums">{r.phone}</span>}
 												{tel && (
 													<a
 														href={tel}
-														className="p-1 border border-slate-200 rounded text-slate-500 hover:text-slate-900"
+														className="p-1 border border-[#E4E4E7] rounded text-[#52525B] hover:text-[#18181B] hover:bg-[#F7F5F3] transition-colors duration-150"
 														aria-label={`Call ${r.name}`}
 														title="Call"
 													>
@@ -1264,7 +1268,7 @@ export function RegistrationsManager({
 														href={wa}
 														target="_blank"
 														rel="noreferrer"
-														className="p-1 border border-emerald-200 rounded text-emerald-700 hover:bg-emerald-50"
+														className="p-1 border border-[#E7F2D8] bg-[#E7F2D8]/60 rounded text-[#456818] hover:bg-[#E7F2D8] transition-colors duration-150"
 														aria-label={`WhatsApp ${r.name}`}
 														title="WhatsApp"
 													>
@@ -1276,9 +1280,9 @@ export function RegistrationsManager({
 										<td className="p-3.5">
 											<select
 												value={r.status || 'New'}
-												aria-label={`Registration status for ${r.name}`}
+												aria-label={`Application status for ${r.name}`}
 												onChange={(e) => void updateStatus(r, e.target.value)}
-												className="text-xs font-semibold border border-slate-200 rounded-md px-2 py-1 bg-white text-slate-700 focus:border-[#0a58ca] outline-none"
+												className="text-xs font-medium border border-[#E4E4E7] rounded-md px-2 py-1 bg-white text-[#18181B] focus:border-[#18181B] outline-none"
 											>
 												{REGISTRATION_STATUSES.map((s) => (
 													<option key={s} value={s}>
@@ -1292,7 +1296,7 @@ export function RegistrationsManager({
 												<button
 													type="button"
 													onClick={() => setSelectedId(r.id)}
-													className="inline-flex items-center gap-1 text-xs font-semibold text-slate-700 border border-slate-200 hover:bg-slate-50 px-2.5 py-1.5 rounded-md transition-colors"
+													className="inline-flex items-center gap-1 text-xs font-medium text-[#18181B] border border-[#E4E4E7] bg-white hover:bg-[#F7F5F3] hover:border-[#71717A] px-2.5 py-1.5 rounded-md active:scale-[0.97] transition-all duration-150"
 												>
 													<Eye size={13} aria-hidden="true" />
 													<span>Review</span>
@@ -1301,10 +1305,10 @@ export function RegistrationsManager({
 													type="button"
 													disabled={isApproved || convertingId === r.id}
 													onClick={() => void handleConvert(r)}
-													className={`inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1.5 rounded-md border transition-colors ${
+													className={`inline-flex items-center gap-1 text-xs font-medium px-2.5 py-1.5 rounded-md border active:scale-[0.97] transition-all duration-150 ${
 														isApproved
-															? 'bg-emerald-50 text-emerald-700 border-emerald-200 cursor-default'
-															: 'text-[#0a58ca] border-blue-200 bg-[#ebf3ff] hover:bg-blue-100'
+															? 'bg-[#E7F2D8] text-[#263D09] border-[#E7F2D8] cursor-default'
+															: 'bg-[#18181B] text-white border-[#18181B] hover:bg-[#27272A]'
 													}`}
 												>
 													<CheckCircle2 size={13} aria-hidden="true" />
@@ -1328,7 +1332,7 @@ export function RegistrationsManager({
 						<div className="flex items-center justify-between gap-3">
 							<StatusPill status={selected.status} />
 							<div className="flex items-center gap-2">
-								<label htmlFor="reg-modal-status" className="text-xs font-medium text-slate-500">
+								<label htmlFor="reg-modal-status" className="text-xs font-medium text-[#52525B]">
 									Status
 								</label>
 								<AdminSelect
@@ -1346,37 +1350,37 @@ export function RegistrationsManager({
 							</div>
 						</div>
 
-						<div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 bg-slate-50 border border-slate-200/75 rounded-xl text-sm">
+						<div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 bg-[#F7F5F3] border border-[#E4E4E7] rounded-lg text-sm">
 							<div>
-								<div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Category</div>
-								<div className="font-medium text-slate-900 mt-0.5">{selected.category || '—'}</div>
+								<div className="text-[11px] font-medium text-[#71717A]">Category</div>
+								<div className="font-medium text-[#18181B] mt-0.5">{selected.category || '—'}</div>
 							</div>
 							<div>
-								<div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Location</div>
-								<div className="font-medium text-slate-900 mt-0.5">{selected.location || '—'}</div>
+								<div className="text-[11px] font-medium text-[#71717A]">Location</div>
+								<div className="font-medium text-[#18181B] mt-0.5">{selected.location || '—'}</div>
 							</div>
 							<div>
-								<div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Email</div>
-								<div className="font-medium text-slate-900 mt-0.5">{selected.email || '—'}</div>
+								<div className="text-[11px] font-medium text-[#71717A]">Email</div>
+								<div className="font-medium text-[#18181B] mt-0.5">{selected.email || '—'}</div>
 							</div>
 							<div>
-								<div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Phone / WhatsApp</div>
-								<div className="font-medium text-slate-900 mt-0.5 tabular-nums">{selected.phone || '—'}</div>
+								<div className="text-[11px] font-medium text-[#71717A]">Phone / WhatsApp</div>
+								<div className="font-mono text-[13px] text-[#18181B] mt-0.5 tabular-nums">{selected.phone || '—'}</div>
 							</div>
 						</div>
 
 						<div>
-							<div className="text-xs font-semibold text-slate-500 mb-1.5">Services &amp; experience</div>
-							<div className="p-3.5 bg-white border border-slate-200 rounded-xl text-sm text-slate-700 leading-relaxed whitespace-pre-wrap">
+							<div className="text-xs font-medium text-[#52525B] mb-1.5">Services &amp; experience</div>
+							<div className="p-3.5 bg-white border border-[#E4E4E7] rounded-lg text-sm text-[#18181B] leading-relaxed whitespace-pre-wrap">
 								{selected.message || 'No description provided.'}
 							</div>
 						</div>
 
-						<div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-100">
+						<div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#E4E4E7]">
 							<button
 								type="button"
 								onClick={() => setDeleteTarget(selected)}
-								className="inline-flex items-center gap-1.5 text-xs font-semibold text-rose-600 hover:text-rose-700 px-3 py-2 border border-rose-200 rounded-lg hover:bg-rose-50 transition-colors"
+								className="inline-flex items-center gap-1.5 text-xs font-medium text-[#93000A] px-3 py-2 border border-[#FFDAD6] bg-[#FFDAD6]/40 rounded-md hover:bg-[#FFDAD6] active:scale-[0.97] transition-all duration-150"
 							>
 								<Trash2 size={14} aria-hidden="true" />
 								<span>Delete application</span>
@@ -1405,7 +1409,7 @@ export function RegistrationsManager({
 			<ConfirmDialog
 				open={Boolean(deleteTarget)}
 				title="Delete application"
-				description={`Permanently delete the business application from "${deleteTarget?.name || ''}"? This cannot be undone.`}
+				description={`Permanently delete the practice application from "${deleteTarget?.name || ''}"? This cannot be undone.`}
 				confirmLabel="Delete application"
 				busy={deleting}
 				onCancel={() => setDeleteTarget(null)}

@@ -13,6 +13,11 @@ const config: Config = {
 			},
 		},
 		extend: {
+			fontFamily: {
+				sans: ['var(--font-sans)', 'Instrument Sans', 'system-ui', 'sans-serif'],
+				display: ['var(--font-display)', 'Space Grotesk', 'system-ui', 'sans-serif'],
+				mono: ['var(--font-mono)', 'Space Mono', 'monospace'],
+			},
 			colors: {
 				border: 'hsl(var(--border))',
 				input: 'hsl(var(--input))',

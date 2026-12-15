@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import {
-	ArrowRight,
 	ArrowUpRight,
 	Building2,
 	Check,
@@ -36,18 +35,22 @@ export const metadata: Metadata = buildPageMetadata({
 
 const PROCESS_STEPS = [
 	{
+		num: '01',
 		title: 'Audit & local setup',
 		body: 'We review your service areas, Google Business Profile, directory listing, and call or WhatsApp tracking.',
 	},
 	{
+		num: '02',
 		title: 'Project-first creatives',
 		body: 'We turn your real site photos, before-and-afters, and walkthroughs into ads and pages homeowners trust.',
 	},
 	{
+		num: '03',
 		title: 'City-targeted launch',
 		body: 'Launch Google Search and Meta campaigns focused on neighborhoods where you actually want to take jobs.',
 	},
 	{
+		num: '04',
 		title: 'Direct inquiry routing',
 		body: 'Qualified calls, WhatsApp messages, and quote briefs go straight to your team with clear monthly reporting.',
 	},
@@ -56,7 +59,7 @@ const PROCESS_STEPS = [
 const DIFFERENCES = [
 	{
 		title: 'City & neighborhood targeting',
-		body: 'Spend budget only in the cities and pin codes your crew serves, not wasted broad impressions.',
+		body: 'Spend budget only in the cities and pincodes your crew serves, not wasted broad impressions.',
 	},
 	{
 		title: 'Built around real project photos',
@@ -64,11 +67,11 @@ const DIFFERENCES = [
 	},
 	{
 		title: 'Direct WhatsApp & call funnels',
-		body: 'Short paths from ad click to phone call, WhatsApp chat, or structured project inquiry form.',
+		body: 'Short paths from ad click to phone call, WhatsApp chat, or structured project brief.',
 	},
 	{
 		title: 'Clear reporting, no vanity metrics',
-		body: 'Track real inquiries, cost per lead, and local map visibility instead of confusing agency jargon.',
+		body: 'Track real inquiries, cost per lead, and local map visibility instead of agency jargon.',
 	},
 ];
 
@@ -76,7 +79,7 @@ const TRADES_WE_GROW = [
 	'Civil & Construction Firms',
 	'Interior Design Studios',
 	'Home Renovation Teams',
-	'Electrical & Plumbing Pros',
+	'Electrical & Plumbing Specialists',
 	'Painting & Waterproofing',
 	'AC, HVAC & Maintenance',
 ];
@@ -118,29 +121,25 @@ export default async function MarketingPage({
 		<main className="mk">
 			<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbs) }} />
 			<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
+
 			{/* Hero */}
 			<section className="mk-hero" aria-labelledby="mk-hero-title">
 				<div className="container mk-hero-grid">
 					<div className="mk-hero-copy">
-						<p className="mk-kicker">
-							<span className="mk-kicker-dot" aria-hidden="true" />
-							Digital marketing for trades
-						</p>
 						<h1 id="mk-hero-title" className="mk-display mk-h1">
 							Turn completed projects into a steady pipeline of local&nbsp;jobs.
 						</h1>
 						<p className="mk-lead">
 							Meta Ads, Google Ads, Local SEO, and high-converting websites built specifically for
-							contractors, interior studios, and local service businesses.
+							contractors, interior studios, and local trade practices.
 						</p>
 
 						<div className="mk-hero-actions">
 							<Link href="#marketing-form" className="mk-btn mk-btn-primary">
-								<span>Request a Growth Plan</span>
-								<ArrowRight size={17} aria-hidden="true" />
+								Request a growth plan
 							</Link>
 							<Link href="#marketing-services" className="mk-btn mk-btn-ghost">
-								<span>Explore 8 Services</span>
+								Explore 8 services
 							</Link>
 						</div>
 
@@ -161,31 +160,33 @@ export default async function MarketingPage({
 					</div>
 
 					<div className="mk-hero-visual">
-						<figure className="mk-hero-photo">
-							<img
-								src="/images/digital-marketing.jpg"
-								alt="Marketing performance dashboard on a laptop beside interior material samples"
-								width={1264}
-								height={848}
-								fetchPriority="high"
-							/>
-						</figure>
-						<div className="mk-hero-card">
-							<span className="mk-hero-card-label">Full-funnel local growth</span>
-							<ul>
-								<li>
-									<Target size={15} aria-hidden="true" />
-									<span>High-intent city search campaigns</span>
-								</li>
-								<li>
-									<TrendingUp size={15} aria-hidden="true" />
-									<span>Google Business Profile &amp; Local SEO</span>
-								</li>
-								<li>
-									<Compass size={15} aria-hidden="true" />
-									<span>Dedicated quote landing pages</span>
-								</li>
-							</ul>
+						<div className="mk-hero-frame">
+							<div className="mk-hero-photo">
+								<img
+									src="/images/digital-marketing.jpg"
+									alt="Marketing performance dashboard on a laptop beside interior material samples"
+									width={1264}
+									height={848}
+									fetchPriority="high"
+								/>
+							</div>
+							<div className="mk-hero-card">
+								<span className="mk-hero-card-label">Full-funnel local growth</span>
+								<ul>
+									<li>
+										<Target size={15} aria-hidden="true" />
+										<span>High-intent city search campaigns</span>
+									</li>
+									<li>
+										<TrendingUp size={15} aria-hidden="true" />
+										<span>Google Business Profile &amp; Local SEO</span>
+									</li>
+									<li>
+										<Compass size={15} aria-hidden="true" />
+										<span>Dedicated quote landing pages</span>
+									</li>
+								</ul>
+							</div>
 						</div>
 					</div>
 				</div>
@@ -195,12 +196,9 @@ export default async function MarketingPage({
 			<section id="marketing-services" className="mk-services" aria-labelledby="mk-services-title">
 				<div className="container">
 					<div className="mk-section-head">
-						<div>
-							<p className="mk-kicker">What we do</p>
-							<h2 id="mk-services-title" className="mk-display mk-h2">
-								Eight growth channels built for trade&nbsp;businesses.
-							</h2>
-						</div>
+						<h2 id="mk-services-title" className="mk-display mk-h2">
+							Eight growth channels built for trade&nbsp;practices.
+						</h2>
 						<p className="mk-section-sub">
 							Pick a single channel or combine paid ads, local SEO, and a faster website into one system.
 						</p>
@@ -211,7 +209,7 @@ export default async function MarketingPage({
 							<article key={service.id} className="mk-card">
 								<div className="mk-card-top">
 									<span className="mk-card-icon" aria-hidden="true">
-										<FlatIcon name={service.id} size={34} />
+										<FlatIcon name={service.id} size={26} />
 									</span>
 									<span className="mk-card-outcome">{service.outcome}</span>
 								</div>
@@ -222,7 +220,7 @@ export default async function MarketingPage({
 									className="mk-card-link"
 								>
 									<span>Request this service</span>
-									<ArrowUpRight size={16} aria-hidden="true" />
+									<ArrowUpRight size={15} aria-hidden="true" />
 								</Link>
 							</article>
 						))}
@@ -230,18 +228,34 @@ export default async function MarketingPage({
 				</div>
 			</section>
 
-			{/* How Our Growth System Works (Blueprint Navy) */}
+			{/* How Our Growth System Works */}
 			<section className="mk-process" aria-labelledby="mk-process-title">
-				<div className="mk-blueprint-grid" aria-hidden="true" />
-				<div className="container mk-process-inner">
-					<div className="mk-process-top">
-						<div>
-							<p className="mk-kicker mk-kicker-light">How we work</p>
-							<h2 id="mk-process-title" className="mk-display mk-h2 mk-on-dark">
-								A clear system from ad click to booked&nbsp;site&nbsp;visit.
-							</h2>
-						</div>
-						<figure className="mk-process-photo">
+				<div className="container mk-process-grid">
+					<div className="mk-process-content">
+						<h2 id="mk-process-title" className="mk-display mk-h2">
+							A clear system from ad click to booked&nbsp;site&nbsp;visit.
+						</h2>
+						<p className="mk-lead mk-process-lead">
+							Every campaign is structured around local neighborhood intent and real project proof.
+						</p>
+
+						<ol className="mk-steps">
+							{PROCESS_STEPS.map((step) => (
+								<li key={step.num} className="mk-step">
+									<span className="mk-step-num" aria-hidden="true">
+										{step.num}
+									</span>
+									<div className="mk-step-text">
+										<h3 className="mk-display">{step.title}</h3>
+										<p>{step.body}</p>
+									</div>
+								</li>
+							))}
+						</ol>
+					</div>
+
+					<div className="mk-process-media">
+						<div className="mk-process-frame">
 							<img
 								src="/images/how-it-works.jpg"
 								alt="Team reviewing project plans and material samples"
@@ -249,38 +263,26 @@ export default async function MarketingPage({
 								height={848}
 								loading="lazy"
 							/>
-						</figure>
+						</div>
 					</div>
-
-					<ol className="mk-steps">
-						{PROCESS_STEPS.map((step, idx) => (
-							<li key={step.title} className="mk-step">
-								<span className="mk-step-num" aria-hidden="true">
-									{idx + 1}
-								</span>
-								<h3 className="mk-display">{step.title}</h3>
-								<p>{step.body}</p>
-							</li>
-						))}
-					</ol>
 				</div>
 			</section>
 
-			{/* Why Contractors Pick Growthoton + Verticals */}
+			{/* Why Specialists Pick Growthoton + Verticals */}
 			<section className="mk-why" aria-labelledby="mk-why-title">
 				<div className="container mk-why-grid">
 					<div className="mk-why-left">
 						<div className="mk-why-head">
 							<span className="mk-shield" aria-hidden="true">
-								<ShieldCheck size={20} strokeWidth={2.1} />
+								<ShieldCheck size={20} strokeWidth={2} />
 							</span>
 							<h2 id="mk-why-title" className="mk-display mk-h3">
 								Built for local trades, not generic e-commerce.
 							</h2>
 						</div>
 						<p className="mk-why-lead">
-							Contracting and interior businesses win on local trust, visual proof, and fast responses.
-							Every campaign we run is structured around how homeowners actually hire.
+							Contracting and interior practices win on local trust, visual proof, and fast responses.
+							Every campaign is structured around how homeowners actually hire.
 						</p>
 						<div className="mk-diff-list">
 							{DIFFERENCES.map((item) => (
@@ -294,7 +296,7 @@ export default async function MarketingPage({
 
 					<aside className="mk-verticals-card">
 						<span className="mk-verticals-kicker">
-							<Building2 size={15} aria-hidden="true" />
+							<Building2 size={14} aria-hidden="true" />
 							<span>Trades we help grow</span>
 						</span>
 						<h3 className="mk-display mk-verticals-title">
@@ -303,16 +305,15 @@ export default async function MarketingPage({
 						<ul className="mk-verticals-list">
 							{TRADES_WE_GROW.map((trade) => (
 								<li key={trade}>
-									<Check size={16} strokeWidth={2.4} aria-hidden="true" />
+									<Check size={15} strokeWidth={2.3} aria-hidden="true" />
 									<span>{trade}</span>
 								</li>
 							))}
 						</ul>
 						<div className="mk-verticals-foot">
-							<p>Not listed in our contractor directory yet?</p>
+							<p>Not listed in our specialist directory yet?</p>
 							<Link href="/register" className="mk-btn mk-btn-ghost">
-								<span>List Your Business</span>
-								<ArrowUpRight size={16} aria-hidden="true" />
+								List your practice
 							</Link>
 						</div>
 					</aside>
@@ -323,21 +324,20 @@ export default async function MarketingPage({
 			<section id="marketing-form" className="mk-consult" aria-labelledby="mk-consult-title">
 				<div className="container">
 					<div className="mk-consult-panel">
-						<div className="mk-consult-ticks" aria-hidden="true" />
 						<div className="mk-consult-copy">
-							<span className="mk-consult-tag">Free Consultation</span>
+							<span className="mk-consult-tag">Free consultation</span>
 							<h2 id="mk-consult-title" className="mk-display mk-consult-title">
 								Ready to win more local projects?
 							</h2>
 							<p className="mk-consult-lead">
-								Tell us about your business, city, and goals. Our team will follow up with a practical
+								Tell us about your practice, city, and goals. Our team will follow up with a practical
 								marketing plan tailored to your trade.
 							</p>
 
 							<ul className="mk-consult-list">
 								{CONSULTATION_STEPS.map((item) => (
 									<li key={item}>
-										<Check size={16} strokeWidth={2.5} aria-hidden="true" />
+										<Check size={15} strokeWidth={2.3} aria-hidden="true" />
 										<span>{item}</span>
 									</li>
 								))}

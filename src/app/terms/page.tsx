@@ -1,13 +1,21 @@
 import type { Metadata } from 'next';
+import { breadcrumbJsonLd, buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-	title: 'Terms & Conditions — Growthoton',
+export const metadata: Metadata = buildPageMetadata({
+	title: 'Terms & Conditions',
 	description: 'Terms governing use of the Growthoton contractor directory and digital marketing platform.',
-};
+	path: '/terms',
+});
 
 export default function TermsPage() {
+	const crumbs = breadcrumbJsonLd([
+		{ name: 'Home', path: '/' },
+		{ name: 'Terms & Conditions', path: '/terms' },
+	]);
+
 	return (
 		<main className="page-shell">
+			<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbs) }} />
 			<div className="container" style={{ maxWidth: 820 }}>
 				<span className="eyebrow">Legal</span>
 				<h1 className="section-title" style={{ marginTop: '0.5rem', marginBottom: '1.5rem' }}>

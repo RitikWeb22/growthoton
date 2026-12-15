@@ -185,8 +185,8 @@ export function ContentManager({
 	return (
 		<div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
 			{/* Page Selector Rail */}
-			<div className="lg:col-span-4 bg-white border border-slate-200/80 rounded-xl p-3">
-				<div className="px-2.5 py-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+			<div className="lg:col-span-4 bg-white border border-[#E4E4E7] rounded-lg p-3">
+				<div className="px-2.5 py-2 text-[12px] font-medium text-[#52525B]">
 					Pages ({WEBSITE_PAGES.length})
 				</div>
 				<div className="space-y-1">
@@ -198,10 +198,10 @@ export function ContentManager({
 								key={page.key}
 								type="button"
 								onClick={() => setActiveKey(page.key)}
-								className={`w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-lg text-left text-sm transition-colors ${
+								className={`w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-md text-left text-sm active:scale-[0.99] transition-all duration-150 ${
 									isActive
-										? 'bg-[#ebf3ff] text-[#0a58ca] font-semibold'
-										: 'text-slate-700 hover:bg-slate-50 font-medium'
+										? 'bg-[#18181B] text-white font-medium'
+										: 'text-[#18181B] hover:bg-[#F7F5F3] font-medium'
 								}`}
 							>
 								<span className="flex items-center gap-2.5 min-w-0">
@@ -209,10 +209,12 @@ export function ContentManager({
 									<span className="truncate">{page.label}</span>
 								</span>
 								<span
-									className={`text-[10px] font-semibold px-2 py-0.5 rounded-full shrink-0 ${
+									className={`text-[10px] font-medium px-2 py-0.5 rounded-full shrink-0 ${
 										isCustomized
-											? 'bg-emerald-50 text-emerald-700 border border-emerald-200/80'
-											: 'bg-slate-100 text-slate-500'
+											? 'bg-[#E7F2D8] text-[#263D09]'
+											: isActive
+												? 'bg-white/15 text-white'
+												: 'bg-[#F7F5F3] text-[#71717A]'
 									}`}
 								>
 									{isCustomized ? 'Custom' : 'Default'}
@@ -224,26 +226,26 @@ export function ContentManager({
 			</div>
 
 			{/* Page Content Editor */}
-			<div className="lg:col-span-8 bg-white border border-slate-200/80 rounded-xl p-6">
-				<div className="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-100">
+			<div className="lg:col-span-8 bg-white border border-[#E4E4E7] rounded-lg p-6">
+				<div className="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-[#E4E4E7]">
 					<div>
 						<div className="flex items-center gap-2.5">
-							<h2 className="text-base font-bold text-slate-900">{activeDef.label}</h2>
+							<h2 className="font-display text-base font-semibold text-[#18181B]">{activeDef.label}</h2>
 							{isDirty && (
-								<span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200/80">
+								<span className="text-[11px] font-medium px-2 py-0.5 rounded-full bg-[#F7F5F3] text-[#18181B] border border-[#E4E4E7]">
 									Unsaved
 								</span>
 							)}
 						</div>
-						<p className="text-xs text-slate-500 mt-0.5 m-0">
-							Route <code className="text-slate-700 font-mono">{activeDef.route}</code>
+						<p className="text-xs text-[#52525B] mt-0.5 m-0">
+							Route <code className="text-[#18181B] font-mono">{activeDef.route}</code>
 						</p>
 					</div>
 
 					<Link
 						href={activeDef.route}
 						target="_blank"
-						className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-[#0a58ca] border border-slate-200 px-3 py-1.5 rounded-lg hover:bg-slate-50 transition-colors"
+						className="inline-flex items-center gap-1.5 text-xs font-medium text-[#18181B] border border-[#E4E4E7] px-3 py-1.5 rounded-md hover:bg-[#F7F5F3] hover:border-[#71717A] active:scale-[0.97] transition-all duration-150"
 					>
 						<span>Preview page</span>
 						<ExternalLink size={13} aria-hidden="true" />
@@ -282,7 +284,7 @@ export function ContentManager({
 						/>
 					</Field>
 
-					<div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-100">
+					<div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#E4E4E7]">
 						{existing ? (
 							<AdminButton
 								type="button"
@@ -294,7 +296,7 @@ export function ContentManager({
 								<span>Reset to default</span>
 							</AdminButton>
 						) : (
-							<span className="text-xs text-slate-400">Using built-in copy</span>
+							<span className="text-xs text-[#71717A]">Using built-in copy</span>
 						)}
 
 						<AdminButton type="submit" variant="primary" loading={saving} disabled={!isDirty && Boolean(existing)}>
@@ -412,7 +414,7 @@ function AddAdminModal({
 					</AdminSelect>
 				</Field>
 
-				<div className="flex justify-end gap-2 pt-3 border-t border-slate-100">
+				<div className="flex justify-end gap-2 pt-3 border-t border-[#E4E4E7]">
 					<AdminButton type="button" variant="secondary" onClick={onClose} disabled={busy}>
 						Cancel
 					</AdminButton>
@@ -620,10 +622,12 @@ export function AdminSettingsPanel({
 		<div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 			{/* Left Column: Business Contact + Team Accounts (7 cols) */}
 			<div className="lg:col-span-7 space-y-6">
-				<div className="bg-white border border-slate-200/80 rounded-xl p-6">
-					<div className="pb-4 mb-5 border-b border-slate-100">
-						<h2 className="text-base font-bold text-slate-900">Business contact &amp; socials</h2>
-						<p className="text-xs text-slate-500 mt-0.5 m-0">Shown in the public footer and contact links.</p>
+				<div className="bg-white border border-[#E4E4E7] rounded-lg p-6">
+					<div className="pb-4 mb-5 border-b border-[#E4E4E7]">
+						<h2 className="font-display text-base font-semibold text-[#18181B]">
+							Business contact &amp; socials
+						</h2>
+						<p className="text-xs text-[#52525B] mt-0.5 m-0">Shown in the public footer and contact links.</p>
 					</div>
 
 					<form className="space-y-5" onSubmit={saveContact} noValidate>
@@ -691,7 +695,7 @@ export function AdminSettingsPanel({
 							</div>
 						</FormSection>
 
-						<div className="flex justify-end pt-2 border-t border-slate-100">
+						<div className="flex justify-end pt-2 border-t border-[#E4E4E7]">
 							<AdminButton type="submit" variant="primary" loading={savingContact}>
 								Save contact settings
 							</AdminButton>
@@ -700,12 +704,13 @@ export function AdminSettingsPanel({
 				</div>
 
 				{/* Admin Team Accounts */}
-				<div className="bg-white border border-slate-200/80 rounded-xl p-6">
-					<div className="flex items-center justify-between gap-3 pb-4 mb-4 border-b border-slate-100">
+				<div className="bg-white border border-[#E4E4E7] rounded-lg p-6">
+					<div className="flex items-center justify-between gap-3 pb-4 mb-4 border-b border-[#E4E4E7]">
 						<div>
-							<h2 className="text-base font-bold text-slate-900">Team accounts</h2>
-							<p className="text-xs text-slate-500 mt-0.5 m-0">
-								{accounts.length} {accounts.length === 1 ? 'account' : 'accounts'} with workspace access.
+							<h2 className="font-display text-base font-semibold text-[#18181B]">Team accounts</h2>
+							<p className="text-xs text-[#52525B] mt-0.5 m-0">
+								<span className="font-mono tabular-nums">{accounts.length}</span>{' '}
+								{accounts.length === 1 ? 'account' : 'accounts'} with workspace access.
 							</p>
 						</div>
 						<AdminButton type="button" size="sm" onClick={() => setAddAdminOpen(true)}>
@@ -715,34 +720,34 @@ export function AdminSettingsPanel({
 					</div>
 
 					{loadingAccounts ? (
-						<p className="text-xs text-slate-500 py-4 m-0">Loading accounts...</p>
+						<p className="text-xs text-[#52525B] py-4 m-0">Loading accounts...</p>
 					) : (
-						<div className="divide-y divide-slate-100">
+						<div className="divide-y divide-[#E4E4E7]">
 							{accounts.map((acc) => {
 								const isSelf = acc.id === auth.user?.id;
 								return (
 									<div key={acc.id} className="py-3 flex items-center justify-between gap-3">
 										<div className="flex items-center gap-3 min-w-0">
 											<span
-												className="w-8 h-8 rounded-lg bg-[#ebf3ff] text-[#0a58ca] font-bold text-xs flex items-center justify-center shrink-0"
+												className="w-8 h-8 rounded-md bg-[#E7F2D8] text-[#263D09] font-semibold text-xs flex items-center justify-center shrink-0"
 												aria-hidden="true"
 											>
 												{(acc.name || acc.email).charAt(0).toUpperCase()}
 											</span>
 											<div className="min-w-0">
-												<div className="flex items-center gap-2 text-sm font-semibold text-slate-900 truncate">
+												<div className="flex items-center gap-2 text-sm font-medium text-[#18181B] truncate">
 													<span className="truncate">{acc.name}</span>
 													{isSelf && (
-														<span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">
+														<span className="text-[10px] font-medium px-1.5 py-0.5 rounded bg-[#F7F5F3] border border-[#E4E4E7] text-[#52525B]">
 															You
 														</span>
 													)}
 												</div>
-												<div className="text-xs text-slate-500 truncate">{acc.email}</div>
+												<div className="text-xs text-[#71717A] truncate">{acc.email}</div>
 											</div>
 										</div>
 										<div className="flex items-center gap-2 shrink-0">
-											<span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-blue-50 text-[#0a58ca] border border-blue-200/80 capitalize">
+											<span className="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-full bg-[#E7F2D8] text-[#263D09] capitalize">
 												<ShieldCheck size={11} aria-hidden="true" />
 												{acc.role}
 											</span>
@@ -751,7 +756,7 @@ export function AdminSettingsPanel({
 													type="button"
 													onClick={() => setDeleteAccount(acc)}
 													aria-label={`Remove ${acc.email}`}
-													className="p-1.5 rounded-md text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
+													className="p-1.5 rounded-md text-[#71717A] hover:text-[#BA1A1A] hover:bg-[#FFDAD6] transition-colors duration-150"
 												>
 													<Trash2 size={14} />
 												</button>
@@ -767,10 +772,10 @@ export function AdminSettingsPanel({
 
 			{/* Right Column: Profile + Change Password (5 cols) */}
 			<div className="lg:col-span-5 space-y-6">
-				<div className="bg-white border border-slate-200/80 rounded-xl p-6">
-					<div className="flex items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-100">
-						<h2 className="text-base font-bold text-slate-900">Your profile</h2>
-						<span className="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#ebf3ff] text-[#0a58ca]">
+				<div className="bg-white border border-[#E4E4E7] rounded-lg p-6">
+					<div className="flex items-center justify-between gap-3 pb-4 mb-5 border-b border-[#E4E4E7]">
+						<h2 className="font-display text-base font-semibold text-[#18181B]">Your profile</h2>
+						<span className="inline-flex items-center gap-1 text-xs font-medium px-2.5 py-0.5 rounded-full bg-[#E7F2D8] text-[#263D09]">
 							<ShieldCheck size={12} aria-hidden="true" />
 							<span>Admin</span>
 						</span>
@@ -797,7 +802,7 @@ export function AdminSettingsPanel({
 							/>
 						</Field>
 
-						<div className="flex justify-end pt-2 border-t border-slate-100">
+						<div className="flex justify-end pt-2 border-t border-[#E4E4E7]">
 							<AdminButton type="submit" variant="primary" loading={savingProfile}>
 								Save profile
 							</AdminButton>
@@ -805,13 +810,13 @@ export function AdminSettingsPanel({
 					</form>
 				</div>
 
-				<div className="bg-white border border-slate-200/80 rounded-xl p-6">
-					<div className="flex items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-100">
-						<h2 className="text-base font-bold text-slate-900">Change password</h2>
+				<div className="bg-white border border-[#E4E4E7] rounded-lg p-6">
+					<div className="flex items-center justify-between gap-3 pb-4 mb-5 border-b border-[#E4E4E7]">
+						<h2 className="font-display text-base font-semibold text-[#18181B]">Change password</h2>
 						<button
 							type="button"
 							onClick={() => setShowPasswords((prev) => !prev)}
-							className="inline-flex items-center gap-1 text-xs font-medium text-slate-500 hover:text-slate-900"
+							className="inline-flex items-center gap-1 text-xs font-medium text-[#52525B] hover:text-[#18181B] active:scale-95 transition-all duration-100"
 						>
 							{showPasswords ? <EyeOff size={13} aria-hidden="true" /> : <Eye size={13} aria-hidden="true" />}
 							<span>{showPasswords ? 'Hide' : 'Show'}</span>
@@ -854,7 +859,7 @@ export function AdminSettingsPanel({
 							/>
 						</Field>
 
-						<div className="flex justify-end pt-2 border-t border-slate-100">
+						<div className="flex justify-end pt-2 border-t border-[#E4E4E7]">
 							<AdminButton type="submit" variant="secondary" loading={updatingPassword}>
 								Update password
 							</AdminButton>

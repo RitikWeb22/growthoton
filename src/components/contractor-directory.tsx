@@ -4,18 +4,15 @@ import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import {
-	ArrowRight,
 	ArrowUpRight,
 	Building2,
-	ChevronRight,
-	Home,
+	Hash,
 	MapPin,
 	MessageCircle,
 	Phone,
 	Search,
 	ShieldCheck,
 	SlidersHorizontal,
-	Sparkles,
 	X,
 } from 'lucide-react';
 import { usePocketbaseRecords } from '@/hooks/use-pocketbase-records';
@@ -28,11 +25,13 @@ export function ContractorDirectory() {
 	const params = useSearchParams();
 	const initialCategory = params.get('category') || '';
 	const initialLocation = params.get('location') || '';
+	const initialPincode = params.get('pincode') || '';
 	const initialQuery = params.get('q') || '';
 
 	const [searchText, setSearchText] = useState(initialQuery);
 	const [category, setCategory] = useState(initialCategory);
 	const [location, setLocation] = useState(initialLocation);
+	const [pincode, setPincode] = useState(initialPincode);
 	const [verifiedOnly, setVerifiedOnly] = useState(false);
 	const [sort, setSort] = useState('-featured,name');
 	const [page, setPage] = useState(1);
@@ -79,9 +78,18 @@ export function ContractorDirectory() {
 	}, [allContractors.records]);
 
 	const filteredRecords = useMemo(() => {
-		if (!verifiedOnly) return list.records;
-		return list.records.filter((c) => c.verified === true);
-	}, [list.records, verifiedOnly]);
+		const pin = pincode.trim().toLowerCase();
+		return list.records.filter((c) => {
+			if (verifiedOnly && c.verified !== true) return false;
+			if (pin) {
+				const haystack = [c.pincode, c.location, c.service_locations, c.address]
+					.map((v) => String(v || '').toLowerCase())
+					.join(' ');
+				if (!haystack.includes(pin)) return false;
+			}
+			return true;
+		});
+	}, [list.records, verifiedOnly, pincode]);
 
 	const totalPages = Math.max(1, Math.ceil(filteredRecords.length / PAGE_SIZE));
 	const safePage = Math.min(page, totalPages);
@@ -90,12 +98,15 @@ export function ContractorDirectory() {
 
 	const displayedCats = showAllCats ? visibleCats : visibleCats.slice(0, 6);
 	const activeCatName = visibleCats.find((c) => c.id === category)?.name;
-	const hasActiveFilters = Boolean(searchText || category || location || verifiedOnly || sort !== '-featured,name');
+	const hasActiveFilters = Boolean(
+		searchText || category || location || pincode || verifiedOnly || sort !== '-featured,name',
+	);
 
 	const resetFilters = () => {
 		setSearchText('');
 		setCategory('');
 		setLocation('');
+		setPincode('');
 		setVerifiedOnly(false);
 		setSort('-featured,name');
 		setPage(1);
@@ -106,22 +117,13 @@ export function ContractorDirectory() {
 			{/* Directory Header */}
 			<section className="cd-hero" aria-labelledby="cd-hero-title">
 				<div className="container">
-					<nav className="cd-breadcrumb" aria-label="Breadcrumb">
-						<Link href="/">
-							<Home size={14} aria-hidden="true" />
-							<span>Home</span>
-						</Link>
-						<ChevronRight size={14} aria-hidden="true" />
-						<span aria-current="page">Contractors</span>
-					</nav>
-
 					<div className="cd-hero-row">
 						<div className="cd-hero-copy">
 							<h1 id="cd-hero-title" className="cd-display cd-h1">
-								Find trusted local contractors.
+								Find trusted local specialists.
 							</h1>
 							<p className="cd-lead">
-								Compare verified builders, interior studios and trade specialists. Call, WhatsApp or
+								Compare verified builders, interior studios, and trade practices. Call, WhatsApp, or
 								request a quote directly from any profile.
 							</p>
 						</div>
@@ -135,8 +137,8 @@ export function ContractorDirectory() {
 							}}
 						>
 							<label className="cd-search-field">
-								<Search size={17} aria-hidden="true" />
-								<span className="sr-only">Search contractors or services</span>
+								<Search size={16} aria-hidden="true" />
+								<span className="sr-only">Search specialists or trades</span>
 								<input
 									type="search"
 									value={searchText}
@@ -144,7 +146,7 @@ export function ContractorDirectory() {
 										setSearchText(e.target.value);
 										setPage(1);
 									}}
-									placeholder="Search contractor or trade..."
+									placeholder="Search specialist or trade..."
 								/>
 								{searchText ? (
 									<button
@@ -162,7 +164,7 @@ export function ContractorDirectory() {
 							</label>
 							<span className="cd-search-divider" aria-hidden="true" />
 							<label className="cd-search-field cd-search-loc">
-								<MapPin size={17} aria-hidden="true" />
+								<MapPin size={16} aria-hidden="true" />
 								<span className="sr-only">Filter by city</span>
 								<input
 									type="text"
@@ -175,7 +177,7 @@ export function ContractorDirectory() {
 								/>
 							</label>
 							<button type="submit" className="cd-btn cd-btn-primary cd-search-btn">
-								<span>Search</span>
+								Search
 							</button>
 						</form>
 					</div>
@@ -186,11 +188,11 @@ export function ContractorDirectory() {
 			<section className="cd-shell">
 				<div className="container cd-layout">
 					{/* Sidebar Filters */}
-					<aside className="cd-sidebar" aria-label="Filter contractors">
+					<aside className="cd-sidebar" aria-label="Filter specialists">
 						<div className="cd-panel">
 							<div className="cd-panel-head">
 								<span className="cd-panel-title">
-									<SlidersHorizontal size={16} aria-hidden="true" />
+									<SlidersHorizontal size={15} aria-hidden="true" />
 									<span>Filters</span>
 								</span>
 								{hasActiveFilters ? (
@@ -210,14 +212,48 @@ export function ContractorDirectory() {
 									}}
 								/>
 								<span className="cd-verified-copy">
-									<ShieldCheck size={16} aria-hidden="true" />
-									<span>Verified pros only</span>
+									<ShieldCheck size={15} aria-hidden="true" />
+									<span>Verified specialists only</span>
 								</span>
 								<span className="cd-switch" aria-hidden="true" />
 							</label>
 
 							<div className="cd-filter-group">
-								<h2>Trade Category</h2>
+								<label htmlFor="cd-pincode-input" className="cd-filter-heading">
+									Pincode
+								</label>
+								<div className="cd-pincode-wrap">
+									<Hash size={15} aria-hidden="true" />
+									<input
+										id="cd-pincode-input"
+										type="text"
+										inputMode="numeric"
+										maxLength={6}
+										value={pincode}
+										onChange={(e) => {
+											setPincode(e.target.value.replace(/[^0-9]/g, ''));
+											setPage(1);
+										}}
+										placeholder="e.g. 560001"
+									/>
+									{pincode ? (
+										<button
+											type="button"
+											className="cd-clear-x"
+											aria-label="Clear pincode"
+											onClick={() => {
+												setPincode('');
+												setPage(1);
+											}}
+										>
+											<X size={13} aria-hidden="true" />
+										</button>
+									) : null}
+								</div>
+							</div>
+
+							<div className="cd-filter-group">
+								<h2>Trade category</h2>
 								<div className="cd-cat-list">
 									<button
 										type="button"
@@ -227,7 +263,7 @@ export function ContractorDirectory() {
 											setPage(1);
 										}}
 									>
-										<span>All Trades</span>
+										<span>All trades</span>
 										<span className="cd-cat-count">{allContractors.records.length}</span>
 									</button>
 
@@ -246,7 +282,7 @@ export function ContractorDirectory() {
 												}}
 											>
 												<span className="cd-cat-label">
-													<FlatIcon name={meta.iconName || c.name} size={20} />
+													<FlatIcon name={meta.iconName || c.name} size={18} />
 													<span>{c.name}</span>
 												</span>
 												<span className="cd-cat-count">{count}</span>
@@ -268,7 +304,7 @@ export function ContractorDirectory() {
 
 							{popularCities.length > 0 ? (
 								<div className="cd-filter-group">
-									<h2>Popular Cities</h2>
+									<h2>Popular cities</h2>
 									<div className="cd-city-chips">
 										{popularCities.map(({ city }) => {
 											const active = location.trim().toLowerCase() === city.toLowerCase();
@@ -300,10 +336,10 @@ export function ContractorDirectory() {
 									{list.isLoading
 										? 'Loading directory...'
 										: filteredRecords.length === 0
-											? 'No contractors match your filters'
-											: `Showing ${startIdx + 1}–${startIdx + visibleRecords.length} of ${filteredRecords.length} ${filteredRecords.length === 1 ? 'contractor' : 'contractors'}`}
+											? 'No specialists match your filters'
+											: `Showing ${startIdx + 1}–${startIdx + visibleRecords.length} of ${filteredRecords.length} ${filteredRecords.length === 1 ? 'specialist' : 'specialists'}`}
 								</p>
-								{(activeCatName || location || verifiedOnly) && (
+								{(activeCatName || location || pincode || verifiedOnly) && (
 									<div className="cd-active-pills">
 										{activeCatName ? (
 											<button type="button" onClick={() => setCategory('')}>
@@ -313,6 +349,11 @@ export function ContractorDirectory() {
 										{location ? (
 											<button type="button" onClick={() => setLocation('')}>
 												{location} <X size={12} aria-hidden="true" />
+											</button>
+										) : null}
+										{pincode ? (
+											<button type="button" onClick={() => setPincode('')}>
+												Pincode: {pincode} <X size={12} aria-hidden="true" />
 											</button>
 										) : null}
 										{verifiedOnly ? (
@@ -326,7 +367,7 @@ export function ContractorDirectory() {
 
 							<div className="cd-sort-wrap">
 								<label htmlFor="cd-sort" className="sr-only">
-									Sort contractors
+									Sort specialists
 								</label>
 								<select
 									id="cd-sort"
@@ -346,13 +387,13 @@ export function ContractorDirectory() {
 
 						{list.error ? (
 							<div className="cd-error" role="alert">
-								<span>Unable to load contractors right now.</span>
+								<span>Unable to load specialists right now.</span>
 								<button type="button" onClick={() => void list.reload()}>
 									Retry
 								</button>
 							</div>
 						) : list.isLoading ? (
-							<div className="cd-grid" aria-busy="true" aria-label="Loading contractors">
+							<div className="cd-grid" aria-busy="true" aria-label="Loading specialists">
 								{[0, 1, 2, 3].map((n) => (
 									<div key={n} className="cd-skeleton">
 										<div className="cd-skel-img" />
@@ -366,11 +407,11 @@ export function ContractorDirectory() {
 							</div>
 						) : visibleRecords.length === 0 ? (
 							<div className="cd-empty">
-								<Search size={28} aria-hidden="true" />
-								<h2>No matching contractors found</h2>
+								<Search size={24} aria-hidden="true" />
+								<h2>No matching specialists found</h2>
 								<p>
-									Try clearing your filters or submit a quick project brief and we will connect you
-									with a local specialist.
+									Try clearing your filters or submit a project brief and we will connect you with a
+									local specialist.
 								</p>
 								<div className="cd-empty-actions">
 									{hasActiveFilters ? (
@@ -379,8 +420,7 @@ export function ContractorDirectory() {
 										</button>
 									) : null}
 									<Link href="/quote" className="cd-btn cd-btn-primary">
-										<span>Submit a project brief</span>
-										<ArrowRight size={16} aria-hidden="true" />
+										Request quote
 									</Link>
 								</div>
 							</div>
@@ -419,15 +459,11 @@ export function ContractorDirectory() {
 														<img src={coverUrl} alt={`${c.name} project`} loading="lazy" />
 													) : (
 														<div className="cd-card-placeholder">
-															<Building2 size={32} aria-hidden="true" />
+															<Building2 size={28} aria-hidden="true" />
 														</div>
 													)}
-													<div className="cd-card-media-fade" aria-hidden="true" />
 													{c.featured === true ? (
-														<span className="cd-badge-featured">
-															<Sparkles size={11} aria-hidden="true" />
-															Featured
-														</span>
+														<span className="cd-badge-featured">Featured</span>
 													) : null}
 												</Link>
 
@@ -437,7 +473,7 @@ export function ContractorDirectory() {
 															<img src={logoUrl} alt={`${c.name} logo`} className="cd-logo" />
 														) : (
 															<div className="cd-logo-fallback" aria-hidden="true">
-																{c.name?.charAt(0)?.toUpperCase() || 'C'}
+																{c.name?.charAt(0)?.toUpperCase() || 'S'}
 															</div>
 														)}
 														{categoryName ? <span className="cd-cat-eyebrow">{categoryName}</span> : null}
@@ -447,7 +483,11 @@ export function ContractorDirectory() {
 														<h2 className="cd-display cd-card-title">
 															<Link href={profileHref}>{c.name}</Link>
 															{c.verified === true ? (
-																<span className="cd-verified-inline" title="Verified contractor" aria-label="Verified">
+																<span
+																	className="cd-verified-inline"
+																	title="Verified specialist"
+																	aria-label="Verified"
+																>
 																	<ShieldCheck size={15} aria-hidden="true" />
 																</span>
 															) : null}
@@ -456,6 +496,7 @@ export function ContractorDirectory() {
 															<MapPin size={13} aria-hidden="true" />
 															<span>
 																{c.location}
+																{c.pincode ? ` · ${c.pincode}` : ''}
 																{c.service_locations
 																	? ` · ${String(c.service_locations).split(',').slice(0, 2).join(',')}`
 																	: ''}
@@ -465,7 +506,7 @@ export function ContractorDirectory() {
 
 													<p className="cd-card-desc">
 														{c.description ||
-															'Explore business profile, services offered, and completed project gallery.'}
+															'Explore practice profile, services offered, and completed project gallery.'}
 													</p>
 
 													{serviceTags.length > 0 ? (
@@ -474,7 +515,7 @@ export function ContractorDirectory() {
 																<span key={tag}>{tag}</span>
 															))}
 															{extraServicesCount > 0 ? (
-																<span className="cd-tag-more">+{extraServicesCount} more</span>
+																<span className="cd-tag-more">+{extraServicesCount}</span>
 															) : null}
 														</div>
 													) : null}
@@ -484,7 +525,7 @@ export function ContractorDirectory() {
 															href={`${profileHref}#inquiry`}
 															className="cd-btn cd-btn-primary cd-btn-sm cd-btn-grow"
 														>
-															<span>Get Quote</span>
+															Request quote
 														</Link>
 														<Link href={profileHref} className="cd-btn cd-btn-ghost cd-btn-sm">
 															<span>Profile</span>
@@ -562,20 +603,19 @@ export function ContractorDirectory() {
 						{/* Bottom Pro CTA Banner */}
 						<div className="cd-pro-banner">
 							<div className="cd-pro-banner-copy">
-								<span className="cd-pro-banner-tag">For Trade Businesses</span>
-								<h3 className="cd-display">Are you a contractor? Get listed on Growthoton.</h3>
+								<span className="cd-pro-banner-tag">For trade practices</span>
+								<h3 className="cd-display">Are you a specialist? Get listed on Growthoton.</h3>
 								<p>
-									Showcase your completed work, receive direct client inquiries, and scale with
-									targeted Meta &amp; Google Ads.
+									Showcase your completed work, receive direct client inquiries, and scale with Meta
+									&amp; Google Ads.
 								</p>
 							</div>
 							<div className="cd-pro-banner-actions">
-								<Link href="/register" className="cd-btn cd-btn-tape">
-									<span>List Your Business</span>
-									<ArrowRight size={16} aria-hidden="true" />
+								<Link href="/register" className="cd-btn cd-btn-primary">
+									List your practice
 								</Link>
-								<Link href="/marketing" className="cd-btn cd-btn-outline-light">
-									<span>Marketing Services</span>
+								<Link href="/marketing" className="cd-btn cd-btn-ghost">
+									Marketing services
 								</Link>
 							</div>
 						</div>

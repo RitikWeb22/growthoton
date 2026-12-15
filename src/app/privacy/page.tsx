@@ -1,13 +1,21 @@
 import type { Metadata } from 'next';
+import { breadcrumbJsonLd, buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-	title: 'Privacy Policy — Growthoton',
+export const metadata: Metadata = buildPageMetadata({
+	title: 'Privacy Policy',
 	description: 'How Growthoton collects, stores, and protects customer inquiries and business registration details.',
-};
+	path: '/privacy',
+});
 
 export default function PrivacyPage() {
+	const crumbs = breadcrumbJsonLd([
+		{ name: 'Home', path: '/' },
+		{ name: 'Privacy Policy', path: '/privacy' },
+	]);
+
 	return (
 		<main className="page-shell">
+			<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbs) }} />
 			<div className="container" style={{ maxWidth: 820 }}>
 				<span className="eyebrow">Legal</span>
 				<h1 className="section-title" style={{ marginTop: '0.5rem', marginBottom: '1.5rem' }}>

@@ -590,16 +590,16 @@ export function ContractorsManager({
 							key={stat.key}
 							type="button"
 							onClick={() => setStatusFilter(stat.key)}
-							className={`text-left rounded-xl border px-4 py-3 transition-all ${
+							className={`text-left rounded-lg border px-4 py-3 active:scale-[0.985] transition-all duration-150 ${
 								active
-									? 'bg-[#0b2140] border-[#0b2140] text-white shadow-sm'
-									: 'bg-white border-slate-200/80 text-slate-900 hover:border-slate-300'
+									? 'bg-[#18181B] border-[#18181B] text-white'
+									: 'bg-white border-[#E4E4E7] text-[#18181B] hover:border-[#71717A]'
 							}`}
 						>
-							<div className={`text-[11px] font-medium ${active ? 'text-slate-300' : 'text-slate-500'}`}>
+							<div className={`text-[11px] font-medium ${active ? 'text-[#D4D4D8]' : 'text-[#52525B]'}`}>
 								{stat.label}
 							</div>
-							<div className="text-xl font-bold tabular-nums mt-0.5">{stat.count}</div>
+							<div className="font-mono text-xl font-normal tabular-nums mt-0.5">{stat.count}</div>
 						</button>
 					);
 				})}
@@ -609,14 +609,14 @@ export function ContractorsManager({
 			<div className="flex flex-wrap items-center justify-between gap-3">
 				<div className="flex flex-wrap items-center gap-2.5 flex-1 min-w-[260px]">
 					<div className="relative flex-1 min-w-[220px] max-w-sm">
-						<Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" aria-hidden="true" />
+						<Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#71717A]" aria-hidden="true" />
 						<input
 							type="search"
 							value={search}
 							onChange={(e) => setSearch(e.target.value)}
-							placeholder="Search business, trade, or city..."
-							aria-label="Search contractors"
-							className="w-full h-9 pl-9 pr-3 bg-white border border-slate-200 rounded-lg text-sm focus:border-[#0a58ca] focus:ring-2 focus:ring-[#0a58ca]/15 outline-none transition-colors"
+							placeholder="Search practice, trade, or city..."
+							aria-label="Search specialists"
+							className="w-full h-9 pl-9 pr-3 bg-white border border-[#E4E4E7] rounded-md text-sm text-[#18181B] placeholder:text-[#71717A] focus:border-[#18181B] outline-none transition-colors duration-150"
 						/>
 					</div>
 
@@ -624,7 +624,7 @@ export function ContractorsManager({
 						value={categoryFilter}
 						onChange={(e) => setCategoryFilter(e.target.value)}
 						aria-label="Filter by trade"
-						className="h-9 px-3 bg-white border border-slate-200 rounded-lg text-sm text-slate-700 focus:border-[#0a58ca] outline-none"
+						className="h-9 px-3 bg-white border border-[#E4E4E7] rounded-md text-sm text-[#18181B] focus:border-[#18181B] outline-none"
 					>
 						<option value="">All trades</option>
 						{categories.map((cat) => (
@@ -642,7 +642,7 @@ export function ContractorsManager({
 								setCategoryFilter('');
 								setStatusFilter('all');
 							}}
-							className="text-xs font-semibold text-slate-500 hover:text-slate-900 px-2 py-1"
+							className="text-xs font-medium text-[#52525B] hover:text-[#18181B] px-2 py-1"
 						>
 							Reset
 						</button>
@@ -658,27 +658,27 @@ export function ContractorsManager({
 					}}
 				>
 					<Plus size={14} aria-hidden="true" />
-					<span>Add contractor</span>
+					<span>Add specialist</span>
 				</AdminButton>
 			</div>
 
 			{/* Clean directory table */}
-			<div className="bg-white border border-slate-200/80 rounded-xl overflow-x-auto">
+			<div className="bg-white border border-[#E4E4E7] rounded-lg overflow-x-auto">
 				<table className="w-full text-left text-sm">
-					<thead className="bg-slate-50/80 border-b border-slate-200/80 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+					<thead className="bg-[#F7F5F3] border-b border-[#E4E4E7] text-[12px] font-medium text-[#52525B]">
 						<tr>
-							<th className="px-4 py-3">Contractor</th>
-							<th className="px-4 py-3">Trade</th>
-							<th className="px-4 py-3">Contact</th>
-							<th className="px-4 py-3">Status</th>
-							<th className="px-4 py-3 text-right">Actions</th>
+							<th className="px-4 py-3 font-medium">Specialist</th>
+							<th className="px-4 py-3 font-medium">Trade</th>
+							<th className="px-4 py-3 font-medium">Contact</th>
+							<th className="px-4 py-3 font-medium">Status</th>
+							<th className="px-4 py-3 font-medium text-right">Actions</th>
 						</tr>
 					</thead>
-					<tbody className="divide-y divide-slate-100">
+					<tbody className="divide-y divide-[#E4E4E7]">
 						{filtered.length === 0 ? (
 							<tr>
-								<td colSpan={5} className="p-12 text-center text-slate-500 text-sm">
-									No contractors found. Try clearing filters or add a new listing.
+								<td colSpan={5} className="p-12 text-center text-[#52525B] text-sm">
+									No specialists found. Try clearing filters or add a new listing.
 								</td>
 							</tr>
 						) : (
@@ -686,36 +686,36 @@ export function ContractorsManager({
 								const thumbUrl = getMediaUrl(c.logo) || getMediaUrl(c.cover_image);
 								const profileHref = `/contractors/${c.slug || c.id}`;
 								return (
-									<tr key={c.id} className="hover:bg-slate-50/70 transition-colors">
+									<tr key={c.id} className="hover:bg-[#F7F5F3]/70 transition-colors duration-150">
 										<td className="px-4 py-3.5">
 											<div className="flex items-center gap-3">
 												{thumbUrl ? (
 													<img
 														src={thumbUrl}
 														alt=""
-														className="w-10 h-10 rounded-lg object-cover border border-slate-200 shrink-0"
+														className="w-10 h-10 rounded-md object-cover border border-[#E4E4E7] shrink-0"
 													/>
 												) : (
 													<div
-														className="w-10 h-10 rounded-lg bg-[#0b2140] text-[#f5b82e] font-bold text-sm flex items-center justify-center shrink-0"
+														className="w-10 h-10 rounded-md bg-[#18181B] text-white font-display font-semibold text-sm flex items-center justify-center shrink-0"
 														aria-hidden="true"
 													>
-														{c.name?.charAt(0)?.toUpperCase() || 'C'}
+														{c.name?.charAt(0)?.toUpperCase() || 'S'}
 													</div>
 												)}
 												<div className="min-w-0">
-													<div className="flex items-center gap-1.5 font-semibold text-slate-900">
+													<div className="flex items-center gap-1.5 font-medium text-[#18181B]">
 														<span className="truncate">{c.name}</span>
 														{c.verified && (
 															<CheckCircle2
 																size={14}
-																className="text-emerald-600 shrink-0"
+																className="text-[#456818] shrink-0"
 																aria-label="Verified"
 															/>
 														)}
 													</div>
-													<div className="flex items-center gap-1 text-xs text-slate-500 mt-0.5">
-														<MapPin size={11} className="shrink-0 text-slate-400" aria-hidden="true" />
+													<div className="flex items-center gap-1 text-xs text-[#71717A] mt-0.5">
+														<MapPin size={11} className="shrink-0" aria-hidden="true" />
 														<span className="truncate">{c.location || '—'}</span>
 													</div>
 												</div>
@@ -723,14 +723,14 @@ export function ContractorsManager({
 										</td>
 
 										<td className="px-4 py-3.5">
-											<span className="inline-block px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-medium">
+											<span className="inline-block px-2.5 py-1 rounded-full bg-[#F7F5F3] border border-[#E4E4E7] text-[#52525B] text-xs font-medium">
 												{c.expand?.category?.name || 'Uncategorized'}
 											</span>
 										</td>
 
 										<td className="px-4 py-3.5">
-											<div className="text-xs font-medium text-slate-800 tabular-nums">{c.phone || '—'}</div>
-											<div className="text-xs text-slate-400 truncate max-w-[190px] mt-0.5">{c.email || '—'}</div>
+											<div className="font-mono text-xs text-[#18181B] tabular-nums">{c.phone || '—'}</div>
+											<div className="text-xs text-[#71717A] truncate max-w-[190px] mt-0.5">{c.email || '—'}</div>
 										</td>
 
 										<td className="px-4 py-3.5">
@@ -739,14 +739,14 @@ export function ContractorsManager({
 													type="button"
 													onClick={() => void toggleFlag(c, 'published')}
 													title="Click to toggle Live / Draft"
-													className={`inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full transition-colors ${
+													className={`inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-full transition-colors duration-150 ${
 														c.published
-															? 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
-															: 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+															? 'bg-[#E7F2D8] text-[#263D09] hover:bg-[#dceac7]'
+															: 'bg-[#F7F5F3] text-[#52525B] border border-[#E4E4E7] hover:bg-[#EAE6E0]'
 													}`}
 												>
 													<span
-														className={`w-1.5 h-1.5 rounded-full ${c.published ? 'bg-emerald-500' : 'bg-slate-400'}`}
+														className={`w-1.5 h-1.5 rounded-full ${c.published ? 'bg-[#456818]' : 'bg-[#71717A]'}`}
 														aria-hidden="true"
 													/>
 													<span>{c.published ? 'Live' : 'Draft'}</span>
@@ -757,10 +757,10 @@ export function ContractorsManager({
 													onClick={() => void toggleFlag(c, 'verified')}
 													title={c.verified ? 'Remove verified badge' : 'Mark as verified'}
 													aria-label={c.verified ? 'Remove verified badge' : 'Mark as verified'}
-													className={`p-1.5 rounded-md border transition-colors ${
+													className={`p-1.5 rounded-md border transition-colors duration-150 ${
 														c.verified
-															? 'bg-blue-50 border-blue-200 text-[#0a58ca]'
-															: 'bg-white border-slate-200 text-slate-400 hover:text-slate-600'
+															? 'bg-[#E7F2D8] border-[#456818]/30 text-[#456818]'
+															: 'bg-white border-[#E4E4E7] text-[#71717A] hover:text-[#18181B]'
 													}`}
 												>
 													<ShieldCheck size={14} aria-hidden="true" />
@@ -771,10 +771,10 @@ export function ContractorsManager({
 													onClick={() => void toggleFlag(c, 'featured')}
 													title={c.featured ? 'Remove featured status' : 'Mark as featured'}
 													aria-label={c.featured ? 'Remove featured status' : 'Mark as featured'}
-													className={`p-1.5 rounded-md border transition-colors ${
+													className={`p-1.5 rounded-md border transition-colors duration-150 ${
 														c.featured
-															? 'bg-amber-50 border-amber-200 text-amber-600'
-															: 'bg-white border-slate-200 text-slate-400 hover:text-slate-600'
+															? 'bg-[#18181B] border-[#18181B] text-white'
+															: 'bg-white border-[#E4E4E7] text-[#71717A] hover:text-[#18181B]'
 													}`}
 												>
 													<Star size={14} aria-hidden="true" />
@@ -947,10 +947,10 @@ function CategoryFormModal({
 										type="button"
 										aria-pressed={active}
 										onClick={() => setSelectedIcon(iconKey)}
-										className={`flex flex-col items-center justify-center gap-1 p-2.5 rounded-lg border text-[11px] font-medium transition-colors ${
+										className={`flex flex-col items-center justify-center gap-1 p-2.5 rounded-md border text-[11px] font-medium transition-colors duration-150 ${
 											active
-												? 'bg-[#ebf3ff] border-[#0a58ca] text-[#0a58ca]'
-												: 'bg-white border-slate-200/90 text-slate-600 hover:border-slate-300'
+												? 'bg-[#18181B] border-[#18181B] text-white'
+												: 'bg-white border-[#E4E4E7] text-[#52525B] hover:border-[#71717A]'
 										}`}
 									>
 										<IconComp size={18} aria-hidden="true" />
@@ -961,23 +961,23 @@ function CategoryFormModal({
 						</div>
 					</div>
 
-					<label className="flex items-start gap-2.5 bg-white border border-slate-200/90 rounded-lg p-3 cursor-pointer hover:border-slate-300 transition-colors">
+					<label className="flex items-start gap-2.5 bg-white border border-[#E4E4E7] rounded-md p-3 cursor-pointer hover:border-[#71717A] transition-colors duration-150">
 						<input
 							type="checkbox"
 							checked={visible}
 							onChange={(e) => setVisible(e.target.checked)}
-							className="mt-0.5 w-4 h-4 rounded border-slate-300 text-[#0a58ca]"
+							className="mt-0.5 w-4 h-4 rounded border-[#E4E4E7] accent-[#18181B]"
 						/>
 						<div>
-							<div className="text-xs font-semibold text-slate-900">Visible on public website</div>
-							<div className="text-[11px] text-slate-500">
+							<div className="text-xs font-medium text-[#18181B]">Visible on public website</div>
+							<div className="text-[11px] text-[#71717A]">
 								Included in homepage categories, services page, and search filters
 							</div>
 						</div>
 					</label>
 				</FormSection>
 
-				<div className="flex justify-end gap-2 pt-3 border-t border-slate-200/80">
+				<div className="flex justify-end gap-2 pt-3 border-t border-[#E4E4E7]">
 					<AdminButton type="button" variant="secondary" onClick={onClose} disabled={busy}>
 						Cancel
 					</AdminButton>
@@ -1060,20 +1060,20 @@ export function CategoriesManager({
 		<div className="space-y-4">
 			<div className="flex flex-wrap items-center justify-between gap-3">
 				<div className="relative flex-1 min-w-[220px] max-w-sm">
-					<Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" aria-hidden="true" />
+					<Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#71717A]" aria-hidden="true" />
 					<input
 						type="search"
 						value={search}
 						onChange={(e) => setSearch(e.target.value)}
 						placeholder="Search categories..."
 						aria-label="Search categories"
-						className="w-full h-9 pl-9 pr-3 bg-white border border-slate-200 rounded-lg text-sm focus:border-[#0a58ca] focus:ring-2 focus:ring-[#0a58ca]/15 outline-none transition-colors"
+						className="w-full h-9 pl-9 pr-3 bg-white border border-[#E4E4E7] rounded-md text-sm text-[#18181B] placeholder:text-[#71717A] focus:border-[#18181B] outline-none transition-colors duration-150"
 					/>
 				</div>
 
 				<div className="flex flex-wrap items-center gap-2.5">
 					<div
-						className="inline-flex items-center gap-1 bg-white border border-slate-200/80 rounded-lg p-1"
+						className="inline-flex items-center gap-1 bg-white border border-[#E4E4E7] rounded-lg p-1"
 						role="group"
 						aria-label="Filter by visibility"
 					>
@@ -1088,14 +1088,14 @@ export function CategoriesManager({
 									key={tab.key}
 									type="button"
 									onClick={() => setVisFilter(tab.key)}
-									className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold transition-colors ${
+									className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium active:scale-[0.97] transition-all duration-150 ${
 										active
-											? 'bg-[#ebf3ff] text-[#0a58ca]'
-											: 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+											? 'bg-[#18181B] text-white'
+											: 'text-[#52525B] hover:text-[#18181B] hover:bg-[#F7F5F3]'
 									}`}
 								>
 									<span>{tab.label}</span>
-									<span className="tabular-nums text-[11px] opacity-80">{tab.count}</span>
+									<span className="font-mono tabular-nums text-[11px] opacity-80">{tab.count}</span>
 								</button>
 							);
 						})}
@@ -1115,21 +1115,21 @@ export function CategoriesManager({
 				</div>
 			</div>
 
-			<div className="bg-white border border-slate-200/80 rounded-xl overflow-x-auto">
+			<div className="bg-white border border-[#E4E4E7] rounded-lg overflow-x-auto">
 				<table className="w-full text-left text-sm">
-					<thead className="bg-slate-50/80 border-b border-slate-200/80 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+					<thead className="bg-[#F7F5F3] border-b border-[#E4E4E7] text-[12px] font-medium text-[#52525B]">
 						<tr>
-							<th className="p-3.5">Category</th>
-							<th className="p-3.5">Description</th>
-							<th className="p-3.5">Order</th>
-							<th className="p-3.5">Visibility</th>
-							<th className="p-3.5 text-right">Actions</th>
+							<th className="p-3.5 font-medium">Category</th>
+							<th className="p-3.5 font-medium">Description</th>
+							<th className="p-3.5 font-medium">Order</th>
+							<th className="p-3.5 font-medium">Visibility</th>
+							<th className="p-3.5 font-medium text-right">Actions</th>
 						</tr>
 					</thead>
-					<tbody className="divide-y divide-slate-100">
+					<tbody className="divide-y divide-[#E4E4E7]">
 						{filtered.length === 0 ? (
 							<tr>
-								<td colSpan={5} className="p-10 text-center text-slate-500">
+								<td colSpan={5} className="p-10 text-center text-[#52525B]">
 									No categories match your current filter.
 								</td>
 							</tr>
@@ -1138,31 +1138,33 @@ export function CategoriesManager({
 								const Icon = getCategoryIcon(cat.icon);
 								const isVisible = cat.visible !== false;
 								return (
-									<tr key={cat.id} className="hover:bg-slate-50/70 transition-colors">
+									<tr key={cat.id} className="hover:bg-[#F7F5F3]/70 transition-colors duration-150">
 										<td className="p-3.5">
 											<div className="flex items-center gap-3">
 												<span
-													className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-[#ebf3ff] text-[#0a58ca] shrink-0"
+													className="inline-flex items-center justify-center w-9 h-9 rounded-md bg-[#F7F5F3] border border-[#E4E4E7] text-[#18181B] shrink-0"
 													aria-hidden="true"
 												>
-													<Icon size={17} />
+													<Icon size={16} />
 												</span>
 												<div>
-													<div className="font-semibold text-slate-900">{cat.name}</div>
-													<div className="text-[11px] text-slate-400">{cat.icon || 'Layers'}</div>
+													<div className="font-medium text-[#18181B]">{cat.name}</div>
+													<div className="text-[11px] text-[#71717A]">{cat.icon || 'Layers'}</div>
 												</div>
 											</div>
 										</td>
-										<td className="p-3.5 text-slate-600 max-w-md truncate">{cat.description || '—'}</td>
-										<td className="p-3.5 text-slate-600 tabular-nums">{cat.sort_order ?? 10}</td>
+										<td className="p-3.5 text-[#52525B] max-w-md truncate">{cat.description || '—'}</td>
+										<td className="p-3.5 font-mono text-[13px] text-[#52525B] tabular-nums">
+											{cat.sort_order ?? 10}
+										</td>
 										<td className="p-3.5">
 											<button
 												type="button"
 												onClick={() => void toggleVisibility(cat)}
-												className={`text-xs font-semibold px-2.5 py-0.5 rounded-full border transition-colors ${
+												className={`text-xs font-medium px-2.5 py-0.5 rounded-full border transition-colors duration-150 ${
 													isVisible
-														? 'bg-emerald-50 text-emerald-700 border-emerald-200/80'
-														: 'bg-slate-100 text-slate-600 border-slate-200'
+														? 'bg-[#E7F2D8] text-[#263D09] border-[#E7F2D8]'
+														: 'bg-[#F7F5F3] text-[#52525B] border-[#E4E4E7]'
 												}`}
 											>
 												{isVisible ? 'Visible' : 'Hidden'}
@@ -1175,14 +1177,14 @@ export function CategoriesManager({
 													setEditingId(cat.id);
 													setModalOpen(true);
 												}}
-												className="inline-flex items-center gap-1 text-xs font-semibold text-slate-700 hover:text-slate-900 px-2.5 py-1.5 border border-slate-200 rounded-md mr-1.5 hover:bg-slate-50 transition-colors"
+												className="inline-flex items-center gap-1 text-xs font-medium text-[#18181B] px-2.5 py-1.5 border border-[#E4E4E7] bg-white rounded-md mr-1.5 hover:bg-[#F7F5F3] hover:border-[#71717A] active:scale-[0.97] transition-all duration-150"
 											>
 												<Edit3 size={13} aria-hidden="true" /> Edit
 											</button>
 											<button
 												type="button"
 												onClick={() => setDeleteTarget(cat)}
-												className="inline-flex items-center gap-1 text-xs font-semibold text-rose-600 hover:text-rose-700 px-2.5 py-1.5 border border-rose-200 rounded-md hover:bg-rose-50 transition-colors"
+												className="inline-flex items-center gap-1 text-xs font-medium text-[#93000A] px-2.5 py-1.5 border border-[#FFDAD6] bg-[#FFDAD6]/40 rounded-md hover:bg-[#FFDAD6] active:scale-[0.97] transition-all duration-150"
 											>
 												<Trash2 size={13} aria-hidden="true" /> Delete
 											</button>
