@@ -1,5 +1,10 @@
 /* ─── MOSSLINE DESIGN SYSTEM FOR GROWTHOTON ─────────────── */
 :root {
+	--font-sans: "Instrument Sans", "Inter Tight", system-ui, -apple-system, sans-serif;
+	--font-display: "Inter Tight", "Instrument Sans", system-ui, -apple-system, sans-serif;
+	--font-mono: "Space Mono", "JetBrains Mono", ui-monospace, Menlo, monospace;
+	--font-inter-tight: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+	--font-jetbrains-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
 	--ml-ink: #10291a;
 	--ml-ink2: #2c4434;
 	--ml-mist: #e7ebe8;
@@ -9,8 +14,8 @@
 	--ml-lime-dark: #4f8a12;
 	--ml-glass: rgba(244, 247, 243, 0.16);
 	--ml-line: rgba(255, 255, 255, 0.28);
-	--ml-sans: var(--font-inter-tight), "Inter Tight", "Helvetica Neue", Arial, sans-serif;
-	--ml-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, Menlo, monospace;
+	--ml-sans: var(--font-inter-tight);
+	--ml-mono: var(--font-jetbrains-mono);
 }
 
 /* Ensure popup widget always sits above Mossline sticky stage & navbar */
