@@ -62,18 +62,17 @@ export async function GET(
 				}),
 			);
 			const bytes = await res.Body?.transformToByteArray();
-			if (!bytes) {
-				return NextResponse.json({ error: 'Media not found' }, { status: 404 });
+			if (bytes) {
+				return new NextResponse(Buffer.from(bytes), {
+					status: 200,
+					headers: {
+						'Content-Type': res.ContentType || fallbackType,
+						'Cache-Control': 'public, max-age=31536000, immutable',
+					},
+				});
 			}
-			return new NextResponse(Buffer.from(bytes), {
-				status: 200,
-				headers: {
-					'Content-Type': res.ContentType || fallbackType,
-					'Cache-Control': 'public, max-age=31536000, immutable',
-				},
-			});
-		} catch {
-			return NextResponse.json({ error: 'Media not found' }, { status: 404 });
+		} catch (err) {
+			console.warn('S3 media fetch miss, trying local fallback:', objectKey, err instanceof Error ? err.message : '');
 		}
 	}
 

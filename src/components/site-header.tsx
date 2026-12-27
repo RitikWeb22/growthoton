@@ -3,7 +3,15 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, Search, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
+
+const NAV_LINKS = [
+	{ href: '/services', label: 'Services' },
+	{ href: '/contractors', label: 'Contractors' },
+	{ href: '/marketing', label: 'Marketing' },
+	{ href: '/quote', label: 'Quote' },
+	{ href: '/contact', label: 'Contact' },
+];
 
 export function SiteHeader() {
 	const pathname = usePathname();
@@ -15,7 +23,7 @@ export function SiteHeader() {
 	}, [pathname]);
 
 	useEffect(() => {
-		const onScroll = () => setScrolled(window.scrollY > 12);
+		const onScroll = () => setScrolled(window.scrollY > 24);
 		onScroll();
 		window.addEventListener('scroll', onScroll, { passive: true });
 		return () => window.removeEventListener('scroll', onScroll);
@@ -25,108 +33,82 @@ export function SiteHeader() {
 		return null;
 	}
 
-	const navLinks = [
-		{ href: '/services', label: 'Services' },
-		{ href: '/contractors', label: 'Contractors' },
-		{ href: '/marketing', label: 'Digital Marketing' },
-		{ href: '/contact', label: 'Contact' },
-	];
+	const isHome = pathname === '/';
 
 	return (
-		<header className={`site-header${scrolled ? ' scrolled' : ''}`}>
-			<div className="container header-inner">
-				<div className="header-left">
-					<Link className="brand" href="/">
-						<span className="brand-mark" aria-hidden="true">
-							<img src="/logo.png" alt="" className="brand-logo-img" width={40} height={40} />
+		<>
+			<header className={`ml-nav${scrolled ? ' is-scrolled' : ''}${!isHome ? ' is-inner' : ''}`}>
+				<div className="ml-nav-left">
+					<Link className="ml-logo" href="/" aria-label="Growthoton home">
+						<span className="ml-logo-mark" aria-hidden="true">
+							{/* eslint-disable-next-line @next/next/no-img-element */}
+							<img src="/logo.png" alt="" width={28} height={28} />
 						</span>
-						<span className="brand-word">Growthoton</span>
+						<span>Growthoton</span>
 					</Link>
 				</div>
 
-				<div className="header-right">
-					<nav className="header-nav" aria-label="Main navigation">
-						{navLinks.map((item) => {
-							const active =
-								item.href === '/'
-									? pathname === '/'
-									: pathname === item.href || Boolean(pathname?.startsWith(`${item.href}/`));
-							return (
-								<Link
-									key={item.href}
-									href={item.href}
-									aria-current={active ? 'page' : undefined}
-									className={`header-link${active ? ' active' : ''}`}
-								>
-									<span>{item.label}</span>
-								</Link>
-							);
-						})}
-					</nav>
+				<nav className="ml-menu" aria-label="Main navigation">
+					{NAV_LINKS.map((item) => {
+						const active =
+							pathname === item.href || Boolean(pathname?.startsWith(`${item.href}/`));
+						return (
+							<Link
+								key={item.href}
+								href={item.href}
+								aria-current={active ? 'page' : undefined}
+								className={`ml-menu-link${active ? ' is-active' : ''}`}
+							>
+								<span>{item.label}</span>
+								<span className="ml-chev" aria-hidden="true" />
+							</Link>
+						);
+					})}
+				</nav>
 
-					<form method="get" action="/contractors" className="header-search" role="search">
-						<Search size={15} className="header-search-icon" aria-hidden="true" />
-						<input
-							type="search"
-							name="q"
-							placeholder="Search AC repair, deep cleaning, interiors..."
-							aria-label="Search services"
-							autoComplete="off"
-						/>
-					</form>
-
-					<Link className="btn-primary-pill" href="/quote">
-						Book service
+				<div className="ml-nav-right">
+					<Link className="ml-cta-link" href="/quote">
+						<span>Get a quote</span>
+						<span className="ml-cta-sq" aria-hidden="true">
+							›
+						</span>
 					</Link>
 
 					<button
 						type="button"
-						className="mobile-menu-btn"
+						className="ml-mobile-btn"
 						aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
 						aria-expanded={mobileOpen}
 						onClick={() => setMobileOpen((prev) => !prev)}
 					>
-						{mobileOpen ? <X size={20} /> : <Menu size={20} />}
+						{mobileOpen ? <X size={18} /> : <Menu size={18} />}
 					</button>
 				</div>
-			</div>
+			</header>
 
 			{mobileOpen && (
-				<div className="mobile-drawer">
-					<div className="container mobile-drawer-inner">
-						<form method="get" action="/contractors" className="header-search mobile-search" role="search">
-							<Search size={15} className="header-search-icon" aria-hidden="true" />
-							<input
-								type="search"
-								name="q"
-								placeholder="Search AC repair, deep cleaning, interiors..."
-								aria-label="Search services"
-								autoComplete="off"
-							/>
-						</form>
-
-						{navLinks.map((item) => {
-							const active =
-								item.href === '/'
-									? pathname === '/'
-									: pathname === item.href || Boolean(pathname?.startsWith(`${item.href}/`));
-							return (
-								<Link
-									key={item.href}
-									href={item.href}
-									aria-current={active ? 'page' : undefined}
-									className={`mobile-nav-link${active ? ' active' : ''}`}
-								>
-									<span>{item.label}</span>
-								</Link>
-							);
-						})}
-						<Link href="/quote" className="btn-primary mobile-cta">
-							Book service
-						</Link>
-					</div>
+				<div className="ml-mobile-drawer" role="dialog" aria-label="Mobile navigation">
+					{NAV_LINKS.map((item) => {
+						const active =
+							pathname === item.href || Boolean(pathname?.startsWith(`${item.href}/`));
+						return (
+							<Link
+								key={item.href}
+								href={item.href}
+								aria-current={active ? 'page' : undefined}
+								className={`ml-mobile-link${active ? ' is-active' : ''}`}
+							>
+								<span>{item.label}</span>
+								<span className="ml-chev" aria-hidden="true" />
+							</Link>
+						);
+					})}
+					<Link className="ml-mobile-cta" href="/quote">
+						<span>Find matching contractors</span>
+						<span aria-hidden="true">›</span>
+					</Link>
 				</div>
 			)}
-		</header>
+		</>
 	);
 }

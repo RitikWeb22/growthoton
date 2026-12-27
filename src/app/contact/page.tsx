@@ -10,7 +10,7 @@ export const metadata: Metadata = buildPageMetadata({
 	description:
 		'Get in touch with the Growthoton team for support with finding local specialists, listing your trade practice, or local marketing.',
 	path: '/contact',
-	image: '/images/hero-contractors.jpg',
+	image: '/images/mossline-hero.jpg',
 });
 
 export default function ContactPage() {
@@ -30,14 +30,24 @@ export default function ContactPage() {
 			<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbs) }} />
 			<div className="container qk-split">
 				<div className="qk-left">
-					<h1 className="qk-title">Contact Growthoton.</h1>
+					<span className="qk-chip">Direct support</span>
+					<h1 className="qk-title">
+						<span className="qk-ln">
+							<span>Talk to</span>
+						</span>
+						<span className="qk-ln">
+							<span>Growthoton.</span>
+						</span>
+					</h1>
 					<p className="qk-lead">
-						Questions about finding a specialist, listing your trade practice, or local campaigns.
+						Questions about finding a local specialist, listing your trade practice, or running local ad
+						campaigns.
 					</p>
 
 					<div className="qk-list">
 						{telHref && (
 							<div className="qk-item">
+								<span className="qk-item-dot" aria-hidden="true" />
 								<span className="qk-item-icon" aria-hidden="true">
 									<Phone size={17} />
 								</span>
@@ -51,6 +61,7 @@ export default function ContactPage() {
 						)}
 
 						<div className="qk-item">
+							<span className="qk-item-dot" aria-hidden="true" />
 							<span className="qk-item-icon" aria-hidden="true">
 								<Mail size={17} />
 							</span>
@@ -64,6 +75,7 @@ export default function ContactPage() {
 
 						{waHref && (
 							<div className="qk-item">
+								<span className="qk-item-dot" aria-hidden="true" />
 								<span className="qk-item-icon" aria-hidden="true">
 									<MessageCircle size={17} />
 								</span>
@@ -77,6 +89,7 @@ export default function ContactPage() {
 						)}
 
 						<div className="qk-item">
+							<span className="qk-item-dot" aria-hidden="true" />
 							<span className="qk-item-icon" aria-hidden="true">
 								<MapPin size={17} />
 							</span>
@@ -86,12 +99,21 @@ export default function ContactPage() {
 							</div>
 						</div>
 					</div>
+
+					<div className="qk-media-frame">
+						{/* eslint-disable-next-line @next/next/no-img-element */}
+						<img
+							src="/images/mossline-hero.jpg"
+							alt="Modern architectural residence surrounded by misty greenery"
+						/>
+					</div>
 				</div>
 
 				<div className="qk-form-card">
 					<div className="qk-form-head">
+						<span className="qk-chip">Write to us</span>
 						<h2>Send us a message</h2>
-						<p>Share your question or project details and we will reply shortly.</p>
+						<p>Share your question or project details and our team will reply shortly.</p>
 					</div>
 
 					<InquiryForm kind="leads" />

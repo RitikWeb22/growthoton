@@ -129,6 +129,48 @@ function PortfolioLightbox({
 	);
 }
 
+function parseServiceLocations(raw?: string | null, fallback?: string | null): string[] {
+	const value = typeof raw === 'string' ? raw.trim() : '';
+	if (!value) {
+		return fallback ? [fallback.trim()].filter(Boolean) : [];
+	}
+	// Split explicitly on newlines or semicolons first
+	const byLine = value
+		.split(/[\n;]+/)
+		.map((s) => s.trim())
+		.filter(Boolean);
+
+	const results: string[] = [];
+	const addressHint =
+		/\b(plot|flat|house|h\.?\s*no|shop|office|floor|gali|street|st\.?|road|rd\.?|marg|lane|sector|block|pocket|phase|nagar|vihar|colony|enclave|extn|extension|near|opp|opposite|behind|tower|complex|market|bazaar|bazar|building|chowk|main|\d{6})\b/i;
+
+	for (const line of byLine) {
+		if (!line.includes(',')) {
+			results.push(line);
+			continue;
+		}
+		// Keep full street addresses intact instead of shattering commas into separate pills
+		if (addressHint.test(line) || /\d/.test(line)) {
+			results.push(line);
+		} else {
+			// Short comma-separated city list like "Delhi, Noida, Gurugram"
+			const parts = line
+				.split(',')
+				.map((s) => s.trim())
+				.filter(Boolean);
+			results.push(...parts);
+		}
+	}
+	return results;
+}
+
+function normalizeWebsiteUrl(raw?: string | null): string | null {
+	if (!raw || typeof raw !== 'string') return null;
+	const trimmed = raw.trim();
+	if (!trimmed) return null;
+	return /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+}
+
 export function ContractorProfile() {
 	const params = useParams();
 	const key = typeof params?.id === 'string' ? params.id : Array.isArray(params?.id) ? params.id[0] : '';
@@ -138,22 +180,40 @@ export function ContractorProfile() {
 	});
 	const c = result.records[0];
 	const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+	const [coverFailed, setCoverFailed] = useState(false);
+	const [logoFailed, setLogoFailed] = useState(false);
 
 	if (result.isLoading) {
 		return (
-			<section className="cdp-shell">
-				<div className="container">
-					<div className="page-loader-card" style={{ marginInline: 'auto', paddingBlock: '4rem' }}>
-						<span className="page-loader-mark" aria-hidden="true">
-							G
+			<main className="ml-loader is-static" aria-busy="true" aria-label="Loading specialist profile">
+				<div className="ml-loader-glow" />
+
+				<div className="ml-loader-top">
+					<span className="ml-chip">Verified specialist</span>
+					<span className="ml-loader-meta">Loading profile</span>
+				</div>
+
+				<div className="ml-loader-center">
+					<div className="ml-loader-brand">
+						<span className="ml-loader-logo">
+							{/* eslint-disable-next-line @next/next/no-img-element */}
+							<img src="/logo.png" alt="" width={44} height={44} />
 						</span>
-						<div className="page-loader-track" aria-hidden="true">
-							<span className="page-loader-bar" />
-						</div>
-						<p className="page-loader-text">Loading profile...</p>
+						<span>Growthoton</span>
+					</div>
+					<p className="ml-loader-sub">Fetching specialist details &amp; portfolio</p>
+				</div>
+
+				<div className="ml-loader-bottom">
+					<div className="ml-loader-track">
+						<span className="ml-loader-fill is-indeterminate" />
+					</div>
+					<div className="ml-loader-foot">
+						<span>Loading profile</span>
+						<span className="ml-loader-pct">···</span>
 					</div>
 				</div>
-			</section>
+			</main>
 		);
 	}
 
@@ -202,13 +262,15 @@ export function ContractorProfile() {
 					.filter(Boolean)
 			: [];
 
-	const locationsList =
-		typeof c.service_locations === 'string' && c.service_locations.trim()
-			? c.service_locations
-					.split(/[\n,]+/)
-					.map((s: string) => s.trim())
-					.filter(Boolean)
-			: [c.location].filter(Boolean);
+	const locationsList = parseServiceLocations(c.service_locations, c.location);
+	const pincodesList =
+		typeof c.service_pincodes === 'string' && c.service_pincodes.trim()
+			? c.service_pincodes
+					.split(/[\s,;]+/)
+					.map((p: string) => p.replace(/\D/g, '').trim())
+					.filter((p: string) => p.length === 6)
+			: [];
+	const websiteUrl = normalizeWebsiteUrl(c.website);
 
 	const portfolioUrls: string[] = Array.isArray(c.portfolio)
 		? c.portfolio.map((file: string) => getMediaUrl(file)).filter((u: string | null): u is string => Boolean(u))
@@ -226,16 +288,27 @@ export function ContractorProfile() {
 
 				{/* Profile Header Card */}
 				<header className="cdp-header-card">
-					{coverUrl ? (
+					{coverUrl && !coverFailed ? (
 						<div className="cdp-cover">
-							<img src={coverUrl} alt={`${c.name} cover`} />
+							{/* eslint-disable-next-line @next/next/no-img-element */}
+							<img
+								src={coverUrl}
+								alt={`${c.name} cover`}
+								onError={() => setCoverFailed(true)}
+							/>
 						</div>
 					) : null}
 
 					<div className="cdp-header-body">
 						<div className="cdp-identity">
-							{logoUrl ? (
-								<img src={logoUrl} alt={`${c.name} logo`} className="cdp-logo" />
+							{logoUrl && !logoFailed ? (
+								/* eslint-disable-next-line @next/next/no-img-element */
+								<img
+									src={logoUrl}
+									alt={`${c.name} logo`}
+									className="cdp-logo"
+									onError={() => setLogoFailed(true)}
+								/>
 							) : (
 								<div className="cdp-logo-fallback" aria-hidden="true">
 									{c.name?.charAt(0)?.toUpperCase() || 'S'}
@@ -325,7 +398,20 @@ export function ContractorProfile() {
 								</div>
 							</div>
 
-							{(c.email || c.website) && (
+							{pincodesList.length > 0 && (
+								<div className="cdp-subblock">
+									<h3>Served PIN codes</h3>
+									<div className="cdp-pill-list">
+										{pincodesList.map((pin: string) => (
+											<span key={pin} className="cdp-pill cdp-pill-loc" style={{ fontFamily: 'var(--font-jetbrains-mono), monospace' }}>
+												{pin}
+											</span>
+										))}
+									</div>
+								</div>
+							)}
+
+							{(c.email || websiteUrl) && (
 								<div className="cdp-contact-links">
 									{c.email && (
 										<a href={`mailto:${c.email}`}>
@@ -333,8 +419,8 @@ export function ContractorProfile() {
 											<span>{c.email}</span>
 										</a>
 									)}
-									{c.website && (
-										<a href={c.website} target="_blank" rel="noreferrer">
+									{websiteUrl && (
+										<a href={websiteUrl} target="_blank" rel="noopener noreferrer">
 											<Globe size={15} aria-hidden="true" />
 											<span>Visit website</span>
 										</a>

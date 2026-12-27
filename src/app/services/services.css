@@ -1,29 +1,30 @@
-/* ─── GROWTHOTON SERVICES DIRECTORY (KORA MINIMAL) ────────── */
+/* ─── GROWTHOTON SERVICES DIRECTORY (MOSSLINE) ────────────── */
 
 .sp {
-  --sp-ground: #FFFFFF;
-  --sp-paper: #FFFFFF;
-  --sp-ink: #18181B;
-  --sp-muted: #52525B;
-  --sp-line: #E4E4E7;
-  --sp-primary: #18181B;
-  --sp-primary-hover: #27272A;
-  --sp-sage: #456818;
-  --sp-sage-soft: #E7F2D8;
-  --sp-sage-ink: #263D09;
-  --sp-surface-low: #F7F5F3;
-  --sp-surface-mid: #F1EEE9;
-  --sp-ease: cubic-bezier(0.2, 0, 0, 1);
+  --sp-ground: #e7ebe8;
+  --sp-paper: #ffffff;
+  --sp-ink: #10291a;
+  --sp-muted: #2c4434;
+  --sp-line: rgba(16, 41, 26, 0.12);
+  --sp-primary: #10291a;
+  --sp-primary-hover: #2c4434;
+  --sp-sage: #4f8a12;
+  --sp-sage-soft: #c6f35c;
+  --sp-sage-ink: #10291a;
+  --sp-surface-low: #f6f7f4;
+  --sp-surface-mid: #e7ebe8;
+  --sp-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 
   background: var(--sp-ground);
   color: var(--sp-ink);
+  font-family: var(--font-inter-tight), "Inter Tight", "Helvetica Neue", Arial, sans-serif;
   font-size: 1rem;
   overflow-x: clip;
 }
 
 .sp-display {
-  font-family: var(--font-display), 'Space Grotesk', system-ui, sans-serif;
-  font-weight: 600;
+  font-family: var(--font-inter-tight), "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  font-weight: 500;
   color: var(--sp-ink);
   text-wrap: balance;
 }
@@ -112,8 +113,8 @@
 
 /* ─── HERO & FILTER BAR ───────────────────────────────────── */
 .sp-hero {
-  background: var(--sp-paper);
-  padding-block: clamp(2.5rem, 4.5vw, 3.75rem) clamp(1.75rem, 3vw, 2.5rem);
+  background: #e7ebe8;
+  padding-block: clamp(2.75rem, 5vw, 4.25rem) clamp(1.85rem, 3.2vw, 2.75rem);
   border-bottom: 1px solid var(--sp-line);
 }
 
@@ -377,12 +378,15 @@
 }
 
 .sp-pill-live {
-  padding: 0.22rem 0.6rem;
-  border-radius: 9999px;
+  padding: 0.24rem 0.6rem;
+  border-radius: 3px;
   background: var(--sp-sage-soft);
   color: var(--sp-sage-ink);
-  font-family: var(--font-mono), 'Space Mono', monospace;
-  font-size: 0.72rem;
+  font-family: var(--font-jetbrains-mono), 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
   font-variant-numeric: tabular-nums;
 }
 
@@ -475,12 +479,15 @@
 
 .sp-custom-tag {
   align-self: flex-start;
-  padding: 0.25rem 0.68rem;
-  border-radius: 9999px;
+  padding: 0.24rem 0.65rem;
+  border-radius: 3px;
   background: var(--sp-sage-soft);
   color: var(--sp-sage-ink);
-  font-size: 0.76rem;
+  font-family: var(--font-jetbrains-mono), 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
   font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   margin-bottom: 1rem;
 }
 
@@ -568,12 +575,15 @@
 
 .sp-bundle-tag {
   align-self: flex-start;
-  padding: 0.22rem 0.65rem;
-  border-radius: 9999px;
+  padding: 0.24rem 0.65rem;
+  border-radius: 3px;
   background: var(--sp-sage-soft);
   color: var(--sp-sage-ink);
-  font-size: 0.75rem;
+  font-family: var(--font-jetbrains-mono), 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
   font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   margin-bottom: 0.85rem;
 }
 

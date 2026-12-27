@@ -2,6 +2,7 @@ import crypto from 'node:crypto';
 import { hashPassword } from 'better-auth/crypto';
 import { ensureSchema, query } from '@/lib/db';
 import { DEFAULT_SITE_CONFIG } from '@/lib/marketplace-meta';
+import { DEFAULT_REQUIREMENT_FORMS, REQUIREMENT_FORMS_CONTENT_KEY } from '@/lib/requirement-forms';
 
 declare global {
 	// eslint-disable-next-line no-var
@@ -380,6 +381,18 @@ async function runSeed(): Promise<void> {
 			],
 		);
 	}
+
+	// 5. Seed Requirement Forms Config (idempotent)
+	await query(
+		`INSERT INTO content (id, key, title, body)
+		 VALUES ($1, $2, 'Customer Requirement Forms', $3)
+		 ON CONFLICT (key) DO NOTHING`,
+		[
+			crypto.randomUUID(),
+			REQUIREMENT_FORMS_CONTENT_KEY,
+			JSON.stringify(DEFAULT_REQUIREMENT_FORMS),
+		],
+	);
 }
 
 export async function ensureDatabaseSeeded(): Promise<void> {

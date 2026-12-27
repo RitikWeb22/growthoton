@@ -5,17 +5,20 @@ import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion } from 'framer-motion';
 import { getLenis } from '@/components/lenis-provider';
 
+const CURTAIN_EASE: [number, number, number, number] = [0.76, 0, 0.24, 1];
 const APPLE_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 const SPLASH_KEY = 'growthoton_splash_shown';
 
 export function MotionShell({ children }: { children: ReactNode }) {
 	const pathname = usePathname();
 	const isAdmin = Boolean(pathname?.startsWith('/admin'));
+	const isHome = pathname === '/';
 
 	const [showSplash, setShowSplash] = useState(false);
+	const [loadPct, setLoadPct] = useState(0);
 	const [routeLoading, setRouteLoading] = useState(false);
 
-	// 1. One-time fast brand loading splash per session (skipped on /admin & reduced motion)
+	// 1. Modern full-screen Mossline curtain splash loader (skipped on /admin & reduced motion)
 	useEffect(() => {
 		if (isAdmin) return;
 		if (typeof window === 'undefined') return;
@@ -24,8 +27,25 @@ export function MotionShell({ children }: { children: ReactNode }) {
 
 		sessionStorage.setItem(SPLASH_KEY, '1');
 		setShowSplash(true);
-		const timer = window.setTimeout(() => setShowSplash(false), 620);
-		return () => window.clearTimeout(timer);
+		setLoadPct(0);
+
+		const start = performance.now();
+		const duration = 920;
+		let raf = 0;
+
+		const tick = (now: number) => {
+			const t = Math.min(1, (now - start) / duration);
+			const eased = 1 - Math.pow(1 - t, 3);
+			setLoadPct(Math.round(eased * 100));
+			if (t < 1) {
+				raf = requestAnimationFrame(tick);
+			} else {
+				window.setTimeout(() => setShowSplash(false), 120);
+			}
+		};
+
+		raf = requestAnimationFrame(tick);
+		return () => cancelAnimationFrame(raf);
 	}, [isAdmin]);
 
 	// 2. Top progress bar + scroll-to-top on route change
@@ -42,8 +62,6 @@ export function MotionShell({ children }: { children: ReactNode }) {
 		return () => window.clearTimeout(t);
 	}, [pathname, isAdmin]);
 
-	// 3. Scroll-reveal is handled declaratively by component-level CSS/motion without mutating React-owned DOM nodes before hydration.
-
 	if (isAdmin) {
 		return <>{children}</>;
 	}
@@ -55,7 +73,7 @@ export function MotionShell({ children }: { children: ReactNode }) {
 				{routeLoading && (
 					<motion.div
 						key={`bar-${pathname}`}
-						className="route-progress-bar"
+						className="ml-route-bar"
 						initial={{ scaleX: 0, opacity: 1 }}
 						animate={{ scaleX: 1, opacity: 1 }}
 						exit={{ opacity: 0 }}
@@ -65,48 +83,76 @@ export function MotionShell({ children }: { children: ReactNode }) {
 				)}
 			</AnimatePresence>
 
-			{/* Initial branded splash loader */}
+			{/* Full-screen Mossline Curtain Splash Loader */}
 			<AnimatePresence>
 				{showSplash && (
 					<motion.div
-						className="site-splash"
-						initial={{ opacity: 1 }}
-						exit={{ opacity: 0, y: -16 }}
-						transition={{ duration: 0.42, ease: APPLE_EASE }}
+						className="ml-loader"
+						initial={{ y: '0%' }}
+						exit={{ y: '-100%' }}
+						transition={{ duration: 0.68, ease: CURTAIN_EASE }}
 						aria-hidden="true"
 					>
-						<motion.div
-							className="site-splash-inner"
-							initial={{ opacity: 0, scale: 0.94, y: 10 }}
-							animate={{ opacity: 1, scale: 1, y: 0 }}
-							transition={{ duration: 0.35, ease: APPLE_EASE }}
-						>
-							<span className="site-splash-mark">
-								<img src="/logo.png" alt="" className="brand-logo-img" width={64} height={64} />
-							</span>
-							<span className="site-splash-word">Growthoton</span>
-							<span className="site-splash-bar">
-								<motion.span
-									className="site-splash-fill"
-									initial={{ scaleX: 0 }}
-									animate={{ scaleX: 1 }}
-									transition={{ duration: 0.52, ease: APPLE_EASE }}
+						<div className="ml-loader-glow" />
+
+						<div className="ml-loader-top">
+							<span className="ml-chip">Verified network</span>
+							<span className="ml-loader-meta">India · Local trades</span>
+						</div>
+
+						<div className="ml-loader-center">
+							<motion.div
+								className="ml-loader-brand"
+								initial={{ opacity: 0, y: 24 }}
+								animate={{ opacity: 1, y: 0 }}
+								transition={{ duration: 0.45, ease: APPLE_EASE }}
+							>
+								<span className="ml-loader-logo">
+									{/* eslint-disable-next-line @next/next/no-img-element */}
+									<img src="/logo.png" alt="" width={44} height={44} />
+								</span>
+								<span>Growthoton</span>
+							</motion.div>
+							<motion.p
+								className="ml-loader-sub"
+								initial={{ opacity: 0, y: 12 }}
+								animate={{ opacity: 1, y: 0 }}
+								transition={{ duration: 0.45, delay: 0.1, ease: APPLE_EASE }}
+							>
+								Connecting homeowners with vetted local specialists
+							</motion.p>
+						</div>
+
+						<div className="ml-loader-bottom">
+							<div className="ml-loader-track">
+								<span
+									className="ml-loader-fill"
+									style={{ transform: `scaleX(${loadPct / 100})` }}
 								/>
-							</span>
-						</motion.div>
+							</div>
+							<div className="ml-loader-foot">
+								<span>Preparing workspace</span>
+								<span className="ml-loader-pct">{String(loadPct).padStart(2, '0')}%</span>
+							</div>
+						</div>
 					</motion.div>
 				)}
 			</AnimatePresence>
 
 			{/* Smooth page transition wrapper */}
-			<motion.div
-				key={pathname}
-				initial={{ opacity: 0, y: 10 }}
-				animate={{ opacity: 1, y: 0 }}
-				transition={{ duration: 0.38, ease: APPLE_EASE }}
-			>
-				{children}
-			</motion.div>
+			{isHome ? (
+				<div key={pathname}>{children}</div>
+			) : (
+				<motion.div
+					key={pathname}
+					initial={{ opacity: 0, y: 10 }}
+					animate={{ opacity: 1, y: 0 }}
+					transition={{ duration: 0.38, ease: APPLE_EASE }}
+					style={{ paddingTop: '62px' }}
+				>
+					{children}
+				</motion.div>
+			)}
 		</>
 	);
 }

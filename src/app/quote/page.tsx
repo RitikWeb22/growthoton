@@ -1,16 +1,15 @@
 import type { Metadata } from 'next';
 import { Handshake, Lock, ShieldCheck } from 'lucide-react';
 import './quote.css';
-import { InquiryForm } from '@/components/inquiry-form';
-import { HowItWorksStage } from '@/components/stageshow-ui';
+import { CustomerRequirementForm } from '@/components/customer-requirement-form';
 import { breadcrumbJsonLd, buildPageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildPageMetadata({
 	title: 'Request a Free Project Quote from Local Specialists',
 	description:
-		'Submit your construction, interior design, renovation, electrical, or plumbing requirements to connect with vetted local specialists in your city.',
+		'Submit your interior, aluminium & glass, fabrication, carpentry, or waterproofing requirements to connect with vetted local specialists in your PIN code.',
 	path: '/quote',
-	image: '/images/living-room.jpg',
+	image: '/images/mossline-interior.jpg',
 	keywords: [
 		'request contractor quote India',
 		'free home renovation quote',
@@ -22,18 +21,18 @@ export const metadata: Metadata = buildPageMetadata({
 const QUOTE_BENEFITS = [
 	{
 		icon: ShieldCheck,
-		title: 'Local specialists',
-		body: 'Matched with vetted practices serving your city and pincode.',
+		title: 'PIN-matched local specialists',
+		body: 'Matched with vetted practices actively serving your city and 6-digit PIN code.',
 	},
 	{
 		icon: Lock,
-		title: 'Private request',
-		body: 'Your phone number and email are never published publicly.',
+		title: 'Private & secure request',
+		body: 'Your mobile number is never published publicly — shared only with matched pros.',
 	},
 	{
 		icon: Handshake,
-		title: 'All project scopes',
-		body: 'Covers residential builds, remodeling, and repairs.',
+		title: 'Five core trade flows',
+		body: 'Tailored questions for Interior, Aluminium & Glass, Fabrication, Carpentry & Waterproofing.',
 	},
 ];
 
@@ -48,10 +47,18 @@ export default function QuotePage() {
 			<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbs) }} />
 			<div className="container qk-split">
 				<div className="qk-left">
-					<h1 className="qk-title">Request a project quote.</h1>
+					<span className="qk-chip">Project intake</span>
+					<h1 className="qk-title">
+						<span className="qk-ln">
+							<span>It starts with</span>
+						</span>
+						<span className="qk-ln">
+							<span>one quote.</span>
+						</span>
+					</h1>
 					<p className="qk-lead">
-						Tell us what needs to be built, renovated, or repaired. Connect directly with matching local
-						specialists.
+						Answer a few simple questions about your project and connect directly with verified contractors
+						serving your area.
 					</p>
 
 					<div className="qk-list">
@@ -59,6 +66,7 @@ export default function QuotePage() {
 							const Icon = item.icon;
 							return (
 								<div key={item.title} className="qk-item">
+									<span className="qk-item-dot" aria-hidden="true" />
 									<span className="qk-item-icon" aria-hidden="true">
 										<Icon size={17} />
 									</span>
@@ -71,18 +79,23 @@ export default function QuotePage() {
 						})}
 					</div>
 
-					<div className="qk-stage-frame">
-						<HowItWorksStage stepIndex={0} />
+					<div className="qk-media-frame">
+						{/* eslint-disable-next-line @next/next/no-img-element */}
+						<img
+							src="/images/mossline-interior.jpg"
+							alt="Minimalist renovated living room by vetted specialists"
+						/>
 					</div>
 				</div>
 
 				<div className="qk-form-card">
 					<div className="qk-form-head">
-						<h2>Share your requirements</h2>
-						<p>Expect a direct response with scope and pricing guidance.</p>
+						<span className="qk-chip">Guided flow</span>
+						<h2>Find matching contractors</h2>
+						<p>Takes under a minute. Progress is saved automatically as you move between steps.</p>
 					</div>
 
-					<InquiryForm kind="leads" />
+					<CustomerRequirementForm />
 				</div>
 			</div>
 		</main>

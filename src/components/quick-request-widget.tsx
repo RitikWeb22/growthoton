@@ -1,17 +1,28 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { MessageSquarePlus, X } from 'lucide-react';
+import { CustomerRequirementForm } from '@/components/customer-requirement-form';
 import { InquiryForm } from '@/components/inquiry-form';
 
 export function QuickRequestWidget() {
 	const pathname = usePathname();
 	const [open, setOpen] = useState(false);
 	const [tab, setTab] = useState<'quote' | 'marketing'>('quote');
+	const autoOpenedRef = useRef(false);
 
+	// Automatically open the popup once on every fresh page load (public pages only)
 	useEffect(() => {
-		setOpen(false);
+		if (autoOpenedRef.current) return;
+		if (!pathname || pathname.startsWith('/admin') || pathname.startsWith('/login') || pathname.startsWith('/quote')) {
+			return;
+		}
+		autoOpenedRef.current = true;
+		const timer = window.setTimeout(() => {
+			setOpen(true);
+		}, 600);
+		return () => window.clearTimeout(timer);
 	}, [pathname]);
 
 	useEffect(() => {
@@ -23,7 +34,7 @@ export function QuickRequestWidget() {
 		return () => window.removeEventListener('keydown', onKeyDown);
 	}, [open]);
 
-	if (pathname?.startsWith('/admin')) {
+	if (pathname?.startsWith('/admin') || pathname?.startsWith('/login')) {
 		return null;
 	}
 
@@ -33,7 +44,7 @@ export function QuickRequestWidget() {
 				type="button"
 				className="qr-fab"
 				onClick={() => setOpen((prev) => !prev)}
-				aria-label={open ? 'Close request form' : 'Request a project quote or marketing service'}
+				aria-label={open ? 'Close request form' : 'Find matching contractors or request marketing'}
 				aria-expanded={open}
 			>
 				{open ? <X size={20} aria-hidden="true" /> : <MessageSquarePlus size={20} aria-hidden="true" />}
@@ -53,11 +64,11 @@ export function QuickRequestWidget() {
 						<div className="qr-head">
 							<div>
 								<h2 id="qr-dialog-title" className="qr-title">
-									{tab === 'quote' ? 'Request a project quote' : 'Request digital marketing'}
+									{tab === 'quote' ? 'Find matching contractors' : 'Request digital marketing'}
 								</h2>
 								<p className="qr-sub">
 									{tab === 'quote'
-										? 'Share your project scope to connect with vetted local specialists.'
+										? 'Answer a few quick questions to get matched with vetted local specialists.'
 										: 'Get a tailored plan for Google Ads, Meta Ads, and Local SEO.'}
 								</p>
 							</div>
@@ -79,7 +90,7 @@ export function QuickRequestWidget() {
 								className={`qr-tab${tab === 'quote' ? ' is-active' : ''}`}
 								onClick={() => setTab('quote')}
 							>
-								Project quote
+								Find contractors
 							</button>
 							<button
 								type="button"
@@ -93,7 +104,11 @@ export function QuickRequestWidget() {
 						</div>
 
 						<div className="qr-body">
-							<InquiryForm key={tab} kind={tab === 'quote' ? 'leads' : 'marketing_leads'} />
+							{tab === 'quote' ? (
+								<CustomerRequirementForm compact />
+							) : (
+								<InquiryForm key="marketing" kind="marketing_leads" />
+							)}
 						</div>
 					</div>
 				</div>

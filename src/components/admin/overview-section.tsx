@@ -20,11 +20,11 @@ export interface OverviewStats {
 }
 
 const FUNNEL_COLORS: Record<string, string> = {
-	New: 'bg-[#18181B]',
-	Contacted: 'bg-[#52525B]',
-	Assigned: 'bg-[#71717A]',
-	'In Progress': 'bg-[#A1A1AA]',
-	Converted: 'bg-[#456818]',
+	New: 'bg-[#10291a]',
+	Assigned: 'bg-[#2c4434]',
+	Contacted: 'bg-[#4f8a12]',
+	Converted: 'bg-[#c6f35c]',
+	Closed: 'bg-[#d7ddd9]',
 	Lost: 'bg-[#E4E4E7]',
 };
 
@@ -96,17 +96,19 @@ export function OverviewSection({
 			<div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
 				<section
 					aria-label="Customer request pipeline"
-					className="lg:col-span-7 bg-white border border-[#E4E4E7] rounded-lg p-5 flex flex-col justify-between"
+					className="lg:col-span-7 bg-white border border-[#10291a]/12 rounded-xl p-6 flex flex-col justify-between"
 				>
 					<div>
 						<div className="flex items-start justify-between gap-4">
 							<div>
-								<div className="text-[12px] font-medium text-[#52525B]">Customer request pipeline</div>
-								<div className="flex items-baseline gap-3 mt-1.5">
-									<span className="font-display text-[32px] leading-none font-semibold text-[#18181B] tabular-nums tracking-[-0.03em]">
+								<div className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-[#2c4434]">
+									Customer request pipeline
+								</div>
+								<div className="flex items-baseline gap-3 mt-2">
+									<span className="text-[38px] leading-none font-semibold text-[#10291a] tabular-nums tracking-[-0.04em]">
 										{stats.totalLeads}
 									</span>
-									<span className="font-mono text-[11px] font-medium text-[#263D09] bg-[#E7F2D8] px-2.5 py-0.5 rounded-full tabular-nums">
+									<span className="font-mono text-[10.5px] font-medium text-[#10291a] bg-[#c6f35c] px-2 py-0.5 rounded-[3px] uppercase tracking-[0.08em] tabular-nums">
 										{conversionRate}% converted
 									</span>
 								</div>
@@ -114,14 +116,14 @@ export function OverviewSection({
 							<button
 								type="button"
 								onClick={() => onNavigate('leads')}
-								className="text-[12px] font-medium text-[#18181B] hover:underline underline-offset-4 active:scale-[0.97] transition-transform duration-100 shrink-0"
+								className="font-mono text-[11px] uppercase tracking-[0.1em] font-medium text-[#10291a] hover:text-[#4f8a12] underline underline-offset-4 active:scale-[0.97] transition-all duration-150 shrink-0"
 							>
 								Manage requests
 							</button>
 						</div>
 
 						{/* Segmented Pipeline Bar */}
-						<div className="mt-5 h-2 w-full rounded-full bg-[#F7F5F3] overflow-hidden flex gap-0.5">
+						<div className="mt-6 h-2.5 w-full rounded-[3px] bg-[#e7ebe8] overflow-hidden flex gap-0.5">
 							{stats.totalLeads === 0 ? (
 								<div className="h-full w-full bg-[#F7F5F3]" />
 							) : (

@@ -9,7 +9,9 @@ import {
 	FileText,
 	Layers,
 	LayoutDashboard,
+	ListChecks,
 	Loader2,
+	SlidersHorizontal,
 	Settings,
 	TrendingUp,
 	UserPlus,
@@ -23,6 +25,8 @@ export type AdminTab =
 	| 'leads'
 	| 'marketing_leads'
 	| 'registrations'
+	| 'homepage_control'
+	| 'requirement_forms'
 	| 'content'
 	| 'settings';
 
@@ -53,6 +57,8 @@ export const NAV_GROUPS: { group: string; items: NavItem[] }[] = [
 	{
 		group: 'Platform',
 		items: [
+			{ id: 'homepage_control', label: 'Homepage control', icon: SlidersHorizontal },
+			{ id: 'requirement_forms', label: 'Requirement forms', icon: ListChecks },
 			{ id: 'content', label: 'Website content', icon: FileText },
 			{ id: 'settings', label: 'Admin settings', icon: Settings },
 		],
@@ -62,22 +68,22 @@ export const NAV_GROUPS: { group: string; items: NavItem[] }[] = [
 export const ALL_NAV_ITEMS = NAV_GROUPS.flatMap((g) => g.items);
 
 export const STATUS_BADGE_MAP: Record<string, string> = {
-	New: 'bg-[#18181B] text-white border-[#18181B]',
-	Contacted: 'bg-[#F7F5F3] text-[#18181B] border-[#E4E4E7]',
-	Assigned: 'bg-[#F1EEE9] text-[#18181B] border-[#E4E4E7]',
-	'In Progress': 'bg-[#F7F5F3] text-[#52525B] border-[#E4E4E7]',
-	Reviewed: 'bg-[#F7F5F3] text-[#52525B] border-[#E4E4E7]',
-	Converted: 'bg-[#E7F2D8] text-[#263D09] border-[#E7F2D8]',
-	Approved: 'bg-[#E7F2D8] text-[#263D09] border-[#E7F2D8]',
-	Closed: 'bg-[#F7F5F3] text-[#71717A] border-[#E4E4E7]',
+	New: 'bg-[#10291a] text-[#c6f35c] border-[#10291a]',
+	Contacted: 'bg-[#e7ebe8] text-[#10291a] border-[#10291a]/15',
+	Assigned: 'bg-[#f6f7f4] text-[#10291a] border-[#10291a]/20',
+	'In Progress': 'bg-[#f6f7f4] text-[#2c4434] border-[#10291a]/12',
+	Reviewed: 'bg-[#f6f7f4] text-[#2c4434] border-[#10291a]/12',
+	Converted: 'bg-[#c6f35c] text-[#10291a] border-[#c6f35c]',
+	Approved: 'bg-[#c6f35c] text-[#10291a] border-[#c6f35c]',
+	Closed: 'bg-[#e7ebe8] text-[#2c4434] border-[#10291a]/10',
 	Lost: 'bg-[#FFDAD6] text-[#93000A] border-[#FFDAD6]',
 };
 
 export function StatusPill({ status }: { status?: string }) {
 	const value = status || 'New';
-	const cls = STATUS_BADGE_MAP[value] || 'bg-[#F7F5F3] text-[#52525B] border-[#E4E4E7]';
+	const cls = STATUS_BADGE_MAP[value] || 'bg-[#f6f7f4] text-[#2c4434] border-[#10291a]/12';
 	return (
-		<span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium border ${cls}`}>
+		<span className={`inline-flex items-center px-2 py-0.5 rounded-[3px] font-mono text-[10px] font-medium uppercase tracking-[0.1em] border ${cls}`}>
 			{value}
 		</span>
 	);

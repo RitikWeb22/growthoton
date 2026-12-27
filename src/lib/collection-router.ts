@@ -36,6 +36,8 @@ const COLLECTION_COLUMNS: Record<CollectionName, Set<string>> = {
 		'website',
 		'services_offered',
 		'service_locations',
+		'service_pincodes',
+		'accepts_leads',
 		'logo',
 		'cover_image',
 		'portfolio',
@@ -43,7 +45,24 @@ const COLLECTION_COLUMNS: Record<CollectionName, Set<string>> = {
 		'featured',
 		'published',
 	]),
-	leads: new Set(['name', 'email', 'phone', 'location', 'category', 'message', 'contractor', 'status', 'notes']),
+	leads: new Set([
+		'lead_code',
+		'name',
+		'email',
+		'phone',
+		'pincode',
+		'city',
+		'locality',
+		'location',
+		'category',
+		'message',
+		'answers',
+		'photos',
+		'submission_key',
+		'contractor',
+		'status',
+		'notes',
+	]),
 	marketing_leads: new Set([
 		'name',
 		'email',
@@ -88,6 +107,7 @@ export async function parseRequestBody(req: Request): Promise<Record<string, unk
 		const fd = await req.formData();
 		const out: Record<string, unknown> = {};
 		const portfolioFiles: string[] = [];
+		const photoFiles: string[] = [];
 
 		for (const [key, value] of fd.entries()) {
 			if (value instanceof File) {
@@ -95,6 +115,8 @@ export async function parseRequestBody(req: Request): Promise<Record<string, unk
 				const url = await saveUploadedFile(value);
 				if (key === 'portfolio') {
 					portfolioFiles.push(url);
+				} else if (key === 'photos') {
+					photoFiles.push(url);
 				} else {
 					out[key] = url;
 				}
@@ -103,6 +125,15 @@ export async function parseRequestBody(req: Request): Promise<Record<string, unk
 					const parsed = JSON.parse(value);
 					if (Array.isArray(parsed)) {
 						out.__existing_portfolio = parsed.filter((v): v is string => typeof v === 'string');
+					}
+				} catch {
+					// ignore malformed JSON
+				}
+			} else if (key === 'answers') {
+				try {
+					const parsed = JSON.parse(value);
+					if (Array.isArray(parsed)) {
+						out.answers = parsed;
 					}
 				} catch {
 					// ignore malformed JSON
@@ -121,6 +152,9 @@ export async function parseRequestBody(req: Request): Promise<Record<string, unk
 
 		if (portfolioFiles.length > 0) {
 			out.__new_portfolio = portfolioFiles;
+		}
+		if (photoFiles.length > 0) {
+			out.photos = photoFiles;
 		}
 		return out;
 	}
@@ -291,6 +325,23 @@ export async function createCollectionRecord(
 	body: Record<string, unknown>,
 ): Promise<Record<string, unknown>> {
 	const data = normalizeInput(collection, body);
+
+	if (collection === 'leads') {
+		const subKey = typeof data.submission_key === 'string' ? data.submission_key.trim() : '';
+		if (subKey) {
+			const existing = await query('SELECT * FROM leads WHERE submission_key = $1 LIMIT 1', [subKey]);
+			if (existing.rows[0]) {
+				return serializeRow('leads', existing.rows[0]);
+			}
+		}
+		if (!data.lead_code) {
+			const randomNum = crypto.randomInt(100000, 999999);
+			data.lead_code = `GRW-${randomNum}`;
+		}
+		if (typeof data.email !== 'string') data.email = '';
+		if (typeof data.message !== 'string') data.message = '';
+	}
+
 	const id = crypto.randomUUID();
 	const cols = ['id', ...Object.keys(data)];
 	const values: unknown[] = [id];
@@ -298,7 +349,10 @@ export async function createCollectionRecord(
 
 	for (const col of Object.keys(data)) {
 		const val = data[col];
-		if (collection === 'contractors' && col === 'portfolio') {
+		if (
+			(collection === 'contractors' && col === 'portfolio') ||
+			(collection === 'leads' && (col === 'answers' || col === 'photos'))
+		) {
 			values.push(JSON.stringify(Array.isArray(val) ? val : []));
 			placeholders.push(`$${values.length}::jsonb`);
 		} else {
@@ -345,7 +399,10 @@ export async function updateCollectionRecord(
 
 	for (const col of keys) {
 		const val = data[col];
-		if (collection === 'contractors' && col === 'portfolio') {
+		if (
+			(collection === 'contractors' && col === 'portfolio') ||
+			(collection === 'leads' && (col === 'answers' || col === 'photos'))
+		) {
 			values.push(JSON.stringify(Array.isArray(val) ? val : []));
 			sets.push(`${col} = $${values.length}::jsonb`);
 		} else {

@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, type FormEvent } from 'react';
-import { CheckCircle2, Eye, MessageCircle, Phone, Plus, Search, Trash2 } from 'lucide-react';
+import { CheckCircle2, Eye, MapPin, MessageCircle, Phone, Plus, Search, Sparkles, Trash2 } from 'lucide-react';
 import type { DbRecord, usePocketbaseRecords } from '@/hooks/use-pocketbase-records';
 import {
 	LEAD_STATUSES,
@@ -9,9 +9,17 @@ import {
 	MARKETING_SERVICES,
 	MARKETING_STATUSES,
 	REGISTRATION_STATUSES,
+	getMediaUrl,
 	getTelUrl,
 	getWhatsAppUrl,
 } from '@/lib/marketplace-meta';
+import {
+	REQUIREMENT_FORMS_CONTENT_KEY,
+	matchContractorsForLead,
+	parseRequirementFormsConfig,
+	type LeadAnswerItem,
+	type RequirementFormsConfig,
+} from '@/lib/requirement-forms';
 import {
 	AdminButton,
 	AdminInput,
@@ -187,12 +195,14 @@ function CreateLeadModal({
 function EditLeadModal({
 	lead,
 	contractors,
+	formConfig,
 	onClose,
 	onSave,
 	onRequestDelete,
 }: {
 	lead: DbRecord;
 	contractors: DbRecord[];
+	formConfig?: RequirementFormsConfig;
 	onClose: () => void;
 	onSave: (id: string, payload: Record<string, unknown>) => Promise<void>;
 	onRequestDelete: (lead: DbRecord) => void;
@@ -202,6 +212,30 @@ function EditLeadModal({
 	const [notes, setNotes] = useState(String(lead.notes || ''));
 	const [busy, setBusy] = useState(false);
 	const [error, setError] = useState('');
+
+	const matchedContractors = matchContractorsForLead(
+		{
+			category: lead.category,
+			pincode: lead.pincode,
+			city: lead.city,
+			locality: lead.locality,
+			location: lead.location,
+		},
+		contractors,
+		formConfig,
+	);
+	const topMatches = matchedContractors.filter((m) => m.score > 0).slice(0, 5);
+
+	const answers: LeadAnswerItem[] = Array.isArray(lead.answers)
+		? lead.answers.filter(
+				(a): a is LeadAnswerItem =>
+					Boolean(a && typeof a.question === 'string' && typeof a.answer === 'string'),
+			)
+		: [];
+
+	const photos: string[] = Array.isArray(lead.photos)
+		? lead.photos.filter((p): p is string => typeof p === 'string' && Boolean(p))
+		: [];
 
 	function handleContractorChange(nextContractor: string) {
 		setContractor(nextContractor);
@@ -224,36 +258,176 @@ function EditLeadModal({
 		}
 	}
 
+	const createdDate = lead.createdAt || lead.created;
+	const tel = getTelUrl(lead.phone);
+	const wa = getWhatsAppUrl(
+		lead.phone,
+		`Hello ${lead.name}, following up on your Growthoton request (${lead.lead_code || lead.id}).`,
+	);
+
 	return (
-		<Modal title={`Request: ${lead.name}`} onClose={onClose}>
+		<Modal title={`Lead: ${lead.name}${lead.lead_code ? ` · ${lead.lead_code}` : ''}`} onClose={onClose} maxWidth="max-w-2xl">
 			<div className="space-y-4">
-				<div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 bg-[#F7F5F3] border border-[#E4E4E7] rounded-lg text-sm">
+				<div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 bg-[#F7F5F3] border border-[#E4E4E7] rounded-lg text-sm">
 					<div>
-						<div className="text-[11px] font-medium text-[#71717A]">Email</div>
-						<div className="font-medium text-[#18181B] mt-0.5">{lead.email || '—'}</div>
+						<div className="text-[11px] font-medium text-[#71717A]">Mobile number</div>
+						<div className="font-mono text-[13px] text-[#18181B] mt-0.5 tabular-nums flex items-center gap-2">
+							<span>{lead.phone || '—'}</span>
+							{tel && (
+								<a href={tel} className="text-xs underline text-[#456818]">
+									Call
+								</a>
+							)}
+							{wa && (
+								<a href={wa} target="_blank" rel="noreferrer" className="text-xs underline text-[#456818]">
+									WhatsApp
+								</a>
+							)}
+						</div>
 					</div>
 					<div>
-						<div className="text-[11px] font-medium text-[#71717A]">Phone</div>
-						<div className="font-mono text-[13px] text-[#18181B] mt-0.5 tabular-nums">{lead.phone || '—'}</div>
-					</div>
-					<div>
-						<div className="text-[11px] font-medium text-[#71717A]">Location</div>
-						<div className="font-medium text-[#18181B] mt-0.5">{lead.location || '—'}</div>
-					</div>
-					<div>
-						<div className="text-[11px] font-medium text-[#71717A]">Service category</div>
+						<div className="text-[11px] font-medium text-[#71717A]">Work category</div>
 						<div className="font-medium text-[#18181B] mt-0.5">{lead.category || '—'}</div>
 					</div>
+					<div>
+						<div className="text-[11px] font-medium text-[#71717A]">PIN code &amp; location</div>
+						<div className="font-medium text-[#18181B] mt-0.5">
+							{lead.pincode ? `${lead.pincode} · ` : ''}
+							{lead.locality || lead.city || lead.location || '—'}
+							{lead.city && lead.locality ? `, ${lead.city}` : ''}
+						</div>
+					</div>
+					{lead.email && (
+						<div>
+							<div className="text-[11px] font-medium text-[#71717A]">Email</div>
+							<div className="font-medium text-[#18181B] mt-0.5">{lead.email}</div>
+						</div>
+					)}
+					{createdDate && (
+						<div>
+							<div className="text-[11px] font-medium text-[#71717A]">Submitted</div>
+							<div className="font-mono text-[12px] text-[#52525B] mt-0.5 tabular-nums">
+								{new Date(createdDate).toLocaleString()}
+							</div>
+						</div>
+					)}
 				</div>
+
+				{/* Structured Project Answers */}
+				{answers.length > 0 ? (
+					<div>
+						<div className="text-xs font-medium text-[#52525B] mb-2">Project answers</div>
+						<div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+							{answers.map((a, idx) => (
+								<div key={a.questionId || idx} className="p-2.5 bg-white border border-[#E4E4E7] rounded-md">
+									<div className="text-[11px] text-[#71717A]">{a.question}</div>
+									<div className="text-xs font-semibold text-[#18181B] mt-0.5">{a.answer}</div>
+								</div>
+							))}
+						</div>
+					</div>
+				) : null}
 
 				{lead.message && (
 					<div>
-						<div className="text-xs font-medium text-[#52525B] mb-1.5">Project details</div>
+						<div className="text-xs font-medium text-[#52525B] mb-1.5">
+							{answers.length > 0 ? 'Summary & additional notes' : 'Project details'}
+						</div>
 						<div className="p-3.5 bg-white border border-[#E4E4E7] rounded-lg text-sm text-[#18181B] leading-relaxed whitespace-pre-wrap">
 							{lead.message}
 						</div>
 					</div>
 				)}
+
+				{/* Uploaded Project Photos */}
+				{photos.length > 0 && (
+					<div>
+						<div className="text-xs font-medium text-[#52525B] mb-2">Uploaded project photos ({photos.length})</div>
+						<div className="flex flex-wrap gap-2">
+							{photos.map((photo, idx) => {
+								const url = getMediaUrl(photo);
+								if (!url) return null;
+								return (
+									<a
+										key={`${photo}-${idx}`}
+										href={url}
+										target="_blank"
+										rel="noreferrer"
+										className="block w-20 h-20 rounded-lg overflow-hidden border border-[#E4E4E7] hover:border-[#18181B] transition-colors"
+									>
+										{/* eslint-disable-next-line @next/next/no-img-element */}
+										<img src={url} alt={`Lead attachment ${idx + 1}`} className="w-full h-full object-cover" />
+									</a>
+								);
+							})}
+						</div>
+					</div>
+				)}
+
+				{/* Contractor Matching System */}
+				<div className="p-4 bg-[#F7F5F3] border border-[#E4E4E7] rounded-lg space-y-2.5">
+					<div className="flex items-center justify-between">
+						<div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#18181B]">
+							<Sparkles size={14} className="text-[#456818]" aria-hidden="true" />
+							<span>Recommended matching contractors</span>
+						</div>
+						<span className="text-[11px] text-[#71717A]">
+							Based on category, PIN {lead.pincode || '—'}, area &amp; availability
+						</span>
+					</div>
+
+					{topMatches.length === 0 ? (
+						<p className="text-xs text-[#71717A]">
+							No exact category or PIN matches found yet. Use the dropdown below to assign any contractor.
+						</p>
+					) : (
+						<div className="space-y-1.5">
+							{topMatches.map((m) => {
+								const isSelected = contractor === m.contractor.id;
+								return (
+									<div
+										key={m.contractor.id}
+										className={`flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-md border bg-white ${
+											isSelected ? 'border-[#456818] bg-[#E7F2D8]/25' : 'border-[#E4E4E7]'
+										}`}
+									>
+										<div className="min-w-0">
+											<div className="text-xs font-semibold text-[#18181B] flex items-center gap-2">
+												<span>{m.contractor.name}</span>
+												<span className="font-normal text-[#71717A]">{m.contractor.location}</span>
+											</div>
+											<div className="flex flex-wrap gap-1 mt-1">
+												{m.reasons.map((r) => (
+													<span
+														key={r}
+														className={`px-1.5 py-0.5 rounded text-[10px] font-medium ${
+															r.includes('paused') || r === 'Unpublished'
+																? 'bg-[#FFDAD6] text-[#93000A]'
+																: 'bg-[#E7F2D8] text-[#263D09]'
+														}`}
+													>
+														{r}
+													</span>
+												))}
+											</div>
+										</div>
+										<button
+											type="button"
+											onClick={() => handleContractorChange(m.contractor.id)}
+											className={`px-2.5 py-1 rounded-md text-xs font-medium transition-colors ${
+												isSelected
+													? 'bg-[#456818] text-white'
+													: 'bg-[#18181B] text-white hover:bg-[#27272A]'
+											}`}
+										>
+											{isSelected ? 'Selected' : 'Assign'}
+										</button>
+									</div>
+								);
+							})}
+						</div>
+					)}
+				</div>
 
 				<form className="space-y-4" onSubmit={handleSubmit}>
 					<FormErrorBanner message={error} />
@@ -322,21 +496,35 @@ export function LeadsManager({
 	records,
 	contractors,
 	categories = [],
+	contentRecords = [],
 	notify,
 }: {
 	records: ReturnType<typeof usePocketbaseRecords>;
 	contractors: DbRecord[];
 	categories?: DbRecord[];
+	contentRecords?: DbRecord[];
 	notify: (t: 'success' | 'error', m: string) => void;
 }) {
 	const [statusFilter, setStatusFilter] = useState('');
+	const [categoryFilter, setCategoryFilter] = useState('');
+	const [pincodeFilter, setPincodeFilter] = useState('');
 	const [search, setSearch] = useState('');
 	const [selectedId, setSelectedId] = useState<string | null>(null);
 	const [createOpen, setCreateOpen] = useState(false);
 	const [deleteTarget, setDeleteTarget] = useState<DbRecord | null>(null);
 	const [deleting, setDeleting] = useState(false);
 
+	const formConfigRec = contentRecords.find((r) => r.key === REQUIREMENT_FORMS_CONTENT_KEY);
+	const formConfig = parseRequirementFormsConfig(formConfigRec?.body ? String(formConfigRec.body) : null);
+
 	const selected = selectedId ? records.records.find((l) => l.id === selectedId) || null : null;
+
+	const uniqueCategories = Array.from(
+		new Set([
+			...formConfig.categories.map((c) => c.name),
+			...records.records.map((l) => String(l.category || '').trim()).filter(Boolean),
+		]),
+	);
 
 	const counts = {
 		all: records.records.length,
@@ -348,10 +536,17 @@ export function LeadsManager({
 	const filtered = records.records.filter((l) => {
 		const status = l.status || 'New';
 		if (statusFilter && status !== statusFilter) return false;
+		if (categoryFilter && String(l.category || '').toLowerCase() !== categoryFilter.toLowerCase()) return false;
+		const pinQ = pincodeFilter.trim();
+		if (pinQ && !String(l.pincode || '').includes(pinQ) && !String(l.location || '').includes(pinQ)) return false;
+
 		const q = search.trim().toLowerCase();
 		if (!q) return true;
 		return (
 			String(l.name || '').toLowerCase().includes(q) ||
+			String(l.lead_code || '').toLowerCase().includes(q) ||
+			String(l.phone || '').toLowerCase().includes(q) ||
+			String(l.pincode || '').toLowerCase().includes(q) ||
 			String(l.email || '').toLowerCase().includes(q) ||
 			String(l.location || '').toLowerCase().includes(q) ||
 			String(l.category || '').toLowerCase().includes(q)
@@ -395,16 +590,46 @@ export function LeadsManager({
 	return (
 		<div className="space-y-4">
 			<div className="flex flex-wrap items-center justify-between gap-3">
-				<div className="relative flex-1 min-w-[240px] max-w-md">
-					<Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#71717A]" aria-hidden="true" />
-					<input
-						type="search"
-						value={search}
-						onChange={(e) => setSearch(e.target.value)}
-						placeholder="Search customer, email, service, or city..."
-						aria-label="Search customer requests"
-						className="w-full h-9 pl-9 pr-3 bg-white border border-[#E4E4E7] rounded-md text-sm text-[#18181B] placeholder:text-[#71717A] focus:border-[#18181B] outline-none transition-colors duration-150"
-					/>
+				<div className="flex flex-wrap items-center gap-2 flex-1 min-w-[240px]">
+					<div className="relative flex-1 min-w-[200px] max-w-xs">
+						<Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#71717A]" aria-hidden="true" />
+						<input
+							type="search"
+							value={search}
+							onChange={(e) => setSearch(e.target.value)}
+							placeholder="Search Lead ID, name, phone, city..."
+							aria-label="Search customer requests"
+							className="w-full h-9 pl-9 pr-3 bg-white border border-[#E4E4E7] rounded-md text-sm text-[#18181B] placeholder:text-[#71717A] focus:border-[#18181B] outline-none transition-colors duration-150"
+						/>
+					</div>
+
+					<select
+						value={categoryFilter}
+						onChange={(e) => setCategoryFilter(e.target.value)}
+						aria-label="Filter by work category"
+						className="h-9 px-3 bg-white border border-[#E4E4E7] rounded-md text-xs font-medium text-[#18181B] focus:border-[#18181B] outline-none"
+					>
+						<option value="">All categories</option>
+						{uniqueCategories.map((c) => (
+							<option key={c} value={c}>
+								{c}
+							</option>
+						))}
+					</select>
+
+					<div className="relative w-32">
+						<MapPin size={13} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-[#71717A]" aria-hidden="true" />
+						<input
+							type="text"
+							inputMode="numeric"
+							maxLength={6}
+							value={pincodeFilter}
+							onChange={(e) => setPincodeFilter(e.target.value.replace(/\D/g, '').slice(0, 6))}
+							placeholder="PIN code"
+							aria-label="Filter by PIN code"
+							className="w-full h-9 pl-7 pr-2.5 bg-white border border-[#E4E4E7] rounded-md font-mono text-xs text-[#18181B] placeholder:text-[#71717A] focus:border-[#18181B] outline-none"
+						/>
+					</div>
 				</div>
 
 				<div className="flex flex-wrap items-center gap-2.5">
@@ -480,15 +705,25 @@ export function LeadsManager({
 								return (
 									<tr key={l.id} className="hover:bg-[#F7F5F3]/70 transition-colors duration-150">
 										<td className="p-3.5">
-											<div className="font-medium text-[#18181B]">{l.name}</div>
+											<div className="flex items-center gap-2">
+												<span className="font-medium text-[#18181B]">{l.name}</span>
+												{l.lead_code && (
+													<span className="font-mono text-[10.5px] px-1.5 py-0.5 rounded bg-[#F7F5F3] border border-[#E4E4E7] text-[#52525B]">
+														{l.lead_code}
+													</span>
+												)}
+											</div>
 											<div className="font-mono text-[11.5px] text-[#71717A] tabular-nums mt-0.5">
-												{l.email}
+												{l.phone || l.email}
 												{createdDate ? ` · ${new Date(createdDate).toLocaleDateString()}` : ''}
 											</div>
 										</td>
 										<td className="p-3.5 text-[#52525B]">
 											<div className="text-[#18181B]">{l.category || 'General'}</div>
-											<div className="text-xs text-[#71717A]">{l.location || '—'}</div>
+											<div className="text-xs text-[#71717A]">
+												{l.pincode ? `PIN ${l.pincode} · ` : ''}
+												{l.location || l.city || '—'}
+											</div>
 										</td>
 										<td className="p-3.5">
 											{assigned?.name || l.contractor ? (
@@ -568,6 +803,7 @@ export function LeadsManager({
 					key={`${selected.id}-${selected.updatedAt || ''}`}
 					lead={selected}
 					contractors={contractors}
+					formConfig={formConfig}
 					onClose={() => setSelectedId(null)}
 					onSave={handleUpdate}
 					onRequestDelete={(lead) => setDeleteTarget(lead)}

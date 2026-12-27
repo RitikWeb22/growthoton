@@ -204,7 +204,7 @@ export const MARKETING_BUDGET_TIERS = [
 	'Not sure yet — advise me',
 ];
 
-export const LEAD_STATUSES = ['New', 'Contacted', 'Assigned', 'In Progress', 'Converted', 'Lost'] as const;
+export const LEAD_STATUSES = ['New', 'Assigned', 'Contacted', 'Converted', 'Closed'] as const;
 export const MARKETING_STATUSES = ['New', 'Contacted', 'In Progress', 'Converted', 'Lost'] as const;
 export const REGISTRATION_STATUSES = ['New', 'Reviewed', 'Approved'] as const;
 

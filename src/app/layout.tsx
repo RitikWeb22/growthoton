@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
-import { Instrument_Sans, Space_Grotesk, Space_Mono } from 'next/font/google';
+import { Instrument_Sans, Inter_Tight, JetBrains_Mono, Space_Grotesk, Space_Mono } from 'next/font/google';
 import './globals.css';
+import './mossline.css';
 import { SiteHeader } from '@/components/site-header';
 import { SiteFooter } from '@/components/site-footer';
 import { QuickRequestWidget } from '@/components/quick-request-widget';
@@ -29,6 +30,20 @@ const spaceGrotesk = Space_Grotesk({
 	style: 'normal',
 	display: 'swap',
 	variable: '--font-display',
+});
+
+const interTight = Inter_Tight({
+	subsets: ['latin'],
+	style: 'normal',
+	display: 'swap',
+	variable: '--font-inter-tight',
+});
+
+const jetbrainsMono = JetBrains_Mono({
+	subsets: ['latin'],
+	style: 'normal',
+	display: 'swap',
+	variable: '--font-jetbrains-mono',
 });
 
 const spaceMono = Space_Mono({
@@ -116,7 +131,11 @@ export default function RootLayout({
 	const siteSchema = websiteJsonLd();
 
 	return (
-		<html lang="en" className={`${instrumentSans.variable} ${spaceGrotesk.variable} ${spaceMono.variable}`} suppressHydrationWarning>
+		<html
+			lang="en"
+			className={`${instrumentSans.variable} ${spaceGrotesk.variable} ${spaceMono.variable} ${interTight.variable} ${jetbrainsMono.variable}`}
+			suppressHydrationWarning
+		>
 			<body suppressHydrationWarning>
 				<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }} />
 				<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteSchema) }} />

@@ -53,10 +53,12 @@ function ContractorFormModal({
 	const [website, setWebsite] = useState(String(editing?.website || ''));
 	const [servicesOffered, setServicesOffered] = useState(String(editing?.services_offered || ''));
 	const [serviceLocations, setServiceLocations] = useState(String(editing?.service_locations || ''));
+	const [servicePincodes, setServicePincodes] = useState(String(editing?.service_pincodes || ''));
 	const [description, setDescription] = useState(String(editing?.description || ''));
 	const [published, setPublished] = useState(editing ? Boolean(editing.published) : true);
 	const [verified, setVerified] = useState(Boolean(editing?.verified));
 	const [featured, setFeatured] = useState(Boolean(editing?.featured));
+	const [acceptsLeads, setAcceptsLeads] = useState(editing ? editing.accepts_leads !== false : true);
 	const [tab, setTab] = useState<'details' | 'media'>('details');
 
 	// Media state
@@ -145,10 +147,12 @@ function ContractorFormModal({
 		fd.set('website', website.trim());
 		fd.set('services_offered', servicesOffered.trim());
 		fd.set('service_locations', serviceLocations.trim());
+		fd.set('service_pincodes', servicePincodes.trim());
 		fd.set('description', description.trim());
 		fd.set('published', published ? 'true' : 'false');
 		fd.set('verified', verified ? 'true' : 'false');
 		fd.set('featured', featured ? 'true' : 'false');
+		fd.set('accepts_leads', acceptsLeads ? 'true' : 'false');
 
 		if (logoFile) {
 			fd.set('logo', logoFile);
@@ -272,6 +276,15 @@ function ContractorFormModal({
 							</Field>
 						</div>
 
+						<Field label="Service PIN codes" htmlFor="c-pincodes" hint="Comma-separated 6-digit PINs for lead matching">
+							<AdminInput
+								id="c-pincodes"
+								value={servicePincodes}
+								onChange={(e) => setServicePincodes(e.target.value)}
+								placeholder="110084, 110009, 122001"
+							/>
+						</Field>
+
 						<Field label="Services offered" htmlFor="c-services" hint="Comma-separated specialties">
 							<AdminInput
 								id="c-services"
@@ -291,11 +304,12 @@ function ContractorFormModal({
 							/>
 						</Field>
 
-						<div className="grid grid-cols-3 gap-2.5 pt-1">
+						<div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-1">
 							{[
 								{ label: 'Published', sub: 'Visible on site', checked: published, set: setPublished },
 								{ label: 'Verified', sub: 'Shows badge', checked: verified, set: setVerified },
 								{ label: 'Featured', sub: 'Top placement', checked: featured, set: setFeatured },
+								{ label: 'Accepts leads', sub: 'Lead matching', checked: acceptsLeads, set: setAcceptsLeads },
 							].map((item) => (
 								<label
 									key={item.label}
